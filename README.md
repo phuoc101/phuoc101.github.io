@@ -7,7 +7,7 @@ adding a book, a race, a paper or a news item never requires touching React code
 The main pages use a flat, friendly Material-style look (violet, coral and teal)
 with a light default and a dark variant. The `Other` section switches to warmer
 palettes for the reading list, anime list and sports pages. Every page carries a
-border collie mascot scene behind the content.
+border collie mascot beside the headline and animated object wallpaper.
 
 ## Quickstart
 
@@ -166,15 +166,17 @@ ambient gradient layers, and registered CSS custom properties fade the page
 background, surfaces and accents instead of snapping. Dark mode and
 `prefers-reduced-motion` are handled the same way.
 
-The **border collie mascot** lives in `public/assets/mascot/` and sits right
-next to each page headline. Every mascot is a single-colour line drawing applied
-as a CSS mask, so it inherits the page's `--primary` colour and fades quietly
-into the wallpaper. Each one matches its page: waving hello (home), beside a
+The **border collie mascot** is an inline flat anime-style SVG in
+`src/components/Mascot.jsx`, sitting right next to each page headline. It uses
+flat fur and cream patches, big highlighted eyes, pink cheeks and the page
+accent colour via CSS variables, so it follows both the palette and the
+light/dark theme. Each version matches its page: waving hello (home), beside a
 robot and paper (publications), in a hard hat with a wrench (projects), in a
 suit at a laptop (CV), in glasses with an open book (reading), running (sports),
-and watching TV with popcorn (anime). Older illustrative and abstract wallpapers
-and the photo-based mascot are archived in `legacy/design-archive/`. Switching
-tabs also slides the new page in with an eased transition.
+and watching TV with popcorn (anime). The old single-colour line mascots are
+archived in `legacy/design-archive/mascot-line/`, alongside earlier wallpaper
+and photo-mascot designs. Switching tabs also slides the new page in with an
+eased transition.
 
 ## Assets
 
