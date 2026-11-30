@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { WallpaperIcon } from './wallpaperIcons';
 
-// Every icon is drawn with 12 outline points. Because the point count and the
-// path commands never change, any icon can morph smoothly into any other.
+// Each slot has a 12-point base shape that morphs between pages, plus a real
+// multi-colour object icon that crossfades on top of it.
 const round = (n) => Math.round(n * 10) / 10;
 
 function ellipsePoints(rx, ry, cx = 50, cy = 50) {
@@ -47,7 +48,7 @@ function starPoints(spikes, outer, inner) {
   return polyPoints(vertices);
 }
 
-const ICONS = {
+const SHAPES = {
   circle: ellipsePoints(42, 42),
   disc: ellipsePoints(28, 28),
   tile: superPoints(38, 38, 6),
@@ -85,7 +86,7 @@ const PALETTES = {
   anime: ['#D63384', '#7B5CF0', '#FF8A3D', '#E0338F'],
 };
 
-// x, y, scale, rotation, icon — one per shape slot.
+// x, y, scale, rotation, object — one per slot.
 const LAYOUTS = {
   home: [
     [1240, 235, 2.6, -14, 'book'], [975, 165, 1.8, 6, 'sparkle'],
@@ -136,22 +137,23 @@ function hexToRgb(hex) {
   return [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16));
 }
 
+const iconsFor = (page) => (LAYOUTS[page] || LAYOUTS.home).map((slot) => slot[4]);
+
 function buildTarget(page, theme) {
   const layout = LAYOUTS[page] || LAYOUTS.home;
   const palette = PALETTES[page] || PALETTES.home;
   const lighten = theme === 'dark';
+  const tint = (hex) => hexToRgb(hex).map((c) =>
+    lighten ? Math.round(c + (255 - c) * 0.5) : c);
   return layout.map(([x, y, scale, rotate, icon], i) => ({
-    points: ICONS[icon].map((point) => [...point]),
+    points: SHAPES[icon].map((point) => [...point]),
     x, y, scale, rotate,
-    color: hexToRgb(palette[i % palette.length]).map((c) =>
-      lighten ? Math.round(c + (255 - c) * 0.5) : c),
-    opacity: lighten ? 0.12 : 0.1,
+    colors: [0, 1, 2].map((k) => tint(palette[(i + k) % palette.length])),
+    opacity: lighten ? 0.14 : 0.1,
   }));
 }
 
-function lerp(a, b, t) {
-  return a + (b - a) * t;
-}
+const lerp = (a, b, t) => a + (b - a) * t;
 
 function lerpSlot(from, to, t) {
   return {
@@ -160,67 +162,102 @@ function lerpSlot(from, to, t) {
     y: lerp(from.y, to.y, t),
     scale: lerp(from.scale, to.scale, t),
     rotate: lerp(from.rotate, to.rotate, t),
-    color: to.color.map((c, i) => lerp(from.color[i], c, t)),
+    colors: to.colors.map((c, i) => c.map((v, k) => lerp(from.colors[i][k], v, t))),
     opacity: lerp(from.opacity, to.opacity, t),
   };
 }
 
 function pathFromPoints(points) {
-  // Straight edges keep each silhouette crisp and icon-like.
   return `M ${points.map(([x, y]) => `${round(x)} ${round(y)}`).join(' L ')} Z`;
 }
 
 const SLOTS = LAYOUTS.home.length;
+const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 export default function Backdrop({ page, theme }) {
-  const paths = useRef([]);
+  const groups = useRef([]);
+  const bases = useRef([]);
+  const shownIcons = useRef([]);
+  const leavingIcons = useRef([]);
   const current = useRef(null);
+  const pending = useRef(null);
+  const [shown, setShown] = useState(() => iconsFor(page));
+  const [leaving, setLeaving] = useState([]);
+  const shownRef = useRef(shown);
+
+  const paint = (state, inOpacity, outOpacity) => {
+    state.forEach((slot, i) => {
+      const group = groups.current[i];
+      const base = bases.current[i];
+      if (!group || !base) return;
+      group.setAttribute(
+        'transform',
+        `translate(${round(slot.x)} ${round(slot.y)}) rotate(${round(slot.rotate)}) scale(${round(slot.scale * 100) / 100}) translate(-50 -50)`,
+      );
+      ['--c1', '--c2', '--c3'].forEach((name, k) => {
+        group.style.setProperty(name, `rgb(${slot.colors[k].map(Math.round).join(',')})`);
+      });
+      base.setAttribute('d', pathFromPoints(slot.points));
+      base.setAttribute('fill-opacity', round(slot.opacity));
+      if (shownIcons.current[i]) shownIcons.current[i].setAttribute('opacity', round(inOpacity));
+      if (leavingIcons.current[i]) leavingIcons.current[i].setAttribute('opacity', round(outOpacity));
+    });
+  };
 
   useEffect(() => {
     const target = buildTarget(page, theme);
-    const paint = (state) => {
-      state.forEach((slot, i) => {
-        const el = paths.current[i];
-        if (!el) return;
-        el.setAttribute('d', pathFromPoints(slot.points));
-        el.setAttribute(
-          'transform',
-          `translate(${round(slot.x)} ${round(slot.y)}) rotate(${round(slot.rotate)}) scale(${round(slot.scale * 100) / 100}) translate(-50 -50)`,
-        );
-        el.setAttribute('fill', `rgb(${slot.color.map(Math.round).join(',')})`);
-        el.setAttribute('fill-opacity', round(slot.opacity));
-      });
-    };
-
     if (!current.current) {
       current.current = target;
-      paint(target);
-      return undefined;
+      paint(target, theme === 'dark' ? 0.42 : 0.3, 0);
+      return;
     }
+    pending.current = { from: current.current, to: target, dark: theme === 'dark' };
+    setLeaving(shownRef.current);
+    setShown(iconsFor(page));
+    shownRef.current = iconsFor(page);
+  }, [page, theme]);
 
+  // Runs after the new icon markup is committed, so the crossfade starts cleanly.
+  useEffect(() => {
+    const job = pending.current;
+    if (!job) return undefined;
+    pending.current = null;
+    const ink = job.dark ? 0.42 : 0.3;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const duration = reduced ? 0 : 850;
-    const from = current.current;
     const start = performance.now();
     let frame;
 
     const step = (now) => {
       const t = duration ? Math.min(1, (now - start) / duration) : 1;
-      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-      const state = from.map((slot, i) => lerpSlot(slot, target[i], eased));
-      paint(state);
+      const eased = ease(t);
+      const state = job.from.map((slot, i) => lerpSlot(slot, job.to[i], eased));
+      paint(state, ink * eased, ink * (1 - eased));
       current.current = state;
       if (t < 1) frame = requestAnimationFrame(step);
+      else setLeaving([]);
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [page, theme]);
+  }, [shown, leaving]);
 
   return (
     <div className="page-backdrop" aria-hidden="true">
       <svg viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid slice">
         {Array.from({ length: SLOTS }, (_, i) => (
-          <path key={i} ref={(el) => { paths.current[i] = el; }} />
+          <g key={i} ref={(el) => { groups.current[i] = el; }}>
+            <path ref={(el) => { bases.current[i] = el; }} fill="var(--c1)" />
+            <g ref={(el) => { leavingIcons.current[i] = el; }} opacity="0">
+              <g transform="translate(10 10) scale(0.8)">
+                {leaving[i] && <WallpaperIcon name={leaving[i]} />}
+              </g>
+            </g>
+            <g ref={(el) => { shownIcons.current[i] = el; }} opacity="0">
+              <g transform="translate(10 10) scale(0.8)">
+                <WallpaperIcon name={shown[i]} />
+              </g>
+            </g>
+          </g>
         ))}
       </svg>
     </div>
