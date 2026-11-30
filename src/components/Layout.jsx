@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import Backdrop from './Backdrop';
 
 function routeMeta(pathname) {
   if (pathname.startsWith('/other/reading') || pathname === '/reading') {
@@ -23,9 +24,9 @@ export default function Layout() {
     return localStorage.getItem('site-theme') || 'light';
   });
   const [scroll, setScroll] = useState(0);
+  const { section, page } = routeMeta(location.pathname);
 
   useEffect(() => {
-    const { section, page } = routeMeta(location.pathname);
     document.documentElement.dataset.section = section;
     document.documentElement.dataset.page = page;
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -53,7 +54,7 @@ export default function Layout() {
   return (
     <div className="app-shell">
       <div className="scroll-progress" style={{ width: `${scroll}%` }} aria-hidden="true" />
-      <div className="page-backdrop" aria-hidden="true" />
+      <Backdrop page={page} theme={theme} />
       <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
       <main id="main-content" className="page-enter" key={location.pathname}>
         <Outlet />
