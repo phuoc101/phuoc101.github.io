@@ -154,12 +154,16 @@ from the router. Main pages use violet/coral/teal accents; `Other` pages switch
 to warm amber (reading) and coral/lime (sports) palettes.
 
 The wallpaper is an animated SVG layer (`src/components/Backdrop.jsx`) with
-**eight flat icon silhouettes** per page — books, paper planes, laptops, cups,
-stars, gears, dumbbells, running shoes, TVs, popcorn and more, chosen to match
-each page's topic. All icons share the same 12-point outline structure, so when
-you switch pages they **morph into the new page's icons** over ~0.85s while
-their fill colours fade smoothly to the new palette (and again when you toggle
-dark mode). `prefers-reduced-motion` skips the animation.
+**eight flat, multi-colour object drawings** per page (`wallpaperIcons.jsx`):
+open books with bookmarks, paper planes, laptops, coffee cups, graduation caps,
+gears, dumbbells, lightning bolts, running shoes, TVs, popcorn boxes, flowers
+and more. Each slot pairs a 12-point base shape with a real object icon: the
+base **morphs** into the next page's shape over ~0.85s while the object icons
+**crossfade** above it, and all three colours of every object fade smoothly to
+the new palette. The professional → fun (`Other`) transition also crossfades two
+ambient gradient layers, and registered CSS custom properties fade the page
+background, surfaces and accents instead of snapping. Dark mode and
+`prefers-reduced-motion` are handled the same way.
 
 The **border collie mascot** lives in `public/assets/mascot/` and sits right
 next to each page headline. Every mascot is a single-colour line drawing applied
