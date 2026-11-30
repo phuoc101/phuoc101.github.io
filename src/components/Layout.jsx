@@ -54,6 +54,8 @@ export default function Layout() {
   return (
     <div className="app-shell">
       <div className="scroll-progress" style={{ width: `${scroll}%` }} aria-hidden="true" />
+      <div className="ambient ambient--main" aria-hidden="true" />
+      <div className="ambient ambient--other" aria-hidden="true" />
       <Backdrop page={page} theme={theme} />
       <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
       <main id="main-content" className="page-enter" key={location.pathname}>

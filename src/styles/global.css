@@ -1,3 +1,24 @@
+/* Registering palette colours lets them transition instead of snapping when
+   the section, page or theme changes. */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #f6f7fb; }
+@property --surface { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --surface-2 { syntax: '<color>'; inherits: true; initial-value: #eef0f8; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #1c1b2e; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #5c6079; }
+@property --primary { syntax: '<color>'; inherits: true; initial-value: #6055d8; }
+@property --secondary { syntax: '<color>'; inherits: true; initial-value: #ff6b5e; }
+@property --tertiary { syntax: '<color>'; inherits: true; initial-value: #12a89b; }
+@property --amber { syntax: '<color>'; inherits: true; initial-value: #f5a623; }
+@property --green { syntax: '<color>'; inherits: true; initial-value: #2bb673; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: rgba(28, 27, 46, 0.08); }
+@property --glow-main-a { syntax: '<color>'; inherits: true; initial-value: rgba(96, 85, 216, 0.08); }
+@property --glow-main-b { syntax: '<color>'; inherits: true; initial-value: rgba(255, 107, 94, 0.05); }
+@property --glow-main-c { syntax: '<color>'; inherits: true; initial-value: rgba(18, 168, 155, 0.04); }
+@property --glow-other-a { syntax: '<color>'; inherits: true; initial-value: rgba(232, 137, 28, 0.09); }
+@property --glow-other-b { syntax: '<color>'; inherits: true; initial-value: rgba(255, 107, 94, 0.05); }
+@property --glow-other-c { syntax: '<color>'; inherits: true; initial-value: rgba(105, 185, 58, 0.04); }
+@property --dot { syntax: '<color>'; inherits: true; initial-value: rgba(28, 27, 46, 0.08); }
+
 /* ============================================================
    Flat & friendly Material-inspired design tokens
    ============================================================ */
@@ -26,6 +47,13 @@ html[data-theme='light'] {
   --green-container: #d9f5e7;
 
   --line: rgba(28, 27, 46, 0.08);
+  --dot: rgba(28, 27, 46, 0.08);
+  --glow-main-a: rgba(96, 85, 216, 0.08);
+  --glow-main-b: rgba(255, 107, 94, 0.05);
+  --glow-main-c: rgba(18, 168, 155, 0.04);
+  --glow-other-a: rgba(232, 137, 28, 0.09);
+  --glow-other-b: rgba(255, 107, 94, 0.05);
+  --glow-other-c: rgba(105, 185, 58, 0.04);
   --shadow-1: 0 2px 6px rgba(24, 26, 54, 0.07), 0 8px 20px rgba(24, 26, 54, 0.05);
   --shadow-2: 0 6px 16px rgba(24, 26, 54, 0.1), 0 18px 38px rgba(24, 26, 54, 0.08);
 
@@ -159,62 +187,67 @@ html[data-page='anime'][data-theme='dark'] {
 
 html {
   scroll-behavior: smooth;
+  transition:
+    --bg 0.8s ease, --surface 0.8s ease, --surface-2 0.8s ease,
+    --text 0.8s ease, --muted 0.8s ease, --primary 0.8s ease,
+    --secondary 0.8s ease, --tertiary 0.8s ease, --amber 0.8s ease,
+    --green 0.8s ease, --line 0.8s ease, --dot 0.8s ease,
+    --glow-main-a 0.8s ease, --glow-main-b 0.8s ease, --glow-main-c 0.8s ease,
+    --glow-other-a 0.8s ease, --glow-other-b 0.8s ease, --glow-other-c 0.8s ease;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   background-color: var(--bg);
-  background-image:
-    /* Anime atmospheric sky lighting (top right lavender-indigo) */
-    radial-gradient(circle 800px at 85% -5%, rgba(96, 85, 216, 0.08), transparent 70%),
-    /* Soft anime sunrise warm coral (upper left) */
-    radial-gradient(circle 600px at 10% 15%, rgba(255, 107, 94, 0.05), transparent 60%),
-    /* Cyber/robotics anime cyan depth (bottom right) */
-    radial-gradient(circle 750px at 80% 85%, rgba(18, 168, 155, 0.04), transparent 70%),
-    /* Material micro-dot grid */
-    radial-gradient(circle, var(--line) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
-  background-position: 0 0, 0 0, 0 0, 0 0;
-  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-html[data-theme='dark'] body {
-  background-image:
-    /* Anime night sky starlight aura (top right electric violet) */
-    radial-gradient(circle 800px at 85% -5%, rgba(208, 188, 255, 0.08), transparent 70%),
-    /* Twilight sunset amber glow (upper left) */
-    radial-gradient(circle 600px at 10% 20%, rgba(255, 180, 167, 0.05), transparent 60%),
-    /* Deep anime cyber cyan glow (bottom right) */
-    radial-gradient(circle 750px at 80% 85%, rgba(142, 230, 218, 0.04), transparent 70%),
-    /* Material starlight dot grid */
-    radial-gradient(circle, rgba(208, 188, 255, 0.07) 1px, transparent 1px);
+/* Two ambient skies crossfade when moving between professional and fun pages. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+  background-position: 0 0;
+  background-attachment: fixed;
+  transition: opacity 0.8s ease;
 }
 
-/* Page-specific anime + material ambient skies */
-html[data-page='reading'][data-theme='light'] body {
+.ambient--main {
+  opacity: 1;
   background-image:
-    radial-gradient(circle 800px at 85% -5%, rgba(232, 137, 28, 0.09), transparent 70%),
-    radial-gradient(circle 600px at 10% 15%, rgba(255, 107, 94, 0.05), transparent 60%),
-    radial-gradient(circle, var(--line) 1px, transparent 1px);
+    radial-gradient(circle 800px at 85% -5%, var(--glow-main-a), transparent 70%),
+    radial-gradient(circle 600px at 10% 15%, var(--glow-main-b), transparent 60%),
+    radial-gradient(circle 750px at 80% 85%, var(--glow-main-c), transparent 70%),
+    radial-gradient(circle, var(--dot) 1px, transparent 1px);
 }
-html[data-page='sports'][data-theme='light'] body {
+
+.ambient--other {
+  opacity: 0;
   background-image:
-    radial-gradient(circle 800px at 85% -5%, rgba(239, 90, 79, 0.09), transparent 70%),
-    radial-gradient(circle 600px at 10% 15%, rgba(105, 185, 58, 0.05), transparent 60%),
-    radial-gradient(circle, var(--line) 1px, transparent 1px);
+    radial-gradient(circle 800px at 85% -5%, var(--glow-other-a), transparent 70%),
+    radial-gradient(circle 600px at 10% 15%, var(--glow-other-b), transparent 60%),
+    radial-gradient(circle 750px at 80% 85%, var(--glow-other-c), transparent 70%),
+    radial-gradient(circle, var(--dot) 1px, transparent 1px);
 }
-html[data-page='anime'][data-theme='light'] body {
-  background-image:
-    radial-gradient(circle 800px at 85% -5%, rgba(214, 51, 132, 0.1), transparent 70%),
-    radial-gradient(circle 600px at 10% 15%, rgba(123, 92, 240, 0.07), transparent 60%),
-    radial-gradient(circle, var(--line) 1px, transparent 1px);
+
+html[data-section='other'] .ambient--main { opacity: 0; }
+html[data-section='other'] .ambient--other { opacity: 1; }
+
+html[data-theme='dark'] {
+  --glow-main-a: rgba(208, 188, 255, 0.08);
+  --glow-main-b: rgba(255, 180, 167, 0.05);
+  --glow-main-c: rgba(142, 230, 218, 0.04);
+  --glow-other-a: rgba(255, 180, 167, 0.08);
+  --glow-other-b: rgba(208, 188, 255, 0.05);
+  --glow-other-c: rgba(183, 232, 132, 0.04);
+  --dot: rgba(208, 188, 255, 0.07);
 }
 
 h1,
