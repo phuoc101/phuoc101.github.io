@@ -52,6 +52,9 @@ html[data-theme='light'] {
   --mascot-cream: #fffaf2;
   --mascot-ink: #20203a;
   --mascot-blush: #ff9ab0;
+  --mascot-eye: #c8792c;
+  --mascot-tongue: #ef8090;
+  --mascot-pad: #f2a1ad;
   --mascot-accent: var(--primary);
   --mascot-secondary: var(--secondary);
   --glow-main-a: rgba(96, 85, 216, 0.08);

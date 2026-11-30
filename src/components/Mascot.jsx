@@ -1,47 +1,109 @@
-// Flat anime-style border collie beside each headline. Colours come from CSS
-// variables so the mascot follows the page palette and the light/dark theme.
+// Flat anime-style border collie inspired by the reference illustration:
+// shaggy black-and-white coat, amber eyes, blush and a happy tongue.
+// Each page gets its own pose. Colours follow the site palette via CSS vars.
 
-function Eye({ x, y = 84 }) {
+const OUTLINE = {
+  stroke: 'var(--mascot-ink)',
+  strokeWidth: 2,
+  strokeLinejoin: 'round',
+  strokeLinecap: 'round',
+};
+
+function Ear({ side = 'left', sweep = 0 }) {
+  const flip = side === 'right' ? 'translate(200 0) scale(-1 1)' : undefined;
   return (
-    <g>
-      <ellipse cx={x} cy={y} rx="11" ry="13" fill="var(--mascot-cream)" stroke="var(--mascot-ink)" strokeWidth="2.5" />
-      <ellipse cx={x + 1} cy={y + 2} rx="7" ry="9" fill="var(--mascot-accent)" />
-      <ellipse cx={x + 1} cy={y + 5} rx="4" ry="5" fill="var(--mascot-ink)" />
-      <circle cx={x - 3} cy={y - 4} r="3.5" fill="#fff" />
-      <circle cx={x + 4} cy={y + 6} r="2" fill="#fff" opacity="0.85" />
+    <g transform={`${flip || ''} rotate(${sweep} 58 58)`}>
+      <path
+        d="M66 48c-13-17-35-19-43-5-7 12 0 29 18 35 9 3 18 1 25-6Z"
+        fill="var(--mascot-fur)"
+        {...OUTLINE}
+      />
+      <path d="M50 52c-9-8-20-8-23-1-3 6 4 14 13 17" fill="var(--mascot-blush)" opacity="0.32" />
     </g>
   );
 }
 
-function Face({ x = 100, y = 0, scale = 1 }) {
+function Head({ tilt = 0, sweep = 0, tongue = true, glasses = false }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${scale}) translate(-100 0)`}>
-      <path d="M52 56c-15-8-27 5-25 24 2 17 13 29 25 27 9-2 11-18 7-31-3-9-5-17-7-20Z" fill="var(--mascot-fur)" stroke="var(--mascot-ink)" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M148 56c15-8 27 5 25 24-2 17-13 29-25 27-9-2-11-18-7-31 3-9 5-17 7-20Z" fill="var(--mascot-fur)" stroke="var(--mascot-ink)" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M52 66c-8-3-14 4-13 15 1 9 7 16 14 15 4-1 5-11 3-19-2-5-3-9-4-11Z" fill="var(--mascot-blush)" opacity="0.65" />
-      <path d="M148 66c8-3 14 4 13 15-1 9-7 16-14 15-4-1-5-11-3-19 2-5 3-9 4-11Z" fill="var(--mascot-blush)" opacity="0.65" />
-      <path d="M100 26c33 0 56 21 58 53 2 28-14 51-36 58-7 3-37 3-44 0-22-7-38-30-36-58 2-32 25-53 58-53Z" fill="var(--mascot-fur)" stroke="var(--mascot-ink)" strokeWidth="4" />
-      <path d="M100 28c-9 15-13 33-11 51 1 15 7 28 11 34 4-6 10-19 11-34 2-18-2-36-11-51Z" fill="var(--mascot-cream)" />
-      <ellipse cx="100" cy="108" rx="23" ry="16" fill="var(--mascot-cream)" />
-      <Eye x={78} />
-      <Eye x={122} />
-      <path d="M68 67q10-6 20-1M112 66q10-5 20 1" fill="none" stroke="var(--mascot-ink)" strokeWidth="3" strokeLinecap="round" />
-      <ellipse cx="62" cy="104" rx="10" ry="6" fill="var(--mascot-blush)" opacity="0.65" />
-      <ellipse cx="138" cy="104" rx="10" ry="6" fill="var(--mascot-blush)" opacity="0.65" />
-      <path d="M94 101q6-5 12 0-2 8-6 8t-6-8Z" fill="var(--mascot-ink)" />
-      <path d="M100 109v5m0 0q-7 8-14 2m14-2q7 8 14 2" fill="none" stroke="var(--mascot-ink)" strokeWidth="3" strokeLinecap="round" />
+    <g transform={`rotate(${tilt} 100 78)`}>
+      <Ear side="left" sweep={sweep} />
+      <Ear side="right" sweep={-sweep} />
+      <path
+        d="M100 28c20-1 37 10 43 27l9-5-5 14 8 5-8 7 3 12-11-1c-5 15-20 25-39 25s-34-10-39-25l-11 1 3-12-8-7 8-5-5-14 9 5c6-17 23-28 43-27Z"
+        fill="var(--mascot-fur)"
+        {...OUTLINE}
+      />
+      <path
+        d="M100 30c-8 12-12 26-11 39 1 12 6 22 11 28 5-6 10-16 11-28 1-13-3-27-11-39Z"
+        fill="var(--mascot-cream)"
+      />
+      <path
+        d="M69 89c7 8 18 12 31 12s24-4 31-12c1 12-10 22-31 22s-32-10-31-22Z"
+        fill="var(--mascot-cream)"
+      />
+      <path d="M68 61c8-5 17-5 23-1M109 60c6-4 15-4 23 1" fill="none" stroke="var(--mascot-ink)" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
+      <ellipse cx="79" cy="73" rx="9" ry="11" fill="var(--mascot-eye)" />
+      <ellipse cx="121" cy="73" rx="9" ry="11" fill="var(--mascot-eye)" />
+      <circle cx="81" cy="75" r="4.5" fill="var(--mascot-ink)" />
+      <circle cx="123" cy="75" r="4.5" fill="var(--mascot-ink)" />
+      <circle cx="76" cy="69" r="3" fill="#fff" />
+      <circle cx="118" cy="69" r="3" fill="#fff" />
+      <circle cx="84" cy="79" r="1.5" fill="#fff" opacity="0.8" />
+      <circle cx="126" cy="79" r="1.5" fill="#fff" opacity="0.8" />
+      <ellipse cx="65" cy="96" rx="8" ry="5" fill="var(--mascot-blush)" opacity="0.5" />
+      <ellipse cx="135" cy="96" rx="8" ry="5" fill="var(--mascot-blush)" opacity="0.5" />
+      <path d="M93 92c4-4 10-4 14 0 0 6-3 10-7 10s-7-4-7-10Z" fill="var(--mascot-ink)" />
+      <path d="M100 102v5m0 0c-5 7-12 6-15 1m15-1c5 7 12 6 15 1" fill="none" stroke="var(--mascot-ink)" strokeWidth="2.5" strokeLinecap="round" />
+      {tongue && (
+        <path d="M94 107h12v9c0 5-3 8-6 8s-6-3-6-8Z" fill="var(--mascot-tongue)" {...OUTLINE} />
+      )}
+      {glasses && (
+        <g fill="none" stroke="var(--mascot-ink)" strokeWidth="2.5">
+          <circle cx="79" cy="73" r="15" />
+          <circle cx="121" cy="73" r="15" />
+          <path d="M94 73h12M64 70l-8-4M136 70l8-4" strokeLinecap="round" />
+        </g>
+      )}
     </g>
   );
 }
 
-function Body() {
+function SittingBody() {
   return (
     <g>
-      <path d="M142 176c18-4 26-18 22-34-2-8-8-12-14-10 9 10 8 20-2 26" fill="var(--mascot-fur)" stroke="var(--mascot-ink)" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M100 142c-27 0-43 17-45 43h90c-2-26-18-43-45-43Z" fill="var(--mascot-fur)" stroke="var(--mascot-ink)" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M100 144c-10 12-14 26-13 41h26c1-15-3-29-13-41Z" fill="var(--mascot-cream)" />
-      <ellipse cx="70" cy="185" rx="16" ry="10" fill="var(--mascot-cream)" stroke="var(--mascot-ink)" strokeWidth="3.5" />
-      <ellipse cx="130" cy="185" rx="16" ry="10" fill="var(--mascot-cream)" stroke="var(--mascot-ink)" strokeWidth="3.5" />
+      <path
+        d="M142 174c18-3 30-15 30-30 0-8-5-13-10-10 6 12-4 22-18 27"
+        fill="var(--mascot-fur)"
+        {...OUTLINE}
+      />
+      <path
+        d="M100 120c-24 0-40 16-42 40-1 13-1 24 2 29h80c3-5 3-16 2-29-2-24-18-40-42-40Z"
+        fill="var(--mascot-fur)"
+        {...OUTLINE}
+      />
+      <path
+        d="M100 122c-8 13-12 28-11 44 0 8 1 16 3 23h16c2-7 3-15 3-23 1-16-3-31-11-44Z"
+        fill="var(--mascot-cream)"
+      />
+      <path d="M76 152c-2 12-2 24 0 37h15c-2-13-2-25 0-37" fill="var(--mascot-cream)" {...OUTLINE} />
+      <path d="M109 152c2 12 2 24 0 37h15c2-13 2-25 0-37" fill="var(--mascot-cream)" {...OUTLINE} />
+      <ellipse cx="83" cy="188" rx="15" ry="7" fill="var(--mascot-cream)" {...OUTLINE} />
+      <ellipse cx="117" cy="188" rx="15" ry="7" fill="var(--mascot-cream)" {...OUTLINE} />
+      <path d="M76 188v5M83 187v6M90 188v5M110 188v5M117 187v6M124 188v5" stroke="var(--mascot-ink)" strokeWidth="1.5" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function WavePaw() {
+  return (
+    <g>
+      <path d="M70 150C56 138 43 119 32 99" fill="none" stroke="var(--mascot-fur)" strokeWidth="15" strokeLinecap="round" />
+      <path d="M31 101c-11-8-14-22-8-30 7-9 21-6 26 3 5 10 2 23-6 28" fill="var(--mascot-cream)" {...OUTLINE} />
+      <ellipse cx="30" cy="86" rx="8" ry="10" fill="var(--mascot-pad)" />
+      <circle cx="18" cy="77" r="4" fill="var(--mascot-pad)" />
+      <circle cx="28" cy="72" r="4" fill="var(--mascot-pad)" />
+      <circle cx="39" cy="75" r="4" fill="var(--mascot-pad)" />
+      <circle cx="44" cy="84" r="3.5" fill="var(--mascot-pad)" />
     </g>
   );
 }
@@ -49,119 +111,117 @@ function Body() {
 function Sparkles() {
   return (
     <g fill="var(--mascot-accent)">
-      <path d="M20 64c2 0 4 12 14 16-10 4-12 16-14 16-2 0-4-12-14-16 10-4 12-16 14-16Z" />
-      <circle cx="184" cy="78" r="5" />
-      <circle cx="24" cy="154" r="4" opacity="0.7" />
+      <path d="M18 52c2 0 3 10 11 13-8 3-9 13-11 13-2 0-3-10-11-13 8-3 9-13 11-13Z" />
+      <circle cx="186" cy="70" r="4" />
+      <circle cx="22" cy="164" r="3" opacity="0.7" />
     </g>
   );
 }
 
-const ART = {
-  main: (
+const SCENES = {
+  home: (
     <>
-      <path d="M138 160c14-6 22-20 20-36" fill="none" stroke="var(--mascot-fur)" strokeWidth="15" strokeLinecap="round" />
-      <circle cx="158" cy="120" r="12" fill="var(--mascot-cream)" stroke="var(--mascot-ink)" strokeWidth="3.5" />
-      <Body />
-      <Face />
+      <SittingBody />
+      <WavePaw />
+      <Head />
       <g>
-        <path d="M6 10h54a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H40l-12 10 3-10H6a10 10 0 0 1-10-10V20A10 10 0 0 1 6 10Z" fill="var(--mascot-cream)" stroke="var(--mascot-accent)" strokeWidth="3.5" strokeLinejoin="round" />
-        <text x="31" y="43" textAnchor="middle" fontFamily="Nunito, sans-serif" fontSize="24" fontWeight="900" fill="var(--mascot-accent)">hi!</text>
+        <path d="M8 10h52a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H38l-11 9 3-9H8a10 10 0 0 1-10-10V20A10 10 0 0 1 8 10Z" fill="var(--mascot-cream)" stroke="var(--mascot-accent)" strokeWidth="2.5" strokeLinejoin="round" />
+        <text x="32" y="41" textAnchor="middle" fontFamily="Nunito, sans-serif" fontSize="23" fontWeight="900" fill="var(--mascot-accent)">hi!</text>
       </g>
       <Sparkles />
     </>
   ),
   publications: (
     <>
+      <SittingBody />
       <g>
-        <rect x="8" y="132" width="44" height="36" rx="11" fill="var(--mascot-accent)" stroke="var(--mascot-ink)" strokeWidth="3.5" />
-        <path d="M30 132v-10" stroke="var(--mascot-ink)" strokeWidth="3.5" strokeLinecap="round" />
-        <circle cx="30" cy="118" r="5" fill="var(--mascot-secondary)" stroke="var(--mascot-ink)" strokeWidth="2.5" />
-        <circle cx="21" cy="150" r="4" fill="var(--mascot-cream)" />
-        <circle cx="39" cy="150" r="4" fill="var(--mascot-cream)" />
-        <rect x="18" y="168" width="26" height="14" rx="5" fill="var(--mascot-fur)" stroke="var(--mascot-ink)" strokeWidth="3" />
+        <rect x="4" y="132" width="40" height="32" rx="9" fill="var(--mascot-accent)" {...OUTLINE} />
+        <path d="M24 132v-9" stroke="var(--mascot-ink)" strokeWidth="2.5" />
+        <circle cx="24" cy="119" r="4" fill="var(--mascot-secondary)" {...OUTLINE} />
+        <circle cx="16" cy="148" r="3.5" fill="var(--mascot-cream)" />
+        <circle cx="32" cy="148" r="3.5" fill="var(--mascot-cream)" />
       </g>
-      <Body />
-      <Face />
-      <g transform="rotate(12 166 54)">
-        <rect x="146" y="20" width="40" height="56" rx="6" fill="var(--mascot-cream)" stroke="var(--mascot-accent)" strokeWidth="3.5" />
-        <path d="M154 36h24M154 48h24M154 60h14" stroke="var(--mascot-accent)" strokeWidth="2.5" strokeLinecap="round" />
+      <Head tilt={-6} />
+      <g transform="rotate(10 166 60)">
+        <rect x="145" y="26" width="38" height="54" rx="5" fill="var(--mascot-cream)" stroke="var(--mascot-accent)" strokeWidth="2.5" />
+        <path d="M153 42h22M153 52h22M153 62h14" stroke="var(--mascot-accent)" strokeWidth="2" strokeLinecap="round" />
       </g>
     </>
   ),
   projects: (
     <>
-      <Body />
-      <path d="M52 56c0-24 20-40 48-40s48 16 48 40v7H52Z" fill="#ffc247" stroke="var(--mascot-ink)" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M46 60h108" stroke="var(--mascot-ink)" strokeWidth="6" strokeLinecap="round" />
-      <Face />
-      <g transform="rotate(-35 164 146)">
-        <path d="M150 126h22v34h-22z" fill="var(--mascot-fur)" stroke="var(--mascot-ink)" strokeWidth="3.5" />
-        <path d="M150 128c-8 2-12 9-12 16 0 8 5 14 13 14" fill="none" stroke="var(--mascot-accent)" strokeWidth="6" strokeLinecap="round" />
+      <SittingBody />
+      <Head tilt={8} sweep={-14} />
+      <path d="M54 54c0-23 19-38 46-38s46 15 46 38v6H54Z" fill="#ffc247" {...OUTLINE} />
+      <path d="M48 60h104" stroke="var(--mascot-ink)" strokeWidth="4" strokeLinecap="round" />
+      <g transform="rotate(-38 166 152)">
+        <path d="M155 135h16v30h-16z" fill="var(--mascot-fur)" {...OUTLINE} />
+        <path d="M155 137c-7 2-11 8-11 14 0 7 5 13 12 13" fill="none" stroke="var(--mascot-accent)" strokeWidth="5" strokeLinecap="round" />
       </g>
-      <Sparkles />
     </>
   ),
   cv: (
     <>
-      <Body />
-      <path d="M100 142 80 158l20 20 20-20Z" fill="var(--mascot-cream)" stroke="var(--mascot-ink)" strokeWidth="3" strokeLinejoin="round" />
-      <path d="m100 158-9 12 9 14 9-14Z" fill="var(--mascot-secondary)" />
-      <Face />
+      <SittingBody />
+      <path d="M100 120 78 140l22 22 22-22Z" fill="var(--mascot-cream)" {...OUTLINE} />
+      <path d="m100 140-8 10 8 13 8-13Z" fill="var(--mascot-secondary)" />
+      <Head tilt={-3} />
       <g>
-        <rect x="6" y="146" width="62" height="40" rx="6" fill="var(--mascot-cream)" stroke="var(--mascot-ink)" strokeWidth="3.5" />
-        <path d="M22 158h30M22 168h20" stroke="var(--mascot-accent)" strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M2 188h70" stroke="var(--mascot-ink)" strokeWidth="5" strokeLinecap="round" />
+        <rect x="6" y="148" width="60" height="38" rx="5" fill="var(--mascot-cream)" {...OUTLINE} />
+        <path d="M22 160h28M22 170h18" stroke="var(--mascot-accent)" strokeWidth="2" strokeLinecap="round" />
+        <path d="M2 188h68" stroke="var(--mascot-ink)" strokeWidth="4" strokeLinecap="round" />
       </g>
     </>
   ),
   reading: (
     <>
-      <Body />
-      <Face />
-      <g fill="none" stroke="var(--mascot-accent)" strokeWidth="3.5">
-        <circle cx="78" cy="84" r="17" />
-        <circle cx="122" cy="84" r="17" />
-        <path d="M95 84h10M61 80l-10-4M139 80l10-4" strokeLinecap="round" />
-      </g>
+      <SittingBody />
+      <Head tilt={-8} sweep={6} glasses />
       <g>
-        <path d="M100 146c14-9 28-9 42 0v42c-14-9-28-9-42 0-14-9-28-9-42 0v-42c14-9 28-9 42 0Z" fill="var(--mascot-accent)" stroke="var(--mascot-ink)" strokeWidth="3.5" strokeLinejoin="round" />
-        <path d="M100 146v42M70 158h22M70 170h18M110 158h22M112 170h18" stroke="var(--mascot-cream)" strokeWidth="2.5" strokeLinecap="round" opacity="0.9" />
+        <path d="M100 146c14-8 28-8 42 0v40c-14-8-28-8-42 0-14-8-28-8-42 0v-40c14-8 28-8 42 0Z" fill="var(--mascot-accent)" {...OUTLINE} />
+        <path d="M100 146v40" stroke="var(--mascot-cream)" strokeWidth="2" />
+        <path d="M70 158h20M70 168h16M110 158h20M112 168h16" stroke="var(--mascot-cream)" strokeWidth="2" strokeLinecap="round" opacity="0.9" />
       </g>
     </>
   ),
   sports: (
     <>
-      <g stroke="var(--mascot-accent)" strokeWidth="4" strokeLinecap="round" opacity="0.8">
-        <path d="M6 58h24M2 76h20M8 94h24" />
+      <g stroke="var(--mascot-accent)" strokeWidth="3.5" strokeLinecap="round" opacity="0.75">
+        <path d="M4 60h26M0 78h20M6 96h24" />
       </g>
-      <g transform="rotate(-10 100 120)">
-        <Body />
-        <path d="M70 186c-12 8-24 12-38 8" fill="none" stroke="var(--mascot-fur)" strokeWidth="14" strokeLinecap="round" />
-        <ellipse cx="26" cy="194" rx="13" ry="8" fill="var(--mascot-accent)" stroke="var(--mascot-ink)" strokeWidth="3" />
-        <Face />
+      <g transform="rotate(-12 100 110)">
+        <path d="M140 166c22-6 34-22 32-38-1-8-7-11-12-7 5 14-6 25-22 30" fill="var(--mascot-fur)" {...OUTLINE} />
+        <path d="M64 128c12-14 30-20 48-18 20 2 34 12 38 26 4 12-2 22-14 26-18 6-40 4-56-6-12-8-16-20-16-28Z" fill="var(--mascot-fur)" {...OUTLINE} />
+        <path d="M78 130c8-6 18-8 28-6-8 6-12 14-12 24Z" fill="var(--mascot-cream)" />
+        <path d="M86 154c-10 6-18 16-24 30" fill="none" stroke="var(--mascot-fur)" strokeWidth="13" strokeLinecap="round" />
+        <path d="M130 150c10 6 18 14 24 26" fill="none" stroke="var(--mascot-fur)" strokeWidth="13" strokeLinecap="round" />
+        <path d="M102 158c-4 10-4 20 0 28" fill="none" stroke="var(--mascot-cream)" strokeWidth="11" strokeLinecap="round" />
+        <ellipse cx="58" cy="186" rx="14" ry="7" fill="var(--mascot-cream)" {...OUTLINE} />
+        <ellipse cx="158" cy="180" rx="14" ry="7" fill="var(--mascot-cream)" {...OUTLINE} />
+        <ellipse cx="102" cy="188" rx="13" ry="7" fill="var(--mascot-cream)" {...OUTLINE} />
+        <Head tilt={12} sweep={-28} />
       </g>
       <Sparkles />
     </>
   ),
   anime: (
     <>
-      <Body />
-      <Face />
+      <SittingBody />
+      <Head tilt={5} sweep={8} />
       <g>
-        <rect x="4" y="126" width="60" height="42" rx="9" fill="var(--mascot-accent)" stroke="var(--mascot-ink)" strokeWidth="3.5" />
-        <rect x="11" y="133" width="46" height="28" rx="4" fill="var(--mascot-cream)" />
-        <path d="m24 140 18 7-18 7Z" fill="var(--mascot-secondary)" />
-        <path d="M20 174h28" stroke="var(--mascot-ink)" strokeWidth="5" strokeLinecap="round" />
+        <rect x="4" y="126" width="58" height="42" rx="8" fill="var(--mascot-accent)" {...OUTLINE} />
+        <rect x="11" y="133" width="44" height="28" rx="4" fill="var(--mascot-cream)" />
+        <path d="m25 140 17 7-17 7Z" fill="var(--mascot-secondary)" />
+        <path d="M22 174h26" stroke="var(--mascot-ink)" strokeWidth="4" strokeLinecap="round" />
       </g>
-      <g transform="rotate(8 168 158)">
-        <path d="m148 148 8 40h28l8-40Z" fill="var(--mascot-cream)" stroke="var(--mascot-ink)" strokeWidth="3.5" strokeLinejoin="round" />
+      <g transform="rotate(8 170 158)">
+        <path d="m151 148 7 38h27l7-38Z" fill="var(--mascot-cream)" {...OUTLINE} />
         <g fill="var(--mascot-accent)">
-          <circle cx="156" cy="142" r="8" />
-          <circle cx="172" cy="136" r="9" />
-          <circle cx="188" cy="142" r="7" />
+          <circle cx="159" cy="142" r="7" />
+          <circle cx="174" cy="137" r="8" />
+          <circle cx="189" cy="142" r="6" />
         </g>
       </g>
-      <Sparkles />
     </>
   ),
 };
@@ -170,7 +230,7 @@ export default function Mascot({ page }) {
   return (
     <span className="mascot" aria-hidden="true">
       <svg viewBox="0 0 200 200" role="presentation">
-        {ART[page] || ART.main}
+        {SCENES[page] || SCENES.home}
       </svg>
     </span>
   );

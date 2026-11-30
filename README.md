@@ -167,10 +167,11 @@ background, surfaces and accents instead of snapping. Dark mode and
 `prefers-reduced-motion` are handled the same way.
 
 The **border collie mascot** is an inline flat anime-style SVG in
-`src/components/Mascot.jsx`, sitting right next to each page headline. It uses
-flat fur and cream patches, big highlighted eyes, pink cheeks and the page
-accent colour via CSS variables, so it follows both the palette and the
-light/dark theme. Each version matches its page: waving hello (home), beside a
+`src/components/Mascot.jsx`, sitting right next to each page headline. It is
+modelled on `public/assets/img/mascot-border-collie.jpg` — shaggy black-and-white
+coat, amber eyes, blush and a happy tongue — with flatter solid fills, thinner
+outlines and a pose per page. The page accent colour comes from CSS variables,
+so the mascot follows both the palette and the light/dark theme. Each version matches its page: waving hello (home), beside a
 robot and paper (publications), in a hard hat with a wrench (projects), in a
 suit at a laptop (CV), in glasses with an open book (reading), running (sports),
 and watching TV with popcorn (anime). The old single-colour line mascots are
