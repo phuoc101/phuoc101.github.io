@@ -6,7 +6,7 @@ WORKDIR /app
 
 # Install dependencies first so this layer is cached across content edits.
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --no-audit --no-fund
 
 # Copy configuration, source code, and assets
 COPY index.html vite.config.js ./
@@ -19,6 +19,11 @@ RUN npm run build
 
 # ---------- Runtime stage ----------
 FROM nginx:1.27-alpine AS serve
+
+LABEL org.opencontainers.image.title="phuoc101-portfolio" \
+      org.opencontainers.image.description="React academic portfolio served by nginx"
+
+ENV NODE_ENV=production
 
 # SPA fallback and optimized caching
 COPY nginx.conf /etc/nginx/conf.d/default.conf
