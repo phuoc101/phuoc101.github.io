@@ -153,10 +153,13 @@ gets `data-section="main|other"`, `data-page="..."` and `data-theme="dark|light"
 from the router. Main pages use violet/coral/teal accents; `Other` pages switch
 to warm amber (reading) and coral/lime (sports) palettes.
 
-The wallpapers in `public/assets/bg/` are **abstract shapes only** — one
-distinct composition per page in that page's palette (rings, waves, rounded
-tiles, arcs, chevrons and circles). No characters or text are drawn into the
-background.
+The wallpaper is an animated SVG layer (`src/components/Backdrop.jsx`) with
+**eight flat icon silhouettes** per page — books, paper planes, laptops, cups,
+stars, gears, dumbbells, running shoes, TVs, popcorn and more, chosen to match
+each page's topic. All icons share the same 12-point outline structure, so when
+you switch pages they **morph into the new page's icons** over ~0.85s while
+their fill colours fade smoothly to the new palette (and again when you toggle
+dark mode). `prefers-reduced-motion` skips the animation.
 
 The **border collie mascot** lives in `public/assets/mascot/` and sits right
 next to each page headline. Every mascot is a single-colour line drawing applied
@@ -164,10 +167,9 @@ as a CSS mask, so it inherits the page's `--primary` colour and fades quietly
 into the wallpaper. Each one matches its page: waving hello (home), beside a
 robot and paper (publications), in a hard hat with a wrench (projects), in a
 suit at a laptop (CV), in glasses with an open book (reading), running (sports),
-and watching TV with popcorn (anime). The previous illustrative backgrounds and
-photo-based mascot are archived in `legacy/design-archive/`. Switching tabs
-slides the new page in with an eased transition; animations respect
-`prefers-reduced-motion`.
+and watching TV with popcorn (anime). Older illustrative and abstract wallpapers
+and the photo-based mascot are archived in `legacy/design-archive/`. Switching
+tabs also slides the new page in with an eased transition.
 
 ## Assets
 
