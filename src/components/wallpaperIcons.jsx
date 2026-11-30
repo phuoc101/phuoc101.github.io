@@ -164,6 +164,79 @@ const ICONS = {
       <circle cx="50" cy="50" r="6" fill="var(--c3)" />
     </>
   ),
+  racket: (
+    <g transform="rotate(-28 50 50)">
+      <ellipse cx="50" cy="36" rx="27" ry="32" fill="var(--c1)" />
+      <ellipse cx="50" cy="36" rx="21" ry="26" fill="var(--c2)" />
+      <g {...line} stroke="var(--c3)" strokeWidth="2" opacity="0.75">
+        <path d="M36 20h28M31 30h38M29 40h42M31 50h38M36 60h28" />
+        <path d="M38 18v36M50 12v48M62 18v36" />
+      </g>
+      <path d="M43 68h14l-2 26h-10Z" fill="var(--c3)" />
+    </g>
+  ),
+  shuttle: (
+    <>
+      <path d="M22 16h56L60 58H40Z" fill="var(--c1)" />
+      <path d="M40 58h20l-4 24h-12Z" fill="var(--c2)" />
+      <g {...line} stroke="var(--c3)" strokeWidth="3" opacity="0.7">
+        <path d="M33 32h34M37 46h26" />
+      </g>
+      <path d="M45 82h10" stroke="var(--c3)" strokeWidth="4" strokeLinecap="round" />
+    </>
+  ),
+  runner: (
+    <>
+      <circle cx="64" cy="16" r="9" fill="var(--c1)" />
+      <g {...line} strokeWidth="9">
+        <path d="M58 30 44 52" stroke="var(--c2)" />
+        <path d="m44 52-18 14M44 52l20 24" stroke="var(--c1)" />
+      </g>
+      <g {...line} stroke="var(--c3)" strokeWidth="7">
+        <path d="M53 36 32 28M52 42l18 8" />
+      </g>
+      <circle cx="26" cy="66" r="5" fill="var(--c3)" />
+      <circle cx="66" cy="78" r="5" fill="var(--c3)" />
+    </>
+  ),
+  mountain: (
+    <>
+      <path d="M6 82 40 28l18 24 12-16 24 46Z" fill="var(--c1)" />
+      <path d="m40 28 10 14-10 6-9-6Z" fill="var(--c3)" />
+      <path d="M6 82h88" stroke="var(--c2)" strokeWidth="7" strokeLinecap="round" />
+      <g {...line} stroke="var(--c2)" strokeWidth="4">
+        <path d="M72 22v22" />
+        <path d="M72 23h18l-5 7 5 7H72" fill="var(--c2)" stroke="none" />
+      </g>
+    </>
+  ),
+  swimmer: (
+    <>
+      <circle cx="26" cy="42" r="9" fill="var(--c1)" />
+      <path d="M34 43h34" stroke="var(--c2)" strokeWidth="12" strokeLinecap="round" />
+      <g {...line} stroke="var(--c3)" strokeWidth="7">
+        <path d="M52 37 68 22M68 46l16 8" />
+      </g>
+      <path d="M10 72c10-8 18 8 28 0s18 8 28 0 18 8 26 0" {...line} stroke="var(--c1)" strokeWidth="5" />
+      <path d="M14 86c10-8 18 8 28 0s18 8 28 0" {...line} stroke="var(--c3)" strokeWidth="4" />
+    </>
+  ),
+  waves: (
+    <>
+      <path d="M8 34c12-12 24 12 36 0s24 12 48-4" {...line} stroke="var(--c1)" strokeWidth="9" />
+      <path d="M8 54c12-12 24 12 36 0s24 12 48-4" {...line} stroke="var(--c2)" strokeWidth="9" />
+      <path d="M8 74c12-12 24 12 36 0s24 12 48-4" {...line} stroke="var(--c3)" strokeWidth="9" />
+    </>
+  ),
+  barbell: (
+    <>
+      <rect x="8" y="46" width="84" height="8" rx="4" fill="var(--c2)" />
+      <rect x="10" y="28" width="13" height="44" rx="5" fill="var(--c1)" />
+      <rect x="25" y="35" width="8" height="30" rx="3" fill="var(--c3)" />
+      <rect x="77" y="28" width="13" height="44" rx="5" fill="var(--c1)" />
+      <rect x="67" y="35" width="8" height="30" rx="3" fill="var(--c3)" />
+    </>
+  ),
 };
 
 export function WallpaperIcon({ name }) {

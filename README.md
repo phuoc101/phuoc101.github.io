@@ -156,8 +156,9 @@ to warm amber (reading) and coral/lime (sports) palettes.
 The wallpaper is an animated SVG layer (`src/components/Backdrop.jsx`) with
 **eight flat, multi-colour object drawings** per page (`wallpaperIcons.jsx`):
 open books with bookmarks, paper planes, laptops, coffee cups, graduation caps,
-gears, dumbbells, lightning bolts, running shoes, TVs, popcorn boxes, flowers
-and more. Each slot pairs a 12-point base shape with a real object icon: the
+gears, dumbbells, lightning bolts, running shoes, TVs, popcorn boxes, flowers,
+badminton rackets and shuttlecocks, a runner, a mountain, a swimmer, waves and
+a barbell. Each slot pairs a 12-point base shape with a real object icon: the
 base **morphs** into the next page's shape over ~0.85s while the object icons
 **crossfade** above it, and all three colours of every object fade smoothly to
 the new palette. The professional → fun (`Other`) transition also crossfades two
