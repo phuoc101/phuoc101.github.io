@@ -1695,6 +1695,9 @@ time,
   font-size: 1.5rem;
 }
 
+/* Status counters come from the data, so the number of tiles varies. */
+.anime-summary { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
 .anime-card__top {
   display: flex;
   align-items: center;
@@ -1702,8 +1705,6 @@ time,
   gap: 10px;
 }
 
-.anime-card__top .mono { color: var(--faint); font-size: 0.72rem; }
-.anime-card__studio { color: var(--muted); font-size: 0.78rem; font-weight: 500; }
 .anime-card__rating { color: var(--amber); font-size: 1rem; letter-spacing: 2px; }
 
 /* ============================================================

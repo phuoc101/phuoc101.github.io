@@ -2,22 +2,14 @@ import { useMemo, useState } from 'react';
 import Icon from '../components/Icon';
 import Mascot from '../components/Mascot';
 import Markdown from '../components/Markdown';
-import { Badge, EmptyState, ProgressBar, Tags } from '../components/UI';
+import { Badge, EmptyState, Tags } from '../components/UI';
 import { anime, pages } from '../lib/content';
-import { animeStatus, hashHue, initials, readingProgress } from '../lib/helpers';
+import { hashHue, initials } from '../lib/helpers';
 
-const filters = [
-  { key: 'all', label: 'All titles' },
-  { key: 'watching', label: 'Watching' },
-  { key: 'completed', label: 'Completed' },
-  { key: 'planned', label: 'Plan to Watch' },
-];
-
-const toneFor = {
-  watching: 'accent',
-  completed: 'success',
-  planned: 'muted',
-};
+// Each entry carries a title, type, status, rating and tags. The page reads
+// those five fields only, and derives its chips and counters from the status
+// values the markdown files actually use ("completed", "Up to season 1", ...).
+const statusOf = (item) => String(item.status || 'Unlisted').trim();
 
 function AnimeCover({ item }) {
   if (item.cover) {
@@ -28,7 +20,7 @@ function AnimeCover({ item }) {
     <div className="generated-cover anime-cover" style={{ '--cover-hue': hue }} aria-hidden="true">
       <span className="anime-cover__sparkle">✦</span>
       <strong>{initials(item.title)}</strong>
-      <small>{item.type}</small>
+      <small>{item.tags?.[0] || item.type || 'title'}</small>
     </div>
   );
 }
@@ -37,23 +29,31 @@ export default function Anime() {
   const [status, setStatus] = useState('all');
   const [type, setType] = useState('all');
 
+  const statuses = useMemo(() => {
+    const counts = new Map();
+    anime.forEach((item) => {
+      const label = statusOf(item);
+      counts.set(label, (counts.get(label) || 0) + 1);
+    });
+    return [...counts.entries()].map(([label, count]) => ({ label, count }));
+  }, []);
+
   const types = useMemo(
     () => [...new Set(anime.map((item) => item.type).filter(Boolean))].sort(),
     [],
   );
 
-  const counts = {
-    all: anime.length,
-    watching: anime.filter((item) => animeStatus(item.status).key === 'watching').length,
-    completed: anime.filter((item) => animeStatus(item.status).key === 'completed').length,
-    planned: anime.filter((item) => animeStatus(item.status).key === 'planned').length,
-  };
-
+  const total = anime.length;
   const filtered = anime.filter((item) => {
-    const matchesStatus = status === 'all' || animeStatus(item.status).key === status;
+    const matchesStatus = status === 'all' || statusOf(item) === status;
     const matchesType = type === 'all' || item.type === type;
     return matchesStatus && matchesType;
   });
+
+  const chips = [
+    { key: 'all', label: 'All titles', count: total },
+    ...statuses.map(({ label, count }) => ({ key: label, label, count })),
+  ];
 
   return (
     <div className="container page theme-page">
@@ -66,42 +66,44 @@ export default function Anime() {
         <Markdown>{pages.anime?.body}</Markdown>
       </header>
 
-      <div className="reading-summary">
-        {filters.filter((filter) => filter.key !== 'all').map((filter) => (
+      <div className="reading-summary anime-summary">
+        {statuses.map(({ label, count }) => (
           <button
             type="button"
             className="reading-stat"
-            key={filter.key}
-            onClick={() => setStatus(filter.key)}
+            key={label}
+            onClick={() => setStatus(label)}
           >
-            <Icon name={filter.key === 'watching' ? 'tv' : filter.key === 'completed' ? 'check' : 'spark'} size={18} />
-            <strong>{String(counts[filter.key]).padStart(2, '0')}</strong>
-            <span>{filter.label}</span>
+            <Icon name={label.toLowerCase() === 'completed' ? 'check' : 'spark'} size={18} />
+            <strong>{String(count).padStart(2, '0')}</strong>
+            <span>{label}</span>
           </button>
         ))}
       </div>
 
       <div className="filter-bar filter-bar--other">
-        <div className="chip-group" role="group" aria-label="Filter by watch status">
-          {filters.map((filter) => (
+        <div className="chip-group" role="group" aria-label="Filter by status">
+          {chips.map((chip) => (
             <button
               type="button"
-              key={filter.key}
-              className={`chip ${status === filter.key ? 'is-active' : ''}`}
-              onClick={() => setStatus(filter.key)}
+              key={chip.key}
+              className={`chip ${status === chip.key ? 'is-active' : ''}`}
+              onClick={() => setStatus(chip.key)}
             >
-              {filter.label}
-              <span className="chip__count">{counts[filter.key]}</span>
+              {chip.label}
+              <span className="chip__count">{chip.count}</span>
             </button>
           ))}
         </div>
-        <label className="select-field">
-          <Icon name="spark" size={15} />
-          <select value={type} onChange={(event) => setType(event.target.value)} aria-label="Filter by type">
-            <option value="all">All types</option>
-            {types.map((option) => <option value={option} key={option}>{option}</option>)}
-          </select>
-        </label>
+        {types.length > 1 && (
+          <label className="select-field">
+            <Icon name="spark" size={15} />
+            <select value={type} onChange={(event) => setType(event.target.value)} aria-label="Filter by type">
+              <option value="all">All types</option>
+              {types.map((option) => <option value={option} key={option}>{option}</option>)}
+            </select>
+          </label>
+        )}
       </div>
 
       {filtered.length === 0 ? (
@@ -109,44 +111,27 @@ export default function Anime() {
       ) : (
         <div className="book-grid">
           {filtered.map((item) => {
-            const info = animeStatus(item.status);
-            const progress = readingProgress(item);
+            const label = statusOf(item);
             return (
               <article className="book-card anime-card" key={item.slug}>
                 <div className="book-card__cover">
                   <AnimeCover item={item} />
-                  <Badge tone={toneFor[info.key] || 'default'}>{info.label}</Badge>
+                  <Badge tone={label.toLowerCase() === 'completed' ? 'success' : 'accent'}>
+                    {label}
+                  </Badge>
                 </div>
                 <div className="book-card__body">
-                  <div className="anime-card__top">
-                    <Badge tone="outline">{item.type}</Badge>
-                    {item.year && <span className="mono">{item.year}</span>}
-                  </div>
+                  {item.type && (
+                    <div className="anime-card__top">
+                      <Badge tone="outline">{item.type}</Badge>
+                    </div>
+                  )}
                   <h2>{item.title}</h2>
-                  {item.studio && <p className="anime-card__studio">{item.studio}</p>}
-                  <div className="book-card__meta mono">
-                    <span>
-                      {item.total
-                        ? `${item.current || 0} / ${item.total} ${item.unit || 'episodes'}`
-                        : 'not started yet'}
-                    </span>
-                  </div>
-                  <div className="progress-row">
-                    <span>Progress</span>
-                    <strong>{progress}%</strong>
-                  </div>
-                  <ProgressBar value={progress} label={`${item.title} progress`} />
                   {item.rating && (
                     <div className="anime-card__rating" aria-label={`Rated ${item.rating} out of 5`}>
                       {'★'.repeat(Math.min(5, Number(item.rating)))}
                       {'☆'.repeat(Math.max(0, 5 - Number(item.rating)))}
                     </div>
-                  )}
-                  {item.body && (
-                    <details className="disclosure disclosure--book">
-                      <summary>Notes</summary>
-                      <Markdown>{item.body}</Markdown>
-                    </details>
                   )}
                   <Tags items={item.tags} />
                 </div>

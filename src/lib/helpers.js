@@ -39,24 +39,6 @@ export function readingStatus(status) {
   };
 }
 
-const ANIME_STATUS_MAP = {
-  watching: { key: 'watching', label: 'Watching' },
-  reading: { key: 'watching', label: 'Watching' },
-  'in-progress': { key: 'watching', label: 'Watching' },
-  completed: { key: 'completed', label: 'Completed' },
-  finished: { key: 'completed', label: 'Completed' },
-  planned: { key: 'planned', label: 'Plan to Watch' },
-  'plan-to-watch': { key: 'planned', label: 'Plan to Watch' },
-  queue: { key: 'planned', label: 'Plan to Watch' },
-};
-
-export function animeStatus(status) {
-  return ANIME_STATUS_MAP[String(status || '').toLowerCase()] || {
-    key: 'planned',
-    label: 'Plan to Watch',
-  };
-}
-
 export function readingProgress(book) {
   if (book.progress !== undefined && book.progress !== null) {
     return Math.max(0, Math.min(100, Number(book.progress) || 0));
