@@ -23,6 +23,13 @@ education:
     end: "2020"
 
 experience:
+  - company: "University of Freiburg"
+    position: "Visiting Doctoral Researcher"
+    location: "Freiburg, Germany"
+    start: "2026-10"
+    end: "Present"
+    summary: "Visit Robot Learning Lab, working on routine-aware proactive robot assistance."
+
   - company: "Aalto University"
     position: "Doctoral Researcher"
     location: "Espoo, Finland"
