@@ -1106,19 +1106,24 @@ time,
 
 .page-headline h1 { margin-bottom: 18px; }
 
+/* Mascot slot: a fixed height keeps every pose the same visual size across
+   pages, while the width adapts to each pose's aspect ratio. The slot itself
+   stays constant so switching tabs never shifts the headline. */
 .mascot {
   flex: none;
-  display: block;
-  width: clamp(84px, 10vw, 140px);
-  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: clamp(84px, 10vw, 140px);
+  width: clamp(109px, 12.9vw, 181px);
   pointer-events: none;
 }
 
 .mascot img {
   display: block;
-  width: 100%;
   height: 100%;
-  object-fit: contain;
+  width: auto;
+  max-width: 100%;
 }
 
 .filter-bar {
@@ -1829,7 +1834,7 @@ time,
 
   .section { padding-top: 42px; }
   .page-backdrop { opacity: 0.65; }
-  .mascot { width: 84px; }
+  .mascot { height: 84px; width: 109px; }
   .stats-strip,
   .reading-summary,
   .news-grid,
