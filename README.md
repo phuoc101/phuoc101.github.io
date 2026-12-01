@@ -167,17 +167,23 @@ background, surfaces and accents instead of snapping. Dark mode and
 `prefers-reduced-motion` are handled the same way.
 
 The **penguin mascot** is a flat anime-style illustration sitting next to each
-page headline: a nerdy tech-bro penguin in an open hoodie and sunglasses, trying
-a little too hard to look cool. One pose per page lives in
+page headline: a nerdy tech-bro penguin in sunglasses, trying a little too hard
+to look cool. One pose per page lives in
 `public/assets/img/mascots/penguin-*.png` (transparent cut-outs) and is wired up
 in `src/components/Mascot.jsx`, so a pose is swapped just by replacing the PNG
-or repointing the entry. Each version matches its page: waving with a coffee mug
-(home), paper and microphone (publications), typing on a laptop wired to a robot
-(projects), blazer, badge and diploma (CV), reading a book (reading), running in
-neon running shoes (sports), and hugging an anime body pillow with a deadpan
-face (anime). The old single-colour line mascots and earlier mascot designs are
-archived in `legacy/design-archive/`. Switching tabs slides the new page in
-while the text fades a touch slower.
+or repointing the entry. Each version matches its page: a Finnish doctoral top
+hat, a "Making robots read the room" T-shirt, a laptop wired to a floating robot,
+a badminton racket and a hiking backpack (home), paper and microphone
+(publications), typing on a laptop wired to a robot (projects), blazer, badge and
+diploma (CV), reading a book (reading), running in neon running shoes (sports),
+and hugging an anime body pillow with a deadpan face (anime). The old
+single-colour line mascots and earlier mascot designs are archived in
+`legacy/design-archive/`. Switching tabs slides the new page in while the text
+fades a touch slower.
+
+The home page also has a **fun-facts card**: the "Click me to see fun things"
+button pops up a random fact from the `fun_facts` list in
+`content/pages/about.md`, so new facts are added in Markdown with no code edits.
 
 ## Assets
 

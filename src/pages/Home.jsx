@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import FunFacts from '../components/FunFacts';
 import Icon from '../components/Icon';
 import Mascot from '../components/Mascot';
 import Markdown from '../components/Markdown';
@@ -92,6 +93,8 @@ export default function Home() {
           </div>
         ))}
       </section>
+
+      <FunFacts facts={about.fun_facts} />
 
       <section className="container section">
         <SectionHead kicker="a little about me" title="About" />
