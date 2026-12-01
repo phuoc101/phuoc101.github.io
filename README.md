@@ -182,9 +182,12 @@ single-colour line mascots and earlier mascot designs are archived in
 `legacy/design-archive/`. Switching tabs slides the new page in while the text
 fades a touch slower.
 
-The home page also has a **fun-facts card**: the "Click me to see fun things"
-button pops up a random fact from the `fun_facts` list in
-`content/pages/about.md`, so new facts are added in Markdown with no code edits.
+The home page mascot is also a **button**: clicking the penguin pops a speech
+bubble with a random fact from the `fun_facts` list in
+`content/pages/about.md` (add or edit facts in Markdown, no code edits), and
+"Another one" in the bubble draws a different fact. On wide screens the bubble
+floats above the penguin; below 1000px it sits under the headline so it never
+covers the intro text.
 
 ## Assets
 

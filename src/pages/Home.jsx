@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import FunFacts from '../components/FunFacts';
+import FunFactBubble from '../components/FunFactBubble';
 import Icon from '../components/Icon';
 import Mascot from '../components/Mascot';
 import Markdown from '../components/Markdown';
@@ -16,6 +17,19 @@ const socials = [
 
 export default function Home() {
   const countries = about.countries || [];
+  const facts = about.fun_facts || [];
+  const [factIndex, setFactIndex] = useState(null);
+  const [factRound, setFactRound] = useState(0);
+
+  // Pick a fact the visitor hasn't just seen, and re-key the card so the pop
+  // animation replays on every click (including clicking the penguin again).
+  const pickFact = () => {
+    if (!facts.length) return;
+    let next = Math.floor(Math.random() * facts.length);
+    if (facts.length > 1 && next === factIndex) next = (next + 1) % facts.length;
+    setFactIndex(next);
+    setFactRound((n) => n + 1);
+  };
 
   const stats = [
     { value: publications.length, label: 'Publications', suffix: 'papers' },
@@ -32,11 +46,18 @@ export default function Home() {
             <span className="hero__location">{site.location}</span>
           </div>
           <p className="hero__eyebrow">Robotics researcher · runner · reader</p>
-          <div className="hero__title-row">
-            <h1 className="hero__title">
-              Hi, I&apos;m <span>{site.short_name || site.name}</span>.
-            </h1>
-            <Mascot page="main" />
+          <div className="hero__intro">
+            <div className="hero__title-row">
+              <h1 className="hero__title">
+                Hi, I&apos;m <span>{site.short_name || site.name}</span>.
+              </h1>
+              <Mascot page="main" onClick={pickFact} label="Show a random fun fact" />
+            </div>
+            <FunFactBubble
+              fact={factIndex === null ? null : facts[factIndex]}
+              round={factRound}
+              onNext={pickFact}
+            />
           </div>
           <p className="hero__subtitle">{site.subtitle}</p>
           <p className="hero__summary">{cv.summary}</p>
@@ -93,8 +114,6 @@ export default function Home() {
           </div>
         ))}
       </section>
-
-      <FunFacts facts={about.fun_facts} />
 
       <section className="container section">
         <SectionHead kicker="a little about me" title="About" />

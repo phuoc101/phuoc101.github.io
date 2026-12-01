@@ -1023,140 +1023,105 @@ time,
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.fun-facts__panel {
+/* ---------- Mascot chat: click the penguin for a random fact ---------- */
+.hero__intro {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(20px, 3vw, 40px);
-  align-items: center;
-  padding: clamp(24px, 3.5vw, 40px);
-  border-radius: calc(var(--radius) + 6px);
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--secondary) 20%, transparent), transparent 46%),
-    radial-gradient(circle at 92% 88%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 52%),
-    var(--surface);
-  box-shadow: var(--shadow-1);
-  overflow: hidden;
+  margin-top: 14px;
 }
 
-.fun-facts__panel::after {
+/* The penguin itself is the button on the home page. */
+.mascot.mascot--button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s ease;
+}
+
+.mascot--button img {
+  animation: mascotBob 3.6s ease-in-out infinite;
+}
+
+.mascot--button:hover { transform: translateY(-3px) scale(1.05) rotate(-1.5deg); }
+.mascot--button:active { transform: translateY(0) scale(0.96); }
+
+.mascot--button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 8px;
+  border-radius: 20px;
+}
+
+@keyframes mascotBob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(-1.6deg); }
+}
+
+.fact-bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 3;
+  /* The bubble floats over the empty space right of the status row and the
+     eyebrow line, so it must stop short of their text as the column narrows. */
+  width: clamp(196px, calc(100% - 290px), 280px);
+  padding: 13px 16px 12px;
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+/* Tail, pointing down at the penguin's head. */
+.fact-bubble::after {
   content: '';
   position: absolute;
-  right: -46px;
-  bottom: -70px;
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: var(--tertiary-container);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.fun-facts__lead { position: relative; z-index: 1; }
-
-.fun-facts__kicker {
-  color: var(--primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.fun-facts__title {
-  margin-top: 6px;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  line-height: 1.1;
-}
-
-.fun-facts__copy {
-  margin-top: 8px;
-  color: var(--muted);
-  max-width: 34ch;
-}
-
-.fun-facts__button {
-  margin-top: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 22px;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #fff;
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 12px 26px color-mix(in srgb, var(--primary) 32%, transparent);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.fun-facts__button:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 16px 32px color-mix(in srgb, var(--primary) 38%, transparent);
-}
-
-.fun-facts__button:active { transform: scale(0.95); }
-
-.fun-facts__emoji {
-  display: inline-block;
-  animation: emojiWiggle 2.6s ease-in-out infinite;
-}
-
-@keyframes emojiWiggle {
-  0%, 100% { transform: rotate(-8deg) scale(1); }
-  50% { transform: rotate(8deg) scale(1.14); }
-}
-
-.fun-facts__stage {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  min-height: 160px;
-}
-
-.fun-facts__empty {
-  width: 100%;
-  padding: 26px;
-  border: 1.5px dashed color-mix(in srgb, var(--primary) 35%, var(--line));
-  border-radius: var(--radius);
-  text-align: center;
-  color: var(--faint);
-  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
-}
-
-.fun-facts__empty span { display: block; font-size: 1.7rem; margin-bottom: 6px; }
-
-.fun-facts__card {
-  position: relative;
-  width: 100%;
-  padding: 26px 30px 24px;
-  border-radius: calc(var(--radius) + 4px);
-  border: 1px solid color-mix(in srgb, var(--primary) 38%, var(--line));
+  right: 88px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
   background: var(--surface);
-  box-shadow: 0 20px 44px color-mix(in srgb, var(--primary) 16%, transparent);
-  animation: funFactPop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  border-right: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
 }
 
-.fun-facts__card p {
-  font-size: 1.08rem;
+.fact-bubble__text {
+  font-size: 0.87rem;
   font-weight: 600;
   line-height: 1.45;
 }
 
-.fun-facts__spark {
-  position: absolute;
-  top: -14px;
-  right: 20px;
-  font-size: 1.45rem;
-  animation: sparklePop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.15s both;
+.fact-bubble__hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.fun-facts__again {
-  margin-top: 16px;
+.fact-bubble__hint em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.fact-bubble__pop {
+  animation: bubblePop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  transform-origin: 82% 100%;
+}
+
+@keyframes bubblePop {
+  0% { opacity: 0; transform: scale(0.82) translateY(4px); }
+  60% { opacity: 1; transform: scale(1.045) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.fact-bubble__again {
+  margin-top: 7px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1165,25 +1130,12 @@ time,
   background: none;
   color: var(--primary);
   font: inherit;
-  font-weight: 700;
+  font-size: 0.79rem;
+  font-weight: 800;
   cursor: pointer;
 }
 
-.fun-facts__again:hover { text-decoration: underline; }
-
-@keyframes funFactPop {
-  0% { opacity: 0; transform: scale(0.8) rotate(-2deg); }
-  60% { opacity: 1; transform: scale(1.04) rotate(1deg); }
-  82% { transform: scale(0.98) rotate(-0.4deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0); }
-}
-
-@keyframes sparklePop {
-  0% { opacity: 0; transform: scale(0.4) rotate(-20deg); }
-  70% { opacity: 1; transform: scale(1.25) rotate(8deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0); }
-}
-
+.fact-bubble__again:hover { text-decoration: underline; }
 .news-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2005,9 +1957,32 @@ time,
   .athlete-bar__strava .btn { margin-left: 0; }
 }
 
-@media (max-width: 880px) {
-  .fun-facts__panel { grid-template-columns: 1fr; }
-  .fun-facts__stage { min-height: 0; }
+@media (max-width: 1000px) {
+  /* Once the copy column gets narrow the bubble can't float clear of the
+     status row, so it drops below the headline and reads as the penguin's
+     line, with the tail pointing back up at it. */
+  .fact-bubble {
+    position: static;
+    width: min(420px, 100%);
+    margin: 14px 0 0 auto;
+  }
+
+  .fact-bubble::after {
+    right: auto;
+    left: 14px;
+    top: -7px;
+    bottom: auto;
+    border-right: 0;
+    border-bottom: 0;
+    border-top: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
+    border-left: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
+  }
+}
+
+@media (max-width: 600px) {
+  /* On phones the penguin ends the headline row, so the tail moves right. */
+  .fact-bubble { width: 100%; }
+  .fact-bubble::after { left: auto; right: 26px; }
 }
 
 @media (max-width: 720px) {

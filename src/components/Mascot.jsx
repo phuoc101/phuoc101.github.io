@@ -21,12 +21,32 @@ const POSES = {
 // Home passes "main"; keep it as an alias for the waving pose.
 const ALIASES = { main: 'home' };
 
-export default function Mascot({ page }) {
+/**
+ * Renders a mascot pose. Pass `onClick` to make the penguin itself a button
+ * (the home page uses it to pop a random fun fact); without it the mascot is
+ * purely decorative and ignored by screen readers and the pointer.
+ */
+export default function Mascot({ page, onClick, label }) {
   const key = ALIASES[page] || page;
   const pose = POSES[key] || POSES.home;
+  const img = <img src={`/assets/img/mascots/${pose}.png?v=${ART_VERSION}`} alt="" />;
+
+  if (!onClick) {
+    return (
+      <span className="mascot" aria-hidden="true">
+        {img}
+      </span>
+    );
+  }
+
   return (
-    <span className="mascot" aria-hidden="true">
-      <img src={`/assets/img/mascots/${pose}.png?v=${ART_VERSION}`} alt="" />
-    </span>
+    <button
+      type="button"
+      className="mascot mascot--button"
+      onClick={onClick}
+      aria-label={label || 'Show a random fun fact'}
+    >
+      {img}
+    </button>
   );
 }
