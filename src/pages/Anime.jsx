@@ -66,7 +66,7 @@ export default function Anime() {
         <Markdown>{pages.anime?.body}</Markdown>
       </header>
 
-      <div className="reading-summary anime-summary">
+      <div className="reading-summary">
         {statuses.map(({ label, count }) => (
           <button
             type="button"

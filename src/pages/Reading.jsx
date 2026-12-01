@@ -71,18 +71,20 @@ export default function Reading() {
       </header>
 
       <div className="reading-summary">
-        {filters.filter((filter) => filter.key !== 'all').map((filter) => (
-          <button
-            type="button"
-            className="reading-stat"
-            key={filter.key}
-            onClick={() => setStatus(filter.key)}
-          >
-            <Icon name={filter.key === 'reading' ? 'book' : filter.key === 'completed' ? 'check' : 'target'} size={18} />
-            <strong>{String(counts[filter.key]).padStart(2, '0')}</strong>
-            <span>{filter.label}</span>
-          </button>
-        ))}
+        {filters
+          .filter((filter) => filter.key !== 'all' && counts[filter.key] > 0)
+          .map((filter) => (
+            <button
+              type="button"
+              className="reading-stat"
+              key={filter.key}
+              onClick={() => setStatus(filter.key)}
+            >
+              <Icon name={filter.key === 'reading' ? 'book' : filter.key === 'completed' ? 'check' : 'target'} size={18} />
+              <strong>{String(counts[filter.key]).padStart(2, '0')}</strong>
+              <span>{filter.label}</span>
+            </button>
+          ))}
       </div>
 
       <div className="filter-bar filter-bar--other">
