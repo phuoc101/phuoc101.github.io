@@ -177,10 +177,8 @@ room" T-shirt, a laptop wired to a floating robot, a badminton racket and a
 hiking backpack (home), paper and microphone
 (publications), typing on a laptop wired to a robot (projects), blazer, badge and
 diploma (CV), reading a book (reading), running in neon running shoes (sports),
-and hugging an anime body pillow with a deadpan face (anime). The old
-single-colour line mascots and earlier mascot designs are archived in
-`legacy/design-archive/`. Switching tabs slides the new page in while the text
-fades a touch slower.
+and hugging an anime body pillow with a deadpan face (anime). Switching tabs
+slides the new page in while the text fades a touch slower.
 
 The home page mascot is also a **button**: clicking the penguin pops a speech
 bubble with a random fact from the `fun_facts` list in
@@ -192,8 +190,8 @@ covers the intro text.
 ## Assets
 
 Static files are served from `public/`. The profile photo, CV PDF, publication
-previews and paper PDFs were copied there from the old Jekyll `assets/` folder.
-Reference new images as `/assets/img/...` from markdown or frontmatter.
+previews and paper PDFs live there; reference new images as `/assets/img/...`
+from markdown or frontmatter.
 
 ## Deployment
 
@@ -202,7 +200,5 @@ deploys `dist/` to GitHub Pages via the official Pages actions. In the
 repository settings, set **Settings → Pages → Build and deployment → Source** to
 **GitHub Actions**.
 
-The previous Jekyll site's files are preserved under `legacy/` for reference;
-they are not part of the build. Publication metadata was migrated from
-`legacy/_bibliography/papers.bib` into `content/publications/`, and CV data from
-`legacy/_data/cv.yml` into `content/cv/cv.md`.
+The site started life as a Jekyll theme; all of its content now lives in
+`content/`, and the old Jekyll files have been removed.
