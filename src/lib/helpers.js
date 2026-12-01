@@ -39,6 +39,20 @@ export function readingStatus(status) {
   };
 }
 
+/**
+ * Ratings are written either as a bare number ("5") or as "4/5", and a few
+ * favourites go past the scale ("6/5"). Returns null when there is no rating.
+ */
+export function parseRating(rating) {
+  if (rating === undefined || rating === null || rating === '') return null;
+  const match = String(rating).match(/(-?\d+(?:\.\d+)?)\s*(?:\/\s*(\d+(?:\.\d+)?))?/);
+  if (!match) return null;
+  const value = Number(match[1]);
+  const max = match[2] ? Number(match[2]) : 5;
+  if (!Number.isFinite(value) || !Number.isFinite(max) || max <= 0) return null;
+  return { value, max };
+}
+
 export function readingProgress(book) {
   if (book.progress !== undefined && book.progress !== null) {
     return Math.max(0, Math.min(100, Number(book.progress) || 0));

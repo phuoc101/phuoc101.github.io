@@ -1703,7 +1703,14 @@ time,
   gap: 10px;
 }
 
-.anime-card__rating { color: var(--amber); font-size: 1rem; letter-spacing: 2px; }
+/* Star ratings — shared by the book and anime cards. */
+.star-rating { display: inline-flex; align-items: center; gap: 8px; color: var(--amber); }
+.star-rating__stars { font-size: 1rem; letter-spacing: 2px; line-height: 1; }
+.star-rating__value { font-family: var(--font-mono); color: var(--faint); font-size: 0.7rem; letter-spacing: 0; }
+.star-rating--sm .star-rating__stars { font-size: 0.82rem; letter-spacing: 1.5px; }
+
+.book-card__rating { margin-top: 2px; }
+.anime-card__rating { margin: 2px 0 4px; }
 
 /* ============================================================
    Sports

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import Icon from '../components/Icon';
 import Mascot from '../components/Mascot';
 import Markdown from '../components/Markdown';
-import { Badge, EmptyState, ProgressBar, Tags } from '../components/UI';
+import { Badge, EmptyState, ProgressBar, StarRating, Tags } from '../components/UI';
 import { books, pages } from '../lib/content';
 import {
   formatDate,
@@ -117,6 +117,13 @@ export default function Reading() {
           {filtered.map((book) => {
             const info = readingStatus(book.status);
             const progress = readingProgress(book);
+            const startLabel = book.startDate
+              ? `started ${formatDate(book.startDate)}`
+              : info.key === 'reading'
+                ? 'in progress'
+                : info.key === 'completed'
+                  ? 'read'
+                  : 'queue';
             return (
               <article className="book-card" key={book.slug}>
                 <div className="book-card__cover">
@@ -126,13 +133,14 @@ export default function Reading() {
                 <div className="book-card__body">
                   <h2>{book.title}</h2>
                   <p className="book-card__author">{book.author}</p>
+                  {book.rating && <StarRating rating={book.rating} className="book-card__rating" />}
                   <div className="book-card__meta mono">
                     {book.totalPages ? (
                       <span>
                         {book.currentPage || (info.key === 'completed' ? book.totalPages : 0)} / {book.totalPages} pp
                       </span>
                     ) : (
-                      <span>{book.startDate ? `started ${formatDate(book.startDate)}` : 'queue'}</span>
+                      <span>{startLabel}</span>
                     )}
                     {book.finishDate && <span>finished {formatDate(book.finishDate)}</span>}
                   </div>

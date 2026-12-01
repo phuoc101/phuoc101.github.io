@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import Icon from '../components/Icon';
 import Mascot from '../components/Mascot';
 import Markdown from '../components/Markdown';
-import { Badge, EmptyState, Tags } from '../components/UI';
+import { Badge, EmptyState, StarRating, Tags } from '../components/UI';
 import { anime, pages } from '../lib/content';
 import { hashHue, initials } from '../lib/helpers';
 
@@ -127,12 +127,7 @@ export default function Anime() {
                     </div>
                   )}
                   <h2>{item.title}</h2>
-                  {item.rating && (
-                    <div className="anime-card__rating" aria-label={`Rated ${item.rating} out of 5`}>
-                      {'★'.repeat(Math.min(5, Number(item.rating)))}
-                      {'☆'.repeat(Math.max(0, 5 - Number(item.rating)))}
-                    </div>
-                  )}
+                  {item.rating && <StarRating rating={item.rating} className="anime-card__rating" />}
                   <Tags items={item.tags} />
                 </div>
               </article>
