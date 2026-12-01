@@ -60,20 +60,22 @@ export const pages = Object.fromEntries(inFolder('pages').map((item) => [item.sl
 
 export const cv = inFolder('cv')[0] || {};
 
-export const anime = inFolder('anime').sort((a, b) => {
-  const order = { watching: 0, reading: 0, planned: 1, completed: 2 };
-  return (
-    (order[a.status] ?? 3) - (order[b.status] ?? 3) ||
-    String(a.title || '').localeCompare(String(b.title || ''))
-  );
-});
+export const anime = inFolder('anime').sort((a, b) =>
+  String(a.title || '').localeCompare(String(b.title || '')),
+);
+
+const BOOK_STATUS_ORDER = { 'in-progress': 0, reading: 0, planned: 1, completed: 2 };
 
 export const books = inFolder('reading').sort((a, b) => {
-  const order = { 'in-progress': 0, reading: 0, planned: 1, completed: 2 };
-  return (
-    (order[a.status] ?? 3) - (order[b.status] ?? 3) ||
-    String(a.title || '').localeCompare(String(b.title || ''))
-  );
+  const rank = BOOK_STATUS_ORDER[a.status] ?? 3;
+  const rankDiff = rank - (BOOK_STATUS_ORDER[b.status] ?? 3);
+  if (rankDiff) return rankDiff;
+  const byTitle = String(a.title || '').localeCompare(String(b.title || ''));
+  // Finished books read newest first, so the latest reads stay on top.
+  if (rank === 2) {
+    return String(b.finishDate || '').localeCompare(String(a.finishDate || '')) || byTitle;
+  }
+  return byTitle;
 });
 
 export const runsDoc = inFolder('sports')[0] || {};

@@ -22,19 +22,14 @@ countries:
   - "🇺🇸"
   - "🇨🇭"
 fun_facts:
-  - "I'm from Vietnam and now live in Espoo, Finland."
-  - "I've visited 19 countries — and I'm always planning the next trip."
-  - "My master's thesis was a vision-based safe landing pad for drones."
+  - "I'm from Ho Chi Minh City, Vietnam 🇻🇳 and now live in Espoo, Finland 🇫🇮."
   - "I once helped map a nuclear power plant with a drone for a robotics competition."
+  - "My goal: robots that understand our world well enough to actually help us."
   - "I build 3D scene graphs so robots can make sense of human spaces."
   - "I play soulsborne games because life apparently isn't hard enough."
-  - "Badminton keeps my reflexes honest; running clears my head."
-  - "I'm a doctoral researcher in the Intelligent Robotics Group at Aalto University."
-  - "Still wearing my master's teekkarilakki — hoping to trade it for the PhD hat soon."
-  - "I studied mechatronics in Vietnam and robotics in Finland."
-  - "I recharge with anime, manga, and a book in a cafe."
-  - "I travel mostly for the food and the cultures."
-  - "My goal: robots that understand our world well enough to actually help us."
+  - "I like (to believe that I'm good at) badminton and running."
+  - "Still wearing my master's teekkarilakki — hoping to trade it for the PhD hat soon 🤞."
+  - "I travel mostly for the food 😋."
 ---
 
 Hi! I am **Phuoc**, a doctoral researcher at the [Intelligent Robotics Group](https://irobotics.aalto.fi) at Aalto University, Finland. I am supervised by [Prof. Ville Kyrki](https://scholar.google.com/citations?user=8OBnyXQAAAAJ&hl=fi&oi=ao) and advised by [Dr. Francesco Verdoja](https://fverdoja.github.io/). My research interests are **Robotic Semantic Scene Understanding, Robotics Mapping and Machine Learning**. My goal is to create representations of our world that enable robots to understand our human-centric environment and assist humans in our daily lives.
