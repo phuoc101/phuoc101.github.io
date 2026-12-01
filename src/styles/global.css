@@ -344,15 +344,23 @@ time,
   z-index: 1;
 }
 
-/* Smooth slide-in when switching tabs */
+/* Smooth slide-in when switching tabs. The slide stays quick while the
+   text fades in a little slower, so the copy settles in after the motion. */
 .page-enter {
-  animation: pageSlide 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation:
+    pageSlide 0.58s cubic-bezier(0.16, 1, 0.3, 1) both,
+    pageFade 1.05s ease-out both;
   will-change: transform, opacity;
 }
 
 @keyframes pageSlide {
-  from { opacity: 0; transform: translate3d(26px, 0, 0) scale(0.995); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  from { transform: translate3d(26px, 0, 0) scale(0.995); }
+  to { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes pageFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .scroll-progress {
@@ -988,6 +996,15 @@ time,
 .stat span { font-weight: 700; font-size: 0.9rem; margin-top: 6px; }
 .stat small { color: var(--faint); font-size: 0.74rem; }
 
+.stat__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
 .news-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1097,11 +1114,11 @@ time,
   pointer-events: none;
 }
 
-.mascot svg {
+.mascot img {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  object-fit: contain;
 }
 
 .filter-bar {

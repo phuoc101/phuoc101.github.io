@@ -3,7 +3,7 @@ import Icon from '../components/Icon';
 import Mascot from '../components/Mascot';
 import Markdown from '../components/Markdown';
 import { Badge, ButtonLink, SectionHead, Tags } from '../components/UI';
-import { about, books, cv, news, projects, publications, site } from '../lib/content';
+import { about, cv, news, projects, publications, site } from '../lib/content';
 import { formatDate } from '../lib/helpers';
 
 const socials = [
@@ -14,12 +14,12 @@ const socials = [
 ].filter((social) => social.url);
 
 export default function Home() {
-  const finished = books.filter((book) => book.status === 'completed').length;
+  const countries = about.countries || [];
 
   const stats = [
     { value: publications.length, label: 'Publications', suffix: 'papers' },
     { value: projects.length, label: 'Projects', suffix: 'shipped' },
-    { value: finished, label: 'Books read', suffix: 'and counting' },
+    { value: countries.length, label: 'Countries visited', flags: countries },
   ];
 
   return (
@@ -78,7 +78,17 @@ export default function Home() {
           <div className="stat" key={stat.label}>
             <strong>{String(stat.value).padStart(2, '0')}</strong>
             <span>{stat.label}</span>
-            <small>{stat.suffix}</small>
+            {stat.flags?.length ? (
+              <small className="stat__flags">
+                {stat.flags.map((flag, i) => (
+                  <span key={`${flag}-${i}`} title={flag} aria-label={flag} role="img">
+                    {flag}
+                  </span>
+                ))}
+              </small>
+            ) : (
+              <small>{stat.suffix}</small>
+            )}
           </div>
         ))}
       </section>

@@ -166,18 +166,18 @@ ambient gradient layers, and registered CSS custom properties fade the page
 background, surfaces and accents instead of snapping. Dark mode and
 `prefers-reduced-motion` are handled the same way.
 
-The **border collie mascot** is an inline flat anime-style SVG in
-`src/components/Mascot.jsx`, sitting right next to each page headline. It is
-modelled on `public/assets/img/mascot-border-collie.jpg` — shaggy black-and-white
-coat, amber eyes, blush and a happy tongue — with flatter solid fills, thinner
-outlines and a pose per page. The page accent colour comes from CSS variables,
-so the mascot follows both the palette and the light/dark theme. Each version matches its page: waving hello (home), beside a
-robot and paper (publications), in a hard hat with a wrench (projects), in a
-suit at a laptop (CV), in glasses with an open book (reading), running (sports),
-and watching TV with popcorn (anime). The old single-colour line mascots are
-archived in `legacy/design-archive/mascot-line/`, alongside earlier wallpaper
-and photo-mascot designs. Switching tabs also slides the new page in with an
-eased transition.
+The **penguin mascot** is a flat anime-style illustration sitting next to each
+page headline: a nerdy tech-bro penguin in an open hoodie and sunglasses, trying
+a little too hard to look cool. One pose per page lives in
+`public/assets/img/mascots/penguin-*.png` (transparent cut-outs) and is wired up
+in `src/components/Mascot.jsx`, so a pose is swapped just by replacing the PNG
+or repointing the entry. Each version matches its page: waving with a coffee mug
+(home), paper and microphone (publications), typing on a laptop wired to a robot
+(projects), blazer, badge and diploma (CV), reading a book (reading), running in
+neon running shoes (sports), and hugging an anime body pillow with a deadpan
+face (anime). The old single-colour line mascots and earlier mascot designs are
+archived in `legacy/design-archive/`. Switching tabs slides the new page in
+while the text fades a touch slower.
 
 ## Assets
 
