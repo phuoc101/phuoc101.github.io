@@ -30,6 +30,7 @@ fun_facts:
   - "I play soulsborne games because life apparently isn't hard enough."
   - "Badminton keeps my reflexes honest; running clears my head."
   - "I'm a doctoral researcher in the Intelligent Robotics Group at Aalto University."
+  - "Still wearing my master's teekkarilakki — hoping to trade it for the PhD hat soon."
   - "I studied mechatronics in Vietnam and robotics in Finland."
   - "I recharge with anime, manga, and a book in a cafe."
   - "I travel mostly for the food and the cultures."

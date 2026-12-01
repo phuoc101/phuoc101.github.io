@@ -6,7 +6,7 @@
 // Bump this whenever the artwork files are replaced in place. The PNGs use
 // stable filenames, and nginx caches images for 30 days, so the query string
 // forces browsers to fetch the new art instead of a stale cached copy.
-const ART_VERSION = '2026-12-01b';
+const ART_VERSION = '2026-12-01c';
 
 const POSES = {
   home: 'penguin-home',

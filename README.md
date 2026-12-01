@@ -171,9 +171,10 @@ page headline: a nerdy tech-bro penguin in sunglasses, trying a little too hard
 to look cool. One pose per page lives in
 `public/assets/img/mascots/penguin-*.png` (transparent cut-outs) and is wired up
 in `src/components/Mascot.jsx`, so a pose is swapped just by replacing the PNG
-or repointing the entry. Each version matches its page: a Finnish doctoral top
-hat, a "Making robots read the room" T-shirt, a laptop wired to a floating robot,
-a badminton racket and a hiking backpack (home), paper and microphone
+or repointing the entry. Each version matches its page: a Finnish master's
+teekkarilakki (white student cap with a black visor), a "Making robots read the
+room" T-shirt, a laptop wired to a floating robot, a badminton racket and a
+hiking backpack (home), paper and microphone
 (publications), typing on a laptop wired to a robot (projects), blazer, badge and
 diploma (CV), reading a book (reading), running in neon running shoes (sports),
 and hugging an anime body pillow with a deadpan face (anime). The old
