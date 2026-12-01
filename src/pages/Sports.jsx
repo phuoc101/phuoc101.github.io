@@ -19,10 +19,6 @@ export default function Sports() {
   const stravaUrl = runsDoc.strava_url;
   const stravaReady = !isPlaceholder(stravaUrl);
 
-  const playlistUrl = runsDoc.badminton_playlist_url || '';
-  const playlistId = playlistUrl.match(/[?&]list=([^&]+)/)?.[1];
-  const playlistReady = Boolean(playlistId) && !isPlaceholder(playlistId);
-
   const finished = runsDoc.finished_runs || [];
   const upcoming = runsDoc.upcoming_runs || [];
   const bucket = runsDoc.bucket_list_runs || [];
@@ -62,40 +58,6 @@ export default function Sports() {
           <div><strong>{totalKm}</strong><span>Kilometres raced</span></div>
           <div><strong>{String(upcoming.length).padStart(2, '0')}</strong><span>Upcoming</span></div>
           <div><strong>{String(bucket.length).padStart(2, '0')}</strong><span>Bucket list</span></div>
-        </div>
-      </section>
-
-      <section className="section">
-        <SectionHead kicker="on the court" title="Badminton" />
-        <div className="badminton-panel">
-          <div className="video-frame">
-            {playlistReady ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed?listType=playlist&list=${playlistId}`}
-                title={runsDoc.badminton_title || 'Badminton playlist'}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            ) : (
-              <div className="video-placeholder">
-                <Icon name="shuttlecock" size={42} />
-                <strong>{runsDoc.badminton_title || 'Badminton playlist'}</strong>
-                <p>Add a YouTube playlist URL in <code>content/sports/runs.md</code> to embed it here.</p>
-              </div>
-            )}
-          </div>
-          <div className="badminton-panel__copy">
-            <Badge tone="coral">COURT TIME</Badge>
-            <h3>{runsDoc.badminton_title || 'Badminton Sessions & Highlights'}</h3>
-            <p>
-              When the running shoes come off, the racket comes out. A mix of club sessions,
-              smashes, and the occasional miraculous save.
-            </p>
-            {playlistReady && (
-              <ButtonLink href={playlistUrl} icon="play">View full playlist</ButtonLink>
-            )}
-          </div>
         </div>
       </section>
 

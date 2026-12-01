@@ -1,7 +1,5 @@
 ---
 strava_url: "https://www.strava.com/athletes/151246415"
-badminton_playlist_url: "https://www.youtube.com/playlist?list=PLdNEECe6It_-VmpKaRKd__Gs7ZiK9E-0W"
-badminton_title: "Casual badminton games and some tournament matches"
 
 finished_runs:
   - name: "Schwarzwald Half Marathon 2026"

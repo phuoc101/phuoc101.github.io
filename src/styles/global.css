@@ -1757,46 +1757,6 @@ time,
 .athlete-bar__stats strong { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; color: var(--primary); }
 .athlete-bar__stats span { color: var(--muted); font-size: 0.74rem; font-weight: 500; margin-top: 6px; }
 
-.badminton-panel {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 24px;
-  align-items: center;
-  padding: 22px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-1);
-}
-
-.video-frame {
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--surface-3);
-}
-
-.video-frame iframe { width: 100%; height: 100%; border: 0; }
-
-.video-placeholder {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 10px;
-  padding: 24px;
-  color: var(--muted);
-  background: var(--tertiary-container);
-}
-
-.video-placeholder svg { color: var(--tertiary); }
-.video-placeholder strong { color: var(--text); font-family: var(--font-display); font-size: 1.05rem; }
-.video-placeholder p { font-size: 0.8rem; max-width: 34ch; }
-.video-placeholder code { font-family: var(--font-mono); font-size: 0.75rem; color: var(--primary); }
-.badminton-panel__copy h3 { font-size: 1.35rem; margin: 12px 0; }
-.badminton-panel__copy p { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
-
 .run-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 
 .run-card {
@@ -1956,7 +1916,6 @@ time,
   .portrait-frame { aspect-ratio: 4 / 3.6; }
   .portrait-frame > img { object-position: center 20%; }
   .athlete-bar,
-  .badminton-panel,
   .two-column { grid-template-columns: 1fr; }
 
   .athlete-bar__strava { flex-wrap: wrap; }

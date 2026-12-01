@@ -59,7 +59,7 @@ Everything you would normally edit is in `content/`:
 | `content/cv/cv.md` | Education, experience, skills, languages, references |
 | `content/reading/*.md` | One file per book, with reading progress |
 | `content/anime/*.md` | One file per anime/manga/movie, with watch progress |
-| `content/sports/runs.md` | Strava link, badminton playlist, all three run lists |
+| `content/sports/runs.md` | Strava link and all three run lists |
 
 Add a new `.md` file to a folder and it appears on the site automatically.
 Delete a file to remove the entry. No build configuration needed.
@@ -96,8 +96,6 @@ Supported status aliases: `reading` / `in-progress`, `completed` / `finished`,
 ```markdown
 ---
 strava_url: "https://www.strava.com/athletes/YOUR_ID"
-badminton_playlist_url: "https://www.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
-badminton_title: "Badminton Sessions & Highlights"
 
 finished_runs:
   - name: "Helsinki Half Marathon"
