@@ -3,6 +3,11 @@
 // Add or swap a pose by dropping a PNG in public/assets/img/mascots/ and
 // pointing the matching entry below at it.
 
+// Bump this whenever the artwork files are replaced in place. The PNGs use
+// stable filenames, and nginx caches images for 30 days, so the query string
+// forces browsers to fetch the new art instead of a stale cached copy.
+const ART_VERSION = '2026-12-01';
+
 const POSES = {
   home: 'penguin-home',
   publications: 'penguin-publications',
@@ -21,7 +26,7 @@ export default function Mascot({ page }) {
   const pose = POSES[key] || POSES.home;
   return (
     <span className="mascot" aria-hidden="true">
-      <img src={`/assets/img/mascots/${pose}.png`} alt="" />
+      <img src={`/assets/img/mascots/${pose}.png?v=${ART_VERSION}`} alt="" />
     </span>
   );
 }
