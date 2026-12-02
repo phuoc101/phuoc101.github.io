@@ -3,7 +3,6 @@ name: Deploy site
 on:
   push:
     branches:
-      - master
       - main
     paths:
       - "content/**"
@@ -16,7 +15,6 @@ on:
       - ".github/workflows/deploy.yml"
   pull_request:
     branches:
-      - master
       - main
     paths:
       - "content/**"
@@ -55,6 +53,8 @@ jobs:
         run: npm ci
       - name: Build site 🔧
         run: npm run build
+      - name: SPA fallback for deep links 🔀
+        run: cp dist/index.html dist/404.html
       - name: Upload artifact ⬆️
         uses: actions/upload-pages-artifact@v3
         with:
