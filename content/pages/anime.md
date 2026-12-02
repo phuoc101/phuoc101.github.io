@@ -1,5 +1,8 @@
 ---
-title: "Anime & Manga"
+title: "Favorite Anime"
+favorites:
+  - "Frieren: Beyond Journey's End"
+  - "Cyberpunk: Edgerunners"
+  - "Spirited Away"
+  - "Your Name"
 ---
-
-Stories I am watching, re-watching, or saving for a quiet evening.
