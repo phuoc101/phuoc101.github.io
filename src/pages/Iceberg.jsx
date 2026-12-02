@@ -5,7 +5,7 @@ import Mascot from "../components/Mascot";
 import Markdown from "../components/Markdown";
 import { Badge, ButtonLink, EmptyState, SectionHead, StarRating, Tags } from "../components/UI";
 import { about, anime, books, cv, news, pages, projects, publications, runsDoc, site } from "../lib/content";
-import { formatDate, hashHue, readingStatus } from "../lib/helpers";
+import { formatDate, hashHue, parseRating, readingStatus } from "../lib/helpers";
 
 const socials = [
   { label: "CV", icon: "download", url: site.cv_pdf, download: true, ariaLabel: "Download CV as PDF" },
@@ -124,6 +124,7 @@ export default function Iceberg() {
   const [pubYear, setPubYear] = useState("all");
 
   const [bookStatus, setBookStatus] = useState("all");
+  const [showAllBooks, setShowAllBooks] = useState(false);
 
   const pickFact = () => {
     if (!facts.length) return;
@@ -151,6 +152,19 @@ export default function Iceberg() {
   const visibleBookFilters = bookFilters.filter((filter) => filter.key === "all" || bookCounts[filter.key] > 0);
 
   const filteredBooks = books.filter((book) => bookStatus === "all" || readingStatus(book.status).key === bookStatus);
+
+  // Collapsed view: whatever is being read right now plus the four best-rated books.
+  const ratingScore = (book) => {
+    const parsed = parseRating(book.rating);
+    return parsed ? parsed.value / parsed.max : -1;
+  };
+  const currentBooks = books.filter((book) => readingStatus(book.status).key === "reading");
+  const topBooks = books
+    .filter((book) => readingStatus(book.status).key !== "reading" && ratingScore(book) >= 0)
+    .sort((a, b) => ratingScore(b) - ratingScore(a))
+    .slice(0, 4);
+  const featuredBooks = [...currentBooks, ...topBooks];
+  const listedBooks = showAllBooks ? filteredBooks : featuredBooks;
 
   const stravaUrl = runsDoc.strava_url;
   const stravaReady = !isPlaceholder(stravaUrl);
@@ -446,25 +460,27 @@ export default function Iceberg() {
             {pages.reading?.body && <Markdown>{pages.reading.body}</Markdown>}
           </SectionDepthHeader>
 
-          <div className="reading-filter-row" role="group" aria-label="Filter by reading status">
-            {visibleBookFilters.map((filter) => (
-              <button
-                type="button"
-                key={filter.key}
-                className={`chip chip--sm ${bookStatus === filter.key ? "is-active" : ""}`}
-                onClick={() => setBookStatus(filter.key)}
-              >
-                {filter.label}
-                <span className="chip__count">{bookCounts[filter.key]}</span>
-              </button>
-            ))}
-          </div>
+          {showAllBooks && (
+            <div className="reading-filter-row" role="group" aria-label="Filter by reading status">
+              {visibleBookFilters.map((filter) => (
+                <button
+                  type="button"
+                  key={filter.key}
+                  className={`chip chip--sm ${bookStatus === filter.key ? "is-active" : ""}`}
+                  onClick={() => setBookStatus(filter.key)}
+                >
+                  {filter.label}
+                  <span className="chip__count">{bookCounts[filter.key]}</span>
+                </button>
+              ))}
+            </div>
+          )}
 
-          {filteredBooks.length === 0 ? (
+          {listedBooks.length === 0 ? (
             <EmptyState title="Nothing on this shelf yet" description="Try clearing a filter." />
           ) : (
             <div className="reading-compact-grid">
-              {filteredBooks.map((book) => (
+              {listedBooks.map((book) => (
                 <article className="reading-compact-item" key={book.slug}>
                   <h3 className="reading-compact-item__title">{book.title}</h3>
                   <div className="reading-compact-item__meta">
@@ -474,6 +490,20 @@ export default function Iceberg() {
                 </article>
               ))}
             </div>
+          )}
+
+          {books.length > featuredBooks.length && (
+            <button
+              type="button"
+              className="btn reading-toggle"
+              aria-expanded={showAllBooks}
+              onClick={() => {
+                setShowAllBooks((open) => !open);
+                setBookStatus("all");
+              }}
+            >
+              {showAllBooks ? "Show fewer" : `Show full list (${books.length})`}
+            </button>
           )}
         </section>
 

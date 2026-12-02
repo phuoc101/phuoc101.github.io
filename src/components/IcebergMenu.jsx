@@ -45,11 +45,13 @@ export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
               return (
                 <button
                   type="button"
-                  className={`iceberg-dock__divider ${current.group === item.group ? "is-active" : ""}`}
+                  className={`iceberg-dock__item iceberg-dock__item--group ${current.group === item.group ? "is-active" : ""}`}
                   key="beneath-the-surface"
                   onClick={() => jumpTo(groupStart.id)}
                 >
-                  {item.group}
+                  <span className="iceberg-dock__depth mono">{groupStart.depth}</span>
+                  <span className="iceberg-dock__dot" aria-hidden="true" />
+                  <span className="iceberg-dock__label">{item.group}</span>
                 </button>
               );
             }

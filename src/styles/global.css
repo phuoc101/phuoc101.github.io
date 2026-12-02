@@ -1671,9 +1671,11 @@ html[data-theme="dark"] .iceberg-surface {
 .berg-stage__penguin {
   position: relative;
   z-index: 2;
-  /* Percentage margins resolve against the stage width, so the feet land on
-     the snow shelf at every screen size. */
-  margin-bottom: -6%;
+  /* The peak SVG keeps a fixed 1200:260 aspect ratio, so its snow shelf (the
+     band at 22%-40% of its height) always sits at 6.5% of the stage width.
+     Percentage margins also resolve against the stage width, so the feet land
+     on the shelf at every screen size and zoom level. */
+  margin-bottom: -6.5%;
   display: flex;
   justify-content: center;
 }
@@ -1687,7 +1689,8 @@ html[data-theme="dark"] .iceberg-surface {
 .iceberg-peak-svg {
   display: block;
   width: 100%;
-  height: clamp(92px, 16vw, 240px);
+  height: auto;
+  aspect-ratio: 1200 / 260;
   filter: drop-shadow(0 10px 26px rgba(12, 74, 110, 0.16));
 }
 
@@ -2243,34 +2246,6 @@ html[data-theme="dark"] .anime-compact-item__dot {
   border-radius: 2px;
 }
 
-/* One static label marks the personal zone; those sections stay unlinked. */
-.iceberg-dock__divider {
-  display: block;
-  width: 100%;
-  margin: 3px 0 1px;
-  padding: 4px 8px 4px 64px;
-  border: 0;
-  background: none;
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.54rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-align: left;
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.iceberg-dock__divider:hover,
-.iceberg-dock__divider:focus-visible {
-  color: var(--text);
-}
-
-.iceberg-dock__divider.is-active {
-  color: var(--secondary);
-}
-
 .iceberg-dock__item {
   position: relative;
   display: grid;
@@ -2285,6 +2260,16 @@ html[data-theme="dark"] .anime-compact-item__dot {
   transition:
     background-color 0.18s,
     color 0.18s;
+}
+
+button.iceberg-dock__item {
+  width: 100%;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .iceberg-dock__item:hover {
@@ -3474,4 +3459,8 @@ html[data-theme="dark"] .anime-compact-item__dot {
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
+}
+
+.reading-toggle {
+  margin-top: 1rem;
 }
