@@ -60,9 +60,23 @@ export const pages = Object.fromEntries(inFolder('pages').map((item) => [item.sl
 
 export const cv = inFolder('cv')[0] || {};
 
-export const anime = inFolder('anime').sort((a, b) =>
-  String(a.title || '').localeCompare(String(b.title || '')),
-);
+function normalizeAnimeList(doc = {}) {
+  const fromFrontmatter = Array.isArray(doc.favorites) ? doc.favorites : [];
+  const fromBody = !fromFrontmatter.length && doc.body
+    ? doc.body
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => /^[-*]\s+/.test(line))
+        .map((line) => line.replace(/^[-*]\s+/, '').trim())
+    : [];
+  const raw = fromFrontmatter.length ? fromFrontmatter : fromBody;
+  return raw.map((entry, index) => {
+    if (typeof entry === 'string') return { slug: `anime-${index}`, title: entry };
+    return { slug: `anime-${index}`, ...entry };
+  });
+}
+
+export const anime = normalizeAnimeList(pages.anime);
 
 const BOOK_STATUS_ORDER = { 'in-progress': 0, reading: 0, planned: 1, completed: 2 };
 

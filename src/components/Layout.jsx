@@ -1,36 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Backdrop from './Backdrop';
+import IcebergMenu, { ICEBERG_SECTIONS } from './IcebergMenu';
 
-function routeMeta(pathname) {
-  if (pathname.startsWith('/other/reading') || pathname === '/reading') {
-    return { section: 'other', page: 'reading' };
-  }
-  if (pathname.startsWith('/other/anime') || pathname === '/anime') {
-    return { section: 'other', page: 'anime' };
-  }
-  if (pathname.startsWith('/other/sports') || pathname === '/sports') {
-    return { section: 'other', page: 'sports' };
-  }
-  const page = pathname === '/' ? 'home' : pathname.split('/').filter(Boolean)[0];
-  return { section: 'main', page };
-}
+const PATH_TO_SECTION = {
+  '/publications': 'publications',
+  '/projects': 'projects',
+  '/cv': 'cv',
+  '/other': 'reading',
+  '/other/reading': 'reading',
+  '/other/anime': 'anime',
+  '/other/sports': 'sports',
+  '/reading': 'reading',
+  '/anime': 'anime',
+  '/sports': 'sports',
+  '/contact': 'contact',
+};
 
 export default function Layout() {
   const location = useLocation();
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('site-theme') || 'light';
-  });
+  const [theme, setTheme] = useState(() => localStorage.getItem('site-theme') || 'light');
   const [scroll, setScroll] = useState(0);
-  const { section, page } = routeMeta(location.pathname);
-
-  useEffect(() => {
-    document.documentElement.dataset.section = section;
-    document.documentElement.dataset.page = page;
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [location.pathname]);
+  const [activeId, setActiveId] = useState('about');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -38,10 +28,47 @@ export default function Layout() {
   }, [theme]);
 
   useEffect(() => {
-    function onScroll() {
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      setScroll(height > 0 ? (window.scrollY / height) * 100 : 0);
+    const targetId = location.hash
+      ? location.hash.slice(1)
+      : PATH_TO_SECTION[location.pathname];
+
+    if (targetId) {
+      const el = document.getElementById(targetId);
+      if (el) {
+        requestAnimationFrame(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        setActiveId(targetId);
+        return;
+      }
     }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    function onScroll() {
+      const doc = document.documentElement;
+      const height = doc.scrollHeight - window.innerHeight;
+      setScroll(height > 0 ? Math.min(100, Math.max(0, (window.scrollY / height) * 100)) : 0);
+
+      // Determine active section based on viewport anchor line
+      const anchor = window.innerHeight * 0.35;
+      let current = ICEBERG_SECTIONS[0].id;
+      for (const { id } of ICEBERG_SECTIONS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchor) {
+          current = id;
+        }
+      }
+      // Snap to contacts when scrolled right to the bottom
+      if (height > 0 && window.scrollY >= height - 40) {
+        current = 'contact';
+      }
+      setActiveId(current);
+    }
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
@@ -49,19 +76,19 @@ export default function Layout() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [location.pathname]);
+  }, []);
 
   return (
     <div className="app-shell">
       <div className="scroll-progress" style={{ width: `${scroll}%` }} aria-hidden="true" />
-      <div className="ambient ambient--main" aria-hidden="true" />
-      <div className="ambient ambient--other" aria-hidden="true" />
-      <Backdrop page={page} theme={theme} />
-      <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
-      <main id="main-content" className="page-enter" key={location.pathname}>
+      <main id="main-content">
         <Outlet />
       </main>
-      <Footer />
+      <IcebergMenu
+        activeId={activeId}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+      />
     </div>
   );
 }

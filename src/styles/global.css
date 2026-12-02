@@ -1235,7 +1235,867 @@ time,
   gap: clamp(12px, 2vw, 28px);
 }
 
+/* ============================================================
+   Iceberg world, waterline, vertical dock & compact sections
+   ============================================================ */
+
+.iceberg-world {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Above-water sky zone */
+.iceberg-surface {
+  position: relative;
+  padding-bottom: 0;
+  background:
+    radial-gradient(circle 780px at 86% 6%, rgba(86, 182, 245, 0.24), transparent 68%),
+    radial-gradient(circle 540px at 8% 22%, rgba(96, 85, 216, 0.1), transparent 62%),
+    linear-gradient(180deg, #eff7ff 0%, #e1f1fe 62%, #cde7fc 100%);
+}
+
+.iceberg-surface > *:not(.sky-decor) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sun, drifting clouds and gulls in the sky above the waterline */
+.sky-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-sun {
+  position: absolute;
+  top: clamp(64px, 6vw, 96px);
+  right: 3%;
+  width: clamp(78px, 8vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff3c4 0%,
+    #ffdf8a 34%,
+    rgba(255, 209, 102, 0.45) 56%,
+    rgba(255, 209, 102, 0) 72%
+  );
+  animation: sun-pulse 9s ease-in-out infinite alternate;
+}
+
+.sky-cloud {
+  position: absolute;
+  fill: #ffffff;
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 16px rgba(52, 118, 175, 0.14));
+  animation: cloud-drift 28s ease-in-out infinite alternate;
+}
+
+.sky-cloud--a { top: clamp(48px, 8vw, 118px); left: 4%; width: clamp(112px, 11vw, 172px); }
+.sky-cloud--b { top: 300px; right: 1.5%; width: clamp(140px, 14vw, 224px); animation-duration: 36s; animation-delay: -9s; }
+.sky-cloud--c { top: 54px; left: 52%; width: clamp(84px, 8vw, 132px); opacity: 0.78; animation-duration: 22s; animation-delay: -4s; }
+
+.sky-gull {
+  position: absolute;
+  fill: none;
+  stroke: #2f6089;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.9;
+  animation: gull-float 7s ease-in-out infinite alternate;
+}
+
+.sky-gull--a { top: 70px; left: 54%; width: 34px; }
+.sky-gull--b { top: 96px; left: 60%; width: 26px; animation-duration: 9s; animation-delay: -2s; }
+.sky-gull--c { top: 118px; left: 57%; width: 20px; opacity: 0.7; animation-duration: 11s; animation-delay: -5s; }
+
+/* In the single-column hero the copy rises, so keep the left cloud in the
+   narrow band between the wordmark and the status chip. */
+@media (max-width: 1080px) {
+  .sky-cloud--a { top: 58px; width: 96px; }
+}
+
+@media (max-width: 768px) {
+  .sky-cloud--b { display: none; }
+}
+
+/* On phones the flock would sit on the location line, so move it into the
+   clear strip of sky just above the name. */
+@media (max-width: 640px) {
+  .sky-gull--a { top: 134px; left: auto; right: 32%; width: 28px; }
+  .sky-gull--b { top: 148px; left: auto; right: 21%; width: 22px; }
+  .sky-gull--c { display: none; }
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-12px); }
+  to { transform: translateX(12px); }
+}
+
+@keyframes gull-float {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes sun-pulse {
+  from { transform: scale(0.97); opacity: 0.92; }
+  to { transform: scale(1.04); opacity: 1; }
+}
+
+html[data-theme='dark'] .sky-sun {
+  background: radial-gradient(
+    circle,
+    #f4faff 0%,
+    #c7e6ff 32%,
+    rgba(143, 211, 255, 0.35) 56%,
+    rgba(143, 211, 255, 0) 72%
+  );
+}
+
+html[data-theme='dark'] .sky-cloud {
+  fill: rgba(203, 232, 255, 0.16);
+  filter: drop-shadow(0 10px 18px rgba(2, 12, 27, 0.35));
+}
+
+html[data-theme='dark'] .sky-gull { stroke: #bfe3ff; }
+
+html[data-theme='dark'] .iceberg-surface {
+  background:
+    radial-gradient(circle 760px at 84% 8%, rgba(56, 189, 248, 0.16), transparent 66%),
+    radial-gradient(circle 540px at 12% 24%, rgba(167, 139, 250, 0.12), transparent 60%),
+    linear-gradient(180deg, #081322 0%, #0c1d33 65%, #112947 100%);
+}
+
+.surface-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+}
+
+.surface-topbar__elevation {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.surface-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 36px;
+}
+
+.surface-crest__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Full-bleed shelf: 75vw wide and centred, so its edges line up exactly with
+   the submerged berg, whose top spans 12.5%–87.5% of the viewport. */
+.surface-crest__berg {
+  width: 75vw;
+  margin-inline: auto;
+  margin-bottom: -36px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+  z-index: 2;
+}
+
+.berg-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.berg-stage__bubble {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.berg-stage__bubble .fact-bubble {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  width: min(310px, 100%);
+  margin: 0 auto 14px;
+}
+
+.berg-stage__bubble .fact-bubble::after {
+  right: auto;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.berg-stage__penguin {
+  position: relative;
+  z-index: 2;
+  /* Percentage margins resolve against the stage width, so the feet land on
+     the snow shelf at every screen size. */
+  margin-bottom: -6%;
+  display: flex;
+  justify-content: center;
+}
+
+.berg-stage__penguin .mascot {
+  height: clamp(136px, 14vw, 192px);
+  width: auto;
+  filter: drop-shadow(0 10px 18px rgba(10, 42, 74, 0.22));
+}
+
+.iceberg-peak-svg {
+  display: block;
+  width: 100%;
+  height: clamp(92px, 16vw, 240px);
+  filter: drop-shadow(0 10px 26px rgba(12, 74, 110, 0.16));
+}
+
+.peak-snow-top { fill: #ffffff; }
+.peak-snow-light { fill: #eef8ff; }
+.peak-snow-mid { fill: #d8f0ff; }
+.peak-ice-left { fill: #bae6fd; }
+.peak-ice-center { fill: #7dd3fc; }
+.peak-ice-right { fill: #38bdf8; }
+.peak-ice-facet { fill: #9ce0fd; }
+.peak-ice-shadow { fill: #0ea5e9; }
+.peak-ridge-stroke { stroke: rgba(14, 116, 178, 0.45); stroke-width: 2.5; stroke-linejoin: round; }
+.peak-inner-stroke { stroke: rgba(255, 255, 255, 0.85); stroke-width: 2; }
+
+html[data-theme='dark'] .peak-snow-top { fill: #e8f6ff; }
+html[data-theme='dark'] .peak-snow-light { fill: #d0ecff; }
+html[data-theme='dark'] .peak-snow-mid { fill: #a5dcfa; }
+html[data-theme='dark'] .peak-ice-left { fill: #5cbbe9; }
+html[data-theme='dark'] .peak-ice-center { fill: #2993cb; }
+html[data-theme='dark'] .peak-ice-right { fill: #156da3; }
+html[data-theme='dark'] .peak-ice-facet { fill: #3fa6db; }
+html[data-theme='dark'] .peak-ice-shadow { fill: #0d4b75; }
+html[data-theme='dark'] .peak-ridge-stroke { stroke: rgba(186, 230, 253, 0.65); stroke-width: 2.5; }
+html[data-theme='dark'] .peak-inner-stroke { stroke: rgba(224, 242, 254, 0.55); stroke-width: 2; }
+
+.surface-news {
+  padding-bottom: 0;
+}
+
+/* Waterline divider between air and deep ocean */
+.iceberg-waterline {
+  position: relative;
+  z-index: 3;
+  margin-top: -16px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.iceberg-waterline__waves {
+  display: block;
+  width: 100%;
+  height: 82px;
+}
+
+.wave--back { fill: rgba(28, 116, 173, 0.52); }
+.wave--foam { stroke: rgba(255, 255, 255, 0.85); stroke-width: 4; stroke-linecap: round; }
+.wave--front { fill: #176096; }
+
+html[data-theme='dark'] .wave--back { fill: rgba(16, 62, 107, 0.65); }
+html[data-theme='dark'] .wave--foam { stroke: rgba(186, 230, 253, 0.55); stroke-width: 3.5; }
+html[data-theme='dark'] .wave--front { fill: #081e36; }
+
+.iceberg-waterline__badge {
+  position: relative;
+  z-index: 4;
+  margin-top: -16px;
+  padding-bottom: 12px;
+  background: transparent;
+}
+
+.iceberg-waterline__badge span {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-1);
+  color: #0e4a78;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme='dark'] .iceberg-waterline__badge span {
+  background: rgba(15, 34, 61, 0.92);
+  color: #8fd3ff;
+  border: 1px solid rgba(143, 211, 255, 0.25);
+}
+
+/* Underwater iceberg gradient — rich deep ocean water so the bright crystalline iceberg pops */
+.iceberg-underwater {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #176096 0%,
+    #135282 22%,
+    #0e436e 48%,
+    #0a3257 74%,
+    #06213d 92%,
+    #031124 100%
+  );
+  --surface: rgba(255, 255, 255, 0.95);
+  --surface-2: rgba(235, 246, 255, 0.94);
+}
+
+html[data-theme='dark'] .iceberg-underwater {
+  background: linear-gradient(
+    180deg,
+    #081e36 0%,
+    #07192e 25%,
+    #051324 52%,
+    #040d1b 78%,
+    #020811 100%
+  );
+  --surface: rgba(15, 31, 53, 0.92);
+  --surface-2: rgba(24, 45, 74, 0.94);
+}
+
+/* Crisp ice-white / cyan text for headers and markers sitting directly on deep ocean water */
+.iceberg-underwater .iceberg-section__header h2,
+.iceberg-underwater .iceberg-subsection > .section-head h2 {
+  color: #f4faff;
+  text-shadow: 0 2px 12px rgba(4, 20, 42, 0.32);
+}
+
+.iceberg-underwater .iceberg-section__header .section-kicker,
+.iceberg-underwater .iceberg-subsection > .section-head .section-kicker {
+  color: #9ce0ff;
+}
+
+.iceberg-underwater .iceberg-section__header .depth-pill {
+  background: rgba(156, 224, 255, 0.22);
+  color: #e6f7ff;
+  border: 1px solid rgba(186, 230, 253, 0.35);
+}
+
+.iceberg-underwater .iceberg-section__header .markdown p,
+.iceberg-underwater .iceberg-section__header .page-header__note {
+  color: #d9eeff;
+}
+
+.iceberg-underwater .iceberg-section__header .markdown a {
+  color: #ffffff;
+  text-decoration-color: rgba(156, 224, 255, 0.8);
+}
+
+.iceberg-underwater .iceberg-section__header .page-header__note {
+  border-left-color: #7dd3fc;
+}
+
+.iceberg-underwater .year-group__marker {
+  color: #9ce0ff;
+}
+
+.iceberg-underwater .timeline::before {
+  background: rgba(156, 224, 255, 0.35);
+}
+
+.iceberg-underwater .timeline__node {
+  background: #9ce0ff;
+  box-shadow: 0 0 0 4px rgba(156, 224, 255, 0.2);
+}
+
+.iceberg-underwater .timeline__meta,
+.iceberg-underwater .timeline__meta .mono,
+.iceberg-underwater .timeline__meta .meta-item,
+.iceberg-underwater .timeline__meta .meta-item svg {
+  color: #d4ecff;
+}
+
+.iceberg-underwater__mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.iceberg-underwater__mesh svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ice-body--main { fill: rgba(186, 232, 255, 0.24); }
+.ice-body--light { fill: rgba(235, 249, 255, 0.26); }
+.ice-body--facet { fill: rgba(125, 211, 252, 0.22); }
+.ice-body--facet-b { fill: rgba(56, 189, 248, 0.16); }
+.ice-body__outline { stroke: rgba(214, 244, 255, 0.55); stroke-width: 3; }
+.ice-body__ridge { stroke: rgba(224, 246, 255, 0.35); stroke-width: 2; }
+
+html[data-theme='dark'] .ice-body--main { fill: rgba(125, 211, 252, 0.13); }
+html[data-theme='dark'] .ice-body--light { fill: rgba(186, 230, 253, 0.15); }
+html[data-theme='dark'] .ice-body--facet { fill: rgba(56, 189, 248, 0.11); }
+html[data-theme='dark'] .ice-body--facet-b { fill: rgba(14, 165, 233, 0.08); }
+html[data-theme='dark'] .ice-body__outline { stroke: rgba(125, 211, 252, 0.38); stroke-width: 3; }
+html[data-theme='dark'] .ice-body__ridge { stroke: rgba(186, 230, 253, 0.22); stroke-width: 2; }
+
+.iceberg-section {
+  position: relative;
+  z-index: 1;
+  padding-top: 72px;
+  scroll-margin-top: 24px;
+}
+
+.iceberg-section__header {
+  margin-bottom: 24px;
+}
+
+.iceberg-section__header .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.depth-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-container);
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.iceberg-section__header .markdown {
+  max-width: 68ch;
+  color: var(--text);
+  opacity: 0.86;
+}
+
+.iceberg-cv-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.iceberg-cv-head .iceberg-section__header {
+  margin-bottom: 10px;
+}
+
+.iceberg-subsection {
+  margin-top: 42px;
+}
+
 .page-headline h1 { margin-bottom: 18px; }
+.page-headline h2 { font-size: clamp(1.9rem, 3.6vw, 2.65rem); margin-bottom: 8px; }
+
+/* Ultra-compact reading list: name, author, rating only */
+.reading-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.chip--sm {
+  padding: 6px 12px;
+  font-size: 0.74rem;
+}
+
+.reading-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 8px;
+}
+
+.reading-compact-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.reading-compact-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.reading-compact-item__title {
+  font-size: 0.9rem;
+  line-height: 1.28;
+}
+
+.reading-compact-item__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reading-compact-item__author {
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Compact anime list */
+.anime-compact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.anime-compact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.anime-compact-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.anime-compact-item__dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: hsl(var(--anime-hue) 70% 52% / 0.14);
+  color: hsl(var(--anime-hue) 65% 48%);
+}
+
+html[data-theme='dark'] .anime-compact-item__dot {
+  background: hsl(var(--anime-hue) 75% 68% / 0.16);
+  color: hsl(var(--anime-hue) 85% 78%);
+}
+
+.anime-compact-item__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+/* Compact sports (Strava + training notes) */
+.sports-compact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.sports-compact .prose-panel {
+  display: flex;
+  align-items: center;
+  padding: 22px 24px;
+}
+
+/* Bottom of the iceberg: Abyss Contacts */
+.iceberg-abyss {
+  position: relative;
+  z-index: 1;
+  margin-top: 84px;
+  padding: 56px 0 34px;
+  background: linear-gradient(180deg, rgba(10, 25, 47, 0) 0%, rgba(9, 24, 44, 0.92) 22%, #061224 100%);
+  color: #edf5ff;
+}
+
+.iceberg-abyss__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: clamp(24px, 3.6vw, 38px);
+  border-radius: var(--radius-lg);
+  background: rgba(15, 34, 61, 0.88);
+  border: 1px solid rgba(148, 210, 255, 0.18);
+  box-shadow: 0 20px 50px rgba(2, 8, 18, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.iceberg-abyss__lead .section-kicker {
+  color: #8fd3ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iceberg-abyss__lead .depth-pill {
+  background: rgba(143, 211, 255, 0.18);
+  color: #bfe6ff;
+}
+
+.iceberg-abyss__lead h2 {
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  color: #ffffff;
+  margin: 10px 0 10px;
+}
+
+.iceberg-abyss__lead p {
+  color: #bfd4ec;
+  max-width: 48ch;
+  font-size: 0.94rem;
+}
+
+.iceberg-abyss__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.iceberg-abyss__actions .btn--ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #edf5ff;
+}
+
+.iceberg-abyss__actions .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.iceberg-abyss__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.abyss-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 210, 255, 0.12);
+  color: #edf5ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.abyss-link:hover {
+  transform: translateY(-2px);
+  background: rgba(143, 211, 255, 0.14);
+  border-color: rgba(143, 211, 255, 0.35);
+}
+
+.abyss-link__arrow {
+  margin-left: auto;
+  opacity: 0.65;
+}
+
+.iceberg-abyss__bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 210, 255, 0.14);
+  color: #8fa9c7;
+  font-size: 0.74rem;
+}
+
+/* Vertical menu dock on the bottom right */
+.iceberg-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.iceberg-dock__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 11px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(14px);
+}
+
+.iceberg-dock__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.iceberg-dock__list::before {
+  content: '';
+  position: absolute;
+  left: 44px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--line);
+  border-radius: 2px;
+}
+
+.iceberg-dock__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px 10px 1fr;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px 5px 2px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background-color 0.18s, color 0.18s;
+}
+
+.iceberg-dock__item:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.iceberg-dock__item.is-active {
+  background: var(--primary-container);
+  color: var(--primary);
+}
+
+.iceberg-dock__depth {
+  text-align: right;
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+
+.iceberg-dock__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 2px solid var(--bg);
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.18s, background-color 0.18s;
+}
+
+.iceberg-dock__item.is-active .iceberg-dock__dot {
+  background: var(--primary);
+  transform: scale(1.25);
+}
+
+.iceberg-dock__controls {
+  display: flex;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.iceberg-dock__control {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transition: background-color 0.18s, color 0.18s;
+}
+
+.iceberg-dock__control:hover {
+  background: var(--primary-container);
+  color: var(--primary);
+}
+
+.iceberg-dock__up {
+  transform: rotate(-45deg);
+}
+
+.iceberg-dock__toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+.iceberg-dock__toggle .mono {
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+@media (min-width: 961px) and (max-width: 1460px) {
+  .iceberg-world .container {
+    width: min(100% - 210px, 1120px);
+    margin-left: clamp(24px, 4vw, 72px);
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 960px) {
+  .iceberg-dock__nav {
+    display: none;
+  }
+
+  .iceberg-dock.is-open .iceberg-dock__nav {
+    display: flex;
+  }
+
+  .iceberg-dock__toggle {
+    display: inline-flex;
+  }
+
+  .iceberg-abyss__card {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* Mascot slot: a fixed height keeps every pose the same visual size across
    pages, while the width adapts to each pose's aspect ratio. The slot itself
@@ -1738,7 +2598,8 @@ time,
   color: var(--secondary);
 }
 
-.athlete-bar__strava h2 { font-size: 1.2rem; margin: 8px 0 5px; }
+.athlete-bar__strava h2,
+.athlete-bar__strava h3 { font-size: 1.2rem; margin: 8px 0 5px; }
 .athlete-bar__strava p { color: var(--muted); font-size: 0.84rem; }
 .athlete-bar__strava .btn { margin-left: auto; white-space: nowrap; }
 
@@ -1884,6 +2745,7 @@ time,
 @media (max-width: 1080px) {
   .hero { gap: 44px; }
   .project-card { min-width: 0; }
+  .surface-crest__copy { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -1916,7 +2778,10 @@ time,
   .portrait-frame { aspect-ratio: 4 / 3.6; }
   .portrait-frame > img { object-position: center 20%; }
   .athlete-bar,
+  .sports-compact,
   .two-column { grid-template-columns: 1fr; }
+
+  .surface-crest__berg { margin-bottom: -24px; }
 
   .athlete-bar__strava { flex-wrap: wrap; }
   .athlete-bar__strava .btn { margin-left: 0; }
@@ -1974,7 +2839,11 @@ time,
   .timeline__item { grid-template-columns: 1fr; gap: 12px; }
   .timeline__meta { flex-direction: row; flex-wrap: wrap; gap: 14px; }
   .prose-panel { padding: 22px; }
-  .book-grid { grid-template-columns: 1fr; }
+  .book-grid,
+  .reading-compact-grid,
+  .anime-compact-list,
+  .iceberg-abyss__links { grid-template-columns: 1fr; }
+  .iceberg-abyss { padding-bottom: 84px; }
   .filter-bar { align-items: stretch; }
   .search-field,
   .select-field { min-width: 0; width: 100%; }
