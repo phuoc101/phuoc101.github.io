@@ -1,20 +1,9 @@
-import { Route, Routes } from 'react-router-dom';
-import Layout from './components/Layout';
-import Iceberg from './pages/Iceberg';
-import NotFound from './pages/NotFound';
+import { Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import Iceberg from "./pages/Iceberg";
+import NotFound from "./pages/NotFound";
 
-const SECTION_ROUTES = [
-  'publications',
-  'projects',
-  'other',
-  'other/reading',
-  'other/anime',
-  'other/sports',
-  'reading',
-  'anime',
-  'sports',
-  'contact',
-];
+const SECTION_ROUTES = ["publications", "projects", "other", "other/reading", "other/anime", "other/sports", "reading", "anime", "sports", "contact"];
 
 export default function App() {
   return (

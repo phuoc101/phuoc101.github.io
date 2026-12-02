@@ -48,18 +48,18 @@ docker run --rm -p 8080:80 phuoc101-portfolio
 
 Everything you would normally edit is in `content/`:
 
-| File / folder | What it controls |
-| --- | --- |
-| `content/site.md` | Name, role, subtitle, location, email, social URLs, CV PDF, footer text |
-| `content/pages/about.md` | The bio on the home page |
-| `content/pages/publications.md`, `projects.md`, `cv.md`, `reading.md`, `sports.md` | Page introductions |
-| `content/news/*.md` | Announcements shown on the home page |
-| `content/publications/*.md` | One file per publication |
-| `content/projects/*.md` | One file per project |
-| `content/cv/cv.md` | Education, experience, skills, languages, references |
-| `content/reading/*.md` | One file per book, with reading progress |
-| `content/anime/*.md` | One file per anime/manga/movie, with watch progress |
-| `content/sports/runs.md` | Strava link and all three run lists |
+| File / folder                                                                      | What it controls                                                        |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `content/site.md`                                                                  | Name, role, subtitle, location, email, social URLs, CV PDF, footer text |
+| `content/pages/about.md`                                                           | The bio on the home page                                                |
+| `content/pages/publications.md`, `projects.md`, `cv.md`, `reading.md`, `sports.md` | Page introductions                                                      |
+| `content/news/*.md`                                                                | Announcements shown on the home page                                    |
+| `content/publications/*.md`                                                        | One file per publication                                                |
+| `content/projects/*.md`                                                            | One file per project                                                    |
+| `content/cv/cv.md`                                                                 | Education, experience, skills, languages, references                    |
+| `content/reading/*.md`                                                             | One file per book, with reading progress                                |
+| `content/anime/*.md`                                                               | One file per anime/manga/movie, with watch progress                     |
+| `content/sports/runs.md`                                                           | Strava link and all three run lists                                     |
 
 Add a new `.md` file to a folder and it appears on the site automatically.
 Delete a file to remove the entry. No build configuration needed.
@@ -72,8 +72,8 @@ Delete a file to remove the entry. No build configuration needed.
 ---
 title: "Probabilistic Robotics"
 author: "Sebastian Thrun, Wolfram Burgard & Dieter Fox"
-status: "in-progress"   # reading | completed | planned
-progress: 65            # percentage — or omit and use currentPage / totalPages
+status: "in-progress" # reading | completed | planned
+progress: 65 # percentage — or omit and use currentPage / totalPages
 currentPage: 234
 totalPages: 360
 startDate: "2026-09-02"

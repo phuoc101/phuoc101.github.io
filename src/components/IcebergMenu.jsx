@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import Icon from './Icon';
+import { useEffect, useState } from "react";
+import Icon from "./Icon";
 
 export const ICEBERG_SECTIONS = [
-  { id: 'about', label: 'About', depth: '0m', icon: 'spark' },
-  { id: 'publications', label: 'Publications', depth: '-60m', icon: 'file' },
-  { id: 'projects', label: 'Projects', depth: '-180m', icon: 'code' },
-  { id: 'reading', label: 'Reading', depth: '-540m', icon: 'book', group: 'Beneath the surface' },
-  { id: 'anime', label: 'Anime', depth: '-720m', icon: 'tv', group: 'Beneath the surface' },
-  { id: 'sports', label: 'Sports', depth: '-860m', icon: 'activity', group: 'Beneath the surface' },
-  { id: 'contact', label: 'Contacts', depth: '-1000m', icon: 'mail' },
+  { id: "about", label: "About", depth: "0m", icon: "spark" },
+  { id: "publications", label: "Publications", depth: "-60m", icon: "file" },
+  { id: "projects", label: "Projects", depth: "-180m", icon: "code" },
+  { id: "reading", label: "Reading", depth: "-540m", icon: "book", group: "Beneath the surface" },
+  { id: "anime", label: "Anime", depth: "-720m", icon: "tv", group: "Beneath the surface" },
+  { id: "sports", label: "Sports", depth: "-860m", icon: "activity", group: "Beneath the surface" },
+  { id: "contact", label: "Contacts", depth: "-1000m", icon: "mail" },
 ];
 
 export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
@@ -16,10 +16,10 @@ export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
 
   useEffect(() => {
     function onKeyDown(event) {
-      if (event.key === 'Escape') setMobileOpen(false);
+      if (event.key === "Escape") setMobileOpen(false);
     }
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const current = ICEBERG_SECTIONS.find((item) => item.id === activeId) || ICEBERG_SECTIONS[0];
@@ -28,13 +28,13 @@ export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
     setMobileOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.replaceState(null, '', id === 'about' ? '/' : `/#${id}`);
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", id === "about" ? "/" : `/#${id}`);
     }
   };
 
   return (
-    <aside className={`iceberg-dock ${mobileOpen ? 'is-open' : ''}`} aria-label="Iceberg depth navigation">
+    <aside className={`iceberg-dock ${mobileOpen ? "is-open" : ""}`} aria-label="Iceberg depth navigation">
       <nav className="iceberg-dock__nav">
         <div className="iceberg-dock__list" role="list">
           {ICEBERG_SECTIONS.map((item, index) => {
@@ -45,7 +45,7 @@ export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
               return (
                 <button
                   type="button"
-                  className={`iceberg-dock__divider ${current.group === item.group ? 'is-active' : ''}`}
+                  className={`iceberg-dock__divider ${current.group === item.group ? "is-active" : ""}`}
                   key="beneath-the-surface"
                   onClick={() => jumpTo(groupStart.id)}
                 >
@@ -64,8 +64,8 @@ export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
                   event.preventDefault();
                   jumpTo(item.id);
                 }}
-                className={`iceberg-dock__item ${active ? 'is-active' : ''}`}
-                aria-current={active ? 'location' : undefined}
+                className={`iceberg-dock__item ${active ? "is-active" : ""}`}
+                aria-current={active ? "location" : undefined}
               >
                 <span className="iceberg-dock__depth mono">{item.depth}</span>
                 <span className="iceberg-dock__dot" aria-hidden="true" />
@@ -80,16 +80,16 @@ export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
             type="button"
             className="iceberg-dock__control"
             onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
           >
-            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
-            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={15} />
+            <span>{theme === "dark" ? "Light" : "Dark"}</span>
           </button>
           <button
             type="button"
             className="iceberg-dock__control"
-            onClick={() => jumpTo('about')}
+            onClick={() => jumpTo("about")}
             aria-label="Scroll back to surface"
             title="Back to surface"
           >
@@ -108,7 +108,7 @@ export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
       >
         <span className="mono">{current.depth}</span>
         <strong>{current.label}</strong>
-        <Icon name={mobileOpen ? 'close' : 'menu'} size={16} />
+        <Icon name={mobileOpen ? "close" : "menu"} size={16} />
       </button>
     </aside>
   );

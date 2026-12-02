@@ -1,47 +1,45 @@
-import { useEffect, useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
-import IcebergMenu, { ICEBERG_SECTIONS } from './IcebergMenu';
+import { useEffect, useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import IcebergMenu, { ICEBERG_SECTIONS } from "./IcebergMenu";
 
 const PATH_TO_SECTION = {
-  '/publications': 'publications',
-  '/projects': 'projects',
-  '/other': 'reading',
-  '/other/reading': 'reading',
-  '/other/anime': 'anime',
-  '/other/sports': 'sports',
-  '/reading': 'reading',
-  '/anime': 'anime',
-  '/sports': 'sports',
-  '/contact': 'contact',
+  "/publications": "publications",
+  "/projects": "projects",
+  "/other": "reading",
+  "/other/reading": "reading",
+  "/other/anime": "anime",
+  "/other/sports": "sports",
+  "/reading": "reading",
+  "/anime": "anime",
+  "/sports": "sports",
+  "/contact": "contact",
 };
 
 export default function Layout() {
   const location = useLocation();
-  const [theme, setTheme] = useState(() => localStorage.getItem('site-theme') || 'light');
+  const [theme, setTheme] = useState(() => localStorage.getItem("site-theme") || "light");
   const [scroll, setScroll] = useState(0);
-  const [activeId, setActiveId] = useState('about');
+  const [activeId, setActiveId] = useState("about");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('site-theme', theme);
+    localStorage.setItem("site-theme", theme);
   }, [theme]);
 
   useEffect(() => {
-    const targetId = location.hash
-      ? location.hash.slice(1)
-      : PATH_TO_SECTION[location.pathname];
+    const targetId = location.hash ? location.hash.slice(1) : PATH_TO_SECTION[location.pathname];
 
     if (targetId) {
       const el = document.getElementById(targetId);
       if (el) {
         requestAnimationFrame(() => {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
         });
         setActiveId(targetId);
         return;
       }
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
@@ -63,17 +61,17 @@ export default function Layout() {
       }
       // Snap to contacts when scrolled right to the bottom
       if (height > 0 && window.scrollY >= height - 40) {
-        current = 'contact';
+        current = "contact";
       }
       setActiveId(current);
     }
 
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
@@ -83,11 +81,7 @@ export default function Layout() {
       <main id="main-content">
         <Outlet />
       </main>
-      <IcebergMenu
-        activeId={activeId}
-        theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-      />
+      <IcebergMenu activeId={activeId} theme={theme} onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))} />
     </div>
   );
 }

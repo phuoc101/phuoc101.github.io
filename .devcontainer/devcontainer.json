@@ -5,11 +5,7 @@
   "postCreateCommand": "npm install",
   "customizations": {
     "vscode": {
-      "extensions": [
-        "esbenp.prettier-vscode",
-        "dbaeumer.vscode-eslint",
-        "yzhang.markdown-all-in-one"
-      ],
+      "extensions": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint", "yzhang.markdown-all-in-one"],
       "settings": {
         "editor.defaultFormatter": "esbenp.prettier-vscode",
         "editor.formatOnSave": true

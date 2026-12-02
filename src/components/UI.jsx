@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
-import Icon from './Icon';
-import { parseRating } from '../lib/helpers';
+import { Link } from "react-router-dom";
+import Icon from "./Icon";
+import { parseRating } from "../lib/helpers";
 
-export function Badge({ children, tone = 'default', className = '' }) {
+export function Badge({ children, tone = "default", className = "" }) {
   return <span className={`badge badge--${tone} ${className}`.trim()}>{children}</span>;
 }
 
@@ -19,23 +19,16 @@ export function SectionHead({ kicker, title, description, action }) {
   );
 }
 
-export function ProgressBar({ value, label = 'progress' }) {
+export function ProgressBar({ value, label = "progress" }) {
   const pct = Math.max(0, Math.min(100, Number(value) || 0));
   return (
-    <div
-      className="progress"
-      role="progressbar"
-      aria-label={label}
-      aria-valuenow={pct}
-      aria-valuemin="0"
-      aria-valuemax="100"
-    >
+    <div className="progress" role="progressbar" aria-label={label} aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100">
       <div className="progress__fill" style={{ width: `${pct}%` }} />
     </div>
   );
 }
 
-export function ButtonLink({ to, href, children, icon, variant = 'ghost', className = '' }) {
+export function ButtonLink({ to, href, children, icon, variant = "ghost", className = "" }) {
   const content = (
     <>
       {icon && <Icon name={icon} size={16} />}
@@ -44,32 +37,34 @@ export function ButtonLink({ to, href, children, icon, variant = 'ghost', classN
   );
   const classes = `btn btn--${variant} ${className}`.trim();
 
-  if (to) return <Link to={to} className={classes}>{content}</Link>;
+  if (to)
+    return (
+      <Link to={to} className={classes}>
+        {content}
+      </Link>
+    );
   return (
     <a
       href={href}
       className={classes}
-      target={href?.startsWith('http') ? '_blank' : undefined}
-      rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+      target={href?.startsWith("http") ? "_blank" : undefined}
+      rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
     >
       {content}
     </a>
   );
 }
 
-export function StarRating({ rating, size = 'md', className = '' }) {
+export function StarRating({ rating, size = "md", className = "" }) {
   const parsed = parseRating(rating);
   if (!parsed) return null;
   const { value, max } = parsed;
   const filled = Math.max(0, Math.min(Math.round(value), max));
   return (
-    <span
-      className={`star-rating star-rating--${size} ${className}`.trim()}
-      aria-label={`Rated ${value} out of ${max}`}
-    >
+    <span className={`star-rating star-rating--${size} ${className}`.trim()} aria-label={`Rated ${value} out of ${max}`}>
       <span className="star-rating__stars" aria-hidden="true">
-        {'★'.repeat(filled)}
-        {'☆'.repeat(Math.max(0, max - filled))}
+        {"★".repeat(filled)}
+        {"☆".repeat(Math.max(0, max - filled))}
       </span>
       <span className="star-rating__value" aria-hidden="true">
         {value}/{max}
@@ -84,7 +79,9 @@ export function Tags({ items = [], limit }) {
   return (
     <div className="tags">
       {shown.map((tag) => (
-        <span className="tag" key={tag}>{tag}</span>
+        <span className="tag" key={tag}>
+          {tag}
+        </span>
       ))}
     </div>
   );
