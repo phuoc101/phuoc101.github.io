@@ -1563,19 +1563,6 @@ html[data-theme='dark'] .ice-body__ridge { stroke: rgba(186, 230, 253, 0.22); st
   opacity: 0.86;
 }
 
-.iceberg-cv-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-.iceberg-cv-head .iceberg-section__header {
-  margin-bottom: 10px;
-}
-
 .page-headline h1 { margin-bottom: 18px; }
 .page-headline h2 { font-size: clamp(1.9rem, 3.6vw, 2.65rem); margin-bottom: 8px; }
 
@@ -1851,15 +1838,25 @@ html[data-theme='dark'] .anime-compact-item__dot {
 /* One static label marks the personal zone; those sections stay unlinked. */
 .iceberg-dock__divider {
   display: block;
+  width: 100%;
   margin: 3px 0 1px;
   padding: 4px 8px 4px 64px;
+  border: 0;
+  background: none;
   color: var(--faint);
   font-family: var(--font-mono);
   font-size: 0.54rem;
   font-weight: 700;
   letter-spacing: 0.12em;
+  text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
+  cursor: pointer;
+}
+
+.iceberg-dock__divider:hover,
+.iceberg-dock__divider:focus-visible {
+  color: var(--text);
 }
 
 .iceberg-dock__divider.is-active {

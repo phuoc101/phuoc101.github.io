@@ -5,7 +5,6 @@ import IcebergMenu, { ICEBERG_SECTIONS } from './IcebergMenu';
 const PATH_TO_SECTION = {
   '/publications': 'publications',
   '/projects': 'projects',
-  '/cv': 'cv',
   '/other': 'reading',
   '/other/reading': 'reading',
   '/other/anime': 'anime',

@@ -6,7 +6,6 @@ import NotFound from './pages/NotFound';
 const SECTION_ROUTES = [
   'publications',
   'projects',
-  'cv',
   'other',
   'other/reading',
   'other/anime',

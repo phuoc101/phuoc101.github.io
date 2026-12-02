@@ -19,6 +19,7 @@ import {
 import { formatDate, hashHue, readingStatus } from '../lib/helpers';
 
 const socials = [
+  { label: 'CV', icon: 'download', url: site.cv_pdf, download: true, ariaLabel: 'Download CV as PDF' },
   { label: 'GitHub', icon: 'github', url: site.github_url },
   { label: 'Scholar', icon: 'scholar', url: site.google_scholar_url },
   { label: 'LinkedIn', icon: 'linkedin', url: site.linkedin_url },
@@ -225,13 +226,14 @@ export default function Iceberg() {
               </a>
             </div>
             <div className="hero__socials">
-              {socials.slice(0, 4).map((social) => (
+              {socials.slice(0, 5).map((social) => (
                 <a
                   key={social.label}
                   href={social.url}
                   target={social.url.startsWith('http') ? '_blank' : undefined}
                   rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  aria-label={social.label}
+                  download={social.download ? '' : undefined}
+                  aria-label={social.ariaLabel || social.label}
                 >
                   <Icon name={social.icon} size={16} />
                   <span>{social.label}</span>
@@ -448,19 +450,6 @@ export default function Iceberg() {
                 </div>
               </article>
             ))}
-          </div>
-        </section>
-
-        {/* ---------- -340m: CV / Experience ---------- */}
-        <section id="cv" className="container iceberg-section">
-          <div className="iceberg-cv-head">
-            <SectionDepthHeader
-              depth="-340m"
-              kicker="the journey so far"
-              title="Experience"
-              mascotPage="cv"
-            />
-            <ButtonLink href={site.cv_pdf} icon="download" variant="primary">Download CV (PDF)</ButtonLink>
           </div>
         </section>
 

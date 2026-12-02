@@ -5,7 +5,6 @@ export const ICEBERG_SECTIONS = [
   { id: 'about', label: 'About', depth: '0m', icon: 'spark' },
   { id: 'publications', label: 'Publications', depth: '-60m', icon: 'file' },
   { id: 'projects', label: 'Projects', depth: '-180m', icon: 'code' },
-  { id: 'cv', label: 'CV', depth: '-340m', icon: 'trophy' },
   { id: 'reading', label: 'Reading', depth: '-540m', icon: 'book', group: 'Beneath the surface' },
   { id: 'anime', label: 'Anime', depth: '-720m', icon: 'tv', group: 'Beneath the surface' },
   { id: 'sports', label: 'Sports', depth: '-860m', icon: 'activity', group: 'Beneath the surface' },
@@ -40,17 +39,19 @@ export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
         <div className="iceberg-dock__list" role="list">
           {ICEBERG_SECTIONS.map((item, index) => {
             if (item.group) {
-              // The personal sections are not links; one label marks the zone.
-              const first = !ICEBERG_SECTIONS[index - 1]?.group;
-              return first ? (
-                <span
+              // One button marks the zone and dives to its first section.
+              if (ICEBERG_SECTIONS[index - 1]?.group) return null;
+              const groupStart = ICEBERG_SECTIONS.find((entry) => entry.group === item.group);
+              return (
+                <button
+                  type="button"
                   className={`iceberg-dock__divider ${current.group === item.group ? 'is-active' : ''}`}
                   key="beneath-the-surface"
-                  role="presentation"
+                  onClick={() => jumpTo(groupStart.id)}
                 >
                   {item.group}
-                </span>
-              ) : null;
+                </button>
+              );
             }
 
             const active = item.id === activeId;
