@@ -178,7 +178,6 @@ function IcebergPeakArt() {
 }
 
 export default function Iceberg() {
-  const countries = about.countries || [];
   const facts = about.fun_facts || [];
   const [factIndex, setFactIndex] = useState(null);
   const [factRound, setFactRound] = useState(0);
@@ -195,12 +194,6 @@ export default function Iceberg() {
     setFactIndex(next);
     setFactRound((n) => n + 1);
   };
-
-  const stats = [
-    { value: publications.length, label: 'Publications', suffix: 'papers' },
-    { value: projects.length, label: 'Projects', suffix: 'shipped' },
-    { value: countries.length, label: 'Countries visited', flags: countries },
-  ];
 
   const pubYears = useMemo(
     () => [...new Set(publications.map((paper) => paper.year))].sort((a, b) => b - a),
@@ -289,32 +282,7 @@ export default function Iceberg() {
             <div className="portrait-frame">
               <img src={site.profile_image} alt={`Portrait of ${site.name}`} />
             </div>
-            <div className="hero__chips">
-              <div className="hero__chip"><span>✍️ Right now</span><strong>3D scene graphs</strong></div>
-              <div className="hero__chip"><span>📍 Based in</span><strong>{site.location}</strong></div>
-              <div className="hero__chip"><span>🎯 Offline</span><strong>Books &amp; badminton</strong></div>
-            </div>
           </div>
-        </section>
-
-        <section className="container stats-strip" aria-label="At a glance">
-          {stats.map((stat) => (
-            <div className="stat" key={stat.label}>
-              <strong>{String(stat.value).padStart(2, '0')}</strong>
-              <span>{stat.label}</span>
-              {stat.flags?.length ? (
-                <small className="stat__flags">
-                  {stat.flags.map((flag, i) => (
-                    <span key={`${flag}-${i}`} title={flag} aria-label={flag} role="img">
-                      {flag}
-                    </span>
-                  ))}
-                </small>
-              ) : (
-                <small>{stat.suffix}</small>
-              )}
-            </div>
-          ))}
         </section>
 
         <section className="surface-crest">
