@@ -1972,6 +1972,37 @@ html[data-theme='dark'] .anime-compact-item__dot {
   border-radius: 2px;
 }
 
+/* The personal sections share one labelled block on the depth spine. */
+.iceberg-dock__group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0;
+}
+
+.iceberg-dock__group::before {
+  content: '';
+  position: absolute;
+  left: 44px;
+  top: 21px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--secondary);
+  opacity: 0.5;
+}
+
+.iceberg-dock__group-label {
+  padding: 5px 8px 4px 64px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 .iceberg-dock__item {
   position: relative;
   display: grid;
