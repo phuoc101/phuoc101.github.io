@@ -1,43 +1,32 @@
-import { useMemo, useState } from 'react';
-import FunFactBubble from '../components/FunFactBubble';
-import Icon from '../components/Icon';
-import Mascot from '../components/Mascot';
-import Markdown from '../components/Markdown';
-import { Badge, ButtonLink, EmptyState, SectionHead, StarRating, Tags } from '../components/UI';
-import {
-  about,
-  anime,
-  books,
-  cv,
-  news,
-  pages,
-  projects,
-  publications,
-  runsDoc,
-  site,
-} from '../lib/content';
-import { formatDate, hashHue, readingStatus } from '../lib/helpers';
+import { useMemo, useState } from "react";
+import FunFactBubble from "../components/FunFactBubble";
+import Icon from "../components/Icon";
+import Mascot from "../components/Mascot";
+import Markdown from "../components/Markdown";
+import { Badge, ButtonLink, EmptyState, SectionHead, StarRating, Tags } from "../components/UI";
+import { about, anime, books, cv, news, pages, projects, publications, runsDoc, site } from "../lib/content";
+import { formatDate, hashHue, readingStatus } from "../lib/helpers";
 
 const socials = [
-  { label: 'CV', icon: 'download', url: site.cv_pdf, download: true, ariaLabel: 'Download CV as PDF' },
-  { label: 'GitHub', icon: 'github', url: site.github_url },
-  { label: 'Scholar', icon: 'scholar', url: site.google_scholar_url },
-  { label: 'LinkedIn', icon: 'linkedin', url: site.linkedin_url },
-  { label: 'ORCID', icon: 'file', url: site.orcid_url },
-  { label: 'Email', icon: 'mail', url: site.email ? `mailto:${site.email}` : null },
+  { label: "CV", icon: "download", url: site.cv_pdf, download: true, ariaLabel: "Download CV as PDF" },
+  { label: "GitHub", icon: "github", url: site.github_url },
+  { label: "Scholar", icon: "scholar", url: site.google_scholar_url },
+  { label: "LinkedIn", icon: "linkedin", url: site.linkedin_url },
+  { label: "ORCID", icon: "file", url: site.orcid_url },
+  { label: "Email", icon: "mail", url: site.email ? `mailto:${site.email}` : null },
 ].filter((social) => social.url);
 
 const categoryIcon = {
-  Robotics: 'route',
-  'Machine Learning': 'activity',
-  Competition: 'trophy',
+  Robotics: "route",
+  "Machine Learning": "activity",
+  Competition: "trophy",
 };
 
 const bookFilters = [
-  { key: 'all', label: 'All' },
-  { key: 'reading', label: 'Reading' },
-  { key: 'completed', label: 'Completed' },
-  { key: 'planned', label: 'Planned' },
+  { key: "all", label: "All" },
+  { key: "reading", label: "Reading" },
+  { key: "completed", label: "Completed" },
+  { key: "planned", label: "Planned" },
 ];
 
 const isPlaceholder = (value) => !value || /your_|example|placeholder/i.test(value);
@@ -62,19 +51,9 @@ function Waterline() {
   return (
     <div className="iceberg-waterline" aria-hidden="true">
       <svg className="iceberg-waterline__waves" viewBox="0 0 1440 110" preserveAspectRatio="none">
-        <path
-          className="wave wave--back"
-          d="M0,48 C220,18 460,78 720,44 C980,12 1210,74 1440,42 L1440,110 L0,110 Z"
-        />
-        <path
-          className="wave wave--foam"
-          d="M0,62 C260,92 520,32 760,60 C1020,88 1240,34 1440,62"
-          fill="none"
-        />
-        <path
-          className="wave wave--front"
-          d="M0,64 C260,94 520,34 760,62 C1020,90 1240,36 1440,64 L1440,110 L0,110 Z"
-        />
+        <path className="wave wave--back" d="M0,48 C220,18 460,78 720,44 C980,12 1210,74 1440,42 L1440,110 L0,110 Z" />
+        <path className="wave wave--foam" d="M0,62 C260,92 520,32 760,60 C1020,88 1240,34 1440,62" fill="none" />
+        <path className="wave wave--front" d="M0,64 C260,94 520,34 760,62 C1020,90 1240,36 1440,64 L1440,110 L0,110 Z" />
       </svg>
       <div className="container iceberg-waterline__badge">
         <span className="mono">▼ 0m · waterline — dive below the surface</span>
@@ -125,11 +104,7 @@ function IcebergPeakArt() {
       <polygon points="1010,104 1130,180 1200,260 1050,260" className="peak-ice-shadow" />
 
       {/* Crisp crystalline ridge highlights */}
-      <polyline
-        points="0,260 34,58 1166,58 1200,260"
-        className="peak-ridge-stroke"
-        fill="none"
-      />
+      <polyline points="0,260 34,58 1166,58 1200,260" className="peak-ridge-stroke" fill="none" />
       <polyline points="0,104 600,104 560,260" className="peak-inner-stroke" fill="none" />
       <polyline points="600,104 1010,104 1050,260" className="peak-inner-stroke" fill="none" />
       <polyline points="1010,104 1200,104" className="peak-inner-stroke" fill="none" />
@@ -145,10 +120,10 @@ export default function Iceberg() {
   const [factIndex, setFactIndex] = useState(null);
   const [factRound, setFactRound] = useState(0);
 
-  const [pubQuery, setPubQuery] = useState('');
-  const [pubYear, setPubYear] = useState('all');
+  const [pubQuery, setPubQuery] = useState("");
+  const [pubYear, setPubYear] = useState("all");
 
-  const [bookStatus, setBookStatus] = useState('all');
+  const [bookStatus, setBookStatus] = useState("all");
 
   const pickFact = () => {
     if (!facts.length) return;
@@ -158,33 +133,24 @@ export default function Iceberg() {
     setFactRound((n) => n + 1);
   };
 
-  const pubYears = useMemo(
-    () => [...new Set(publications.map((paper) => paper.year))].sort((a, b) => b - a),
-    [],
-  );
+  const pubYears = useMemo(() => [...new Set(publications.map((paper) => paper.year))].sort((a, b) => b - a), []);
 
   const filteredPubs = publications.filter((paper) => {
-    const matchesYear = pubYear === 'all' || String(paper.year) === String(pubYear);
-    const haystack = [paper.title, paper.venue, (paper.authors || []).join(' '), (paper.tags || []).join(' ')]
-      .join(' ')
-      .toLowerCase();
+    const matchesYear = pubYear === "all" || String(paper.year) === String(pubYear);
+    const haystack = [paper.title, paper.venue, (paper.authors || []).join(" "), (paper.tags || []).join(" ")].join(" ").toLowerCase();
     return matchesYear && haystack.includes(pubQuery.toLowerCase());
   });
 
   const bookCounts = {
     all: books.length,
-    reading: books.filter((book) => readingStatus(book.status).key === 'reading').length,
-    completed: books.filter((book) => readingStatus(book.status).key === 'completed').length,
-    planned: books.filter((book) => readingStatus(book.status).key === 'planned').length,
+    reading: books.filter((book) => readingStatus(book.status).key === "reading").length,
+    completed: books.filter((book) => readingStatus(book.status).key === "completed").length,
+    planned: books.filter((book) => readingStatus(book.status).key === "planned").length,
   };
 
-  const visibleBookFilters = bookFilters.filter(
-    (filter) => filter.key === 'all' || bookCounts[filter.key] > 0,
-  );
+  const visibleBookFilters = bookFilters.filter((filter) => filter.key === "all" || bookCounts[filter.key] > 0);
 
-  const filteredBooks = books.filter(
-    (book) => bookStatus === 'all' || readingStatus(book.status).key === bookStatus,
-  );
+  const filteredBooks = books.filter((book) => bookStatus === "all" || readingStatus(book.status).key === bookStatus);
 
   const stravaUrl = runsDoc.strava_url;
   const stravaReady = !isPlaceholder(stravaUrl);
@@ -196,7 +162,9 @@ export default function Iceberg() {
         <SkyDecor />
         <div className="container surface-topbar">
           <a href="#about" className="brand" aria-label={`${site.name} — surface`}>
-            <span className="brand__mark" aria-hidden="true"><span /></span>
+            <span className="brand__mark" aria-hidden="true">
+              <span />
+            </span>
             <span className="brand__text">
               <strong>{site.short_name || site.name}</strong>
               <small>research · running · books</small>
@@ -230,9 +198,9 @@ export default function Iceberg() {
                 <a
                   key={social.label}
                   href={social.url}
-                  target={social.url.startsWith('http') ? '_blank' : undefined}
-                  rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  download={social.download ? '' : undefined}
+                  target={social.url.startsWith("http") ? "_blank" : undefined}
+                  rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                  download={social.download ? "" : undefined}
                   aria-label={social.ariaLabel || social.label}
                 >
                   <Icon name={social.icon} size={16} />
@@ -262,13 +230,17 @@ export default function Iceberg() {
               <SectionHead
                 kicker="what's new"
                 title="Latest news"
-                action={<a href="#publications" className="btn btn--ghost">Publications <Icon name="arrowRight" size={16} /></a>}
+                action={
+                  <a href="#publications" className="btn btn--ghost">
+                    Publications <Icon name="arrowRight" size={16} />
+                  </a>
+                }
               />
               <div className="news-grid">
                 {news.map((item) => (
                   <article className="news-card" key={item.slug}>
                     <div className="news-card__top">
-                      <Badge tone="outline">{item.category || 'update'}</Badge>
+                      <Badge tone="outline">{item.category || "update"}</Badge>
                       <time dateTime={item.date}>{formatDate(item.date)}</time>
                     </div>
                     <h3>{item.title}</h3>
@@ -282,11 +254,7 @@ export default function Iceberg() {
           <div className="surface-crest__berg">
             <div className="berg-stage">
               <div className="berg-stage__bubble">
-                <FunFactBubble
-                  fact={factIndex === null ? null : facts[factIndex]}
-                  round={factRound}
-                  onNext={pickFact}
-                />
+                <FunFactBubble fact={factIndex === null ? null : facts[factIndex]} round={factRound} onNext={pickFact} />
               </div>
               <div className="berg-stage__penguin">
                 <Mascot page="main" onClick={pickFact} label="Show a random fun fact" />
@@ -322,12 +290,7 @@ export default function Iceberg() {
 
         {/* ---------- -60m: Publications ---------- */}
         <section id="publications" className="container iceberg-section">
-          <SectionDepthHeader
-            depth="-60m"
-            kicker="papers & preprints"
-            title="Publications"
-            mascotPage="publications"
-          >
+          <SectionDepthHeader depth="-60m" kicker="papers & preprints" title="Publications" mascotPage="publications">
             {pages.publications?.body && <Markdown>{pages.publications.body}</Markdown>}
           </SectionDepthHeader>
 
@@ -343,14 +306,9 @@ export default function Iceberg() {
               />
             </label>
             <div className="chip-group" role="group" aria-label="Filter by year">
-              {['all', ...pubYears].map((option) => (
-                <button
-                  type="button"
-                  key={option}
-                  className={`chip ${pubYear === option ? 'is-active' : ''}`}
-                  onClick={() => setPubYear(option)}
-                >
-                  {option === 'all' ? 'All years' : option}
+              {["all", ...pubYears].map((option) => (
+                <button type="button" key={option} className={`chip ${pubYear === option ? "is-active" : ""}`} onClick={() => setPubYear(option)}>
+                  {option === "all" ? "All years" : option}
                 </button>
               ))}
             </div>
@@ -370,10 +328,7 @@ export default function Iceberg() {
                     {filteredPubs
                       .filter((paper) => paper.year === groupYear)
                       .map((paper) => (
-                        <article
-                          className={`publication-card ${paper.preview ? '' : 'publication-card--no-image'}`.trim()}
-                          key={paper.slug}
-                        >
+                        <article className={`publication-card ${paper.preview ? "" : "publication-card--no-image"}`.trim()} key={paper.slug}>
                           {paper.preview && (
                             <div className="publication-card__preview">
                               <img src={paper.preview} alt="" loading="lazy" />
@@ -385,7 +340,7 @@ export default function Iceberg() {
                               {paper.selected && <Badge tone="gold">★ Selected</Badge>}
                             </div>
                             <h3>{paper.title}</h3>
-                            <p className="publication-card__authors">{paper.authors?.join(' · ')}</p>
+                            <p className="publication-card__authors">{paper.authors?.join(" · ")}</p>
                             <p className="publication-card__venue">{paper.venue}</p>
                             <Tags items={paper.tags} limit={4} />
                             <details className="disclosure">
@@ -393,13 +348,35 @@ export default function Iceberg() {
                               <Markdown>{paper.body}</Markdown>
                             </details>
                             <div className="link-row">
-                              {paper.pdf && <ButtonLink href={paper.pdf} icon="file">PDF</ButtonLink>}
-                              {paper.code && <ButtonLink href={paper.code} icon="code">Code</ButtonLink>}
-                              {paper.video && <ButtonLink href={paper.video} icon="play">Video</ButtonLink>}
-                              {paper.dataset && <ButtonLink href={paper.dataset} icon="download">Dataset</ButtonLink>}
-                              {paper.poster && <ButtonLink href={paper.poster} icon="file">Poster</ButtonLink>}
+                              {paper.pdf && (
+                                <ButtonLink href={paper.pdf} icon="file">
+                                  PDF
+                                </ButtonLink>
+                              )}
+                              {paper.code && (
+                                <ButtonLink href={paper.code} icon="code">
+                                  Code
+                                </ButtonLink>
+                              )}
+                              {paper.video && (
+                                <ButtonLink href={paper.video} icon="play">
+                                  Video
+                                </ButtonLink>
+                              )}
+                              {paper.dataset && (
+                                <ButtonLink href={paper.dataset} icon="download">
+                                  Dataset
+                                </ButtonLink>
+                              )}
+                              {paper.poster && (
+                                <ButtonLink href={paper.poster} icon="file">
+                                  Poster
+                                </ButtonLink>
+                              )}
                               {paper.doi && (
-                                <ButtonLink href={`https://doi.org/${paper.doi}`} icon="arrowUpRight">DOI</ButtonLink>
+                                <ButtonLink href={`https://doi.org/${paper.doi}`} icon="arrowUpRight">
+                                  DOI
+                                </ButtonLink>
                               )}
                             </div>
                           </div>
@@ -413,20 +390,18 @@ export default function Iceberg() {
           <div className="note-panel">
             <Icon name="spark" size={18} />
             <p>
-              Full citation list and citation counts are available on{' '}
-              <a href={site.google_scholar_url} target="_blank" rel="noopener noreferrer">Google Scholar</a>.
+              Full citation list and citation counts are available on{" "}
+              <a href={site.google_scholar_url} target="_blank" rel="noopener noreferrer">
+                Google Scholar
+              </a>
+              .
             </p>
           </div>
         </section>
 
         {/* ---------- -180m: Projects ---------- */}
         <section id="projects" className="container iceberg-section">
-          <SectionDepthHeader
-            depth="-180m"
-            kicker="things I've built"
-            title="Projects"
-            mascotPage="projects"
-          >
+          <SectionDepthHeader depth="-180m" kicker="things I've built" title="Projects" mascotPage="projects">
             {pages.projects?.body && <Markdown>{pages.projects.body}</Markdown>}
           </SectionDepthHeader>
 
@@ -435,7 +410,7 @@ export default function Iceberg() {
               <article className="project-card" key={project.slug}>
                 <div className="project-card__top">
                   <span className="project-card__icon">
-                    <Icon name={categoryIcon[project.category] || 'spark'} size={22} />
+                    <Icon name={categoryIcon[project.category] || "spark"} size={22} />
                   </span>
                   <Badge tone="outline">{project.category}</Badge>
                   <span className="mono">{project.year}</span>
@@ -444,9 +419,21 @@ export default function Iceberg() {
                 <Markdown>{project.body}</Markdown>
                 <Tags items={project.tags} />
                 <div className="link-row">
-                  {project.url && <ButtonLink href={project.url} icon="arrowUpRight">Website</ButtonLink>}
-                  {project.github && <ButtonLink href={project.github} icon="github">Source</ButtonLink>}
-                  {project.video && <ButtonLink href={project.video} icon="play">Demo</ButtonLink>}
+                  {project.url && (
+                    <ButtonLink href={project.url} icon="arrowUpRight">
+                      Website
+                    </ButtonLink>
+                  )}
+                  {project.github && (
+                    <ButtonLink href={project.github} icon="github">
+                      Source
+                    </ButtonLink>
+                  )}
+                  {project.video && (
+                    <ButtonLink href={project.video} icon="play">
+                      Demo
+                    </ButtonLink>
+                  )}
                 </div>
               </article>
             ))}
@@ -455,12 +442,7 @@ export default function Iceberg() {
 
         {/* ---------- -540m: Reading List (compact: name, author, rating) ---------- */}
         <section id="reading" className="container iceberg-section">
-          <SectionDepthHeader
-            depth="-540m"
-            kicker="beneath the surface · reading"
-            title="Reading List"
-            mascotPage="reading"
-          >
+          <SectionDepthHeader depth="-540m" kicker="beneath the surface · reading" title="Reading List" mascotPage="reading">
             {pages.reading?.body && <Markdown>{pages.reading.body}</Markdown>}
           </SectionDepthHeader>
 
@@ -469,7 +451,7 @@ export default function Iceberg() {
               <button
                 type="button"
                 key={filter.key}
-                className={`chip chip--sm ${bookStatus === filter.key ? 'is-active' : ''}`}
+                className={`chip chip--sm ${bookStatus === filter.key ? "is-active" : ""}`}
                 onClick={() => setBookStatus(filter.key)}
               >
                 {filter.label}
@@ -497,23 +479,14 @@ export default function Iceberg() {
 
         {/* ---------- -720m: Favorite Anime ---------- */}
         <section id="anime" className="container iceberg-section">
-          <SectionDepthHeader
-            depth="-720m"
-            kicker="beneath the surface · anime"
-            title="Favorite Anime"
-            mascotPage="anime"
-          />
+          <SectionDepthHeader depth="-720m" kicker="beneath the surface · anime" title="Favorite Anime" mascotPage="anime" />
 
           {anime.length === 0 ? (
             <EmptyState title="No anime listed yet" description="Add titles in content/pages/anime.md." />
           ) : (
             <ul className="anime-compact-list">
               {anime.map((item) => (
-                <li
-                  className="anime-compact-item"
-                  key={item.slug}
-                  style={{ '--anime-hue': 290 + (hashHue(item.title) % 65) }}
-                >
+                <li className="anime-compact-item" key={item.slug} style={{ "--anime-hue": 290 + (hashHue(item.title) % 65) }}>
                   <span className="anime-compact-item__dot" aria-hidden="true">
                     <Icon name="tv" size={16} />
                   </span>
@@ -526,27 +499,22 @@ export default function Iceberg() {
 
         {/* ---------- -860m: Sports & Training ---------- */}
         <section id="sports" className="container iceberg-section">
-          <SectionDepthHeader
-            depth="-860m"
-            kicker="beneath the surface · sports"
-            title="Sports & Training"
-            mascotPage="sports"
-          >
+          <SectionDepthHeader depth="-860m" kicker="beneath the surface · sports" title="Sports & Training" mascotPage="sports">
             {pages.sports?.body && <Markdown>{pages.sports.body}</Markdown>}
           </SectionDepthHeader>
 
           <div className="sports-compact">
             <div className="athlete-bar__strava">
-              <div className="athlete-bar__icon"><Icon name="strava" size={26} /></div>
+              <div className="athlete-bar__icon">
+                <Icon name="strava" size={26} />
+              </div>
               <div>
-                <Badge tone={stravaReady ? 'accent' : 'muted'}>
-                  {stravaReady ? 'STRAVA' : 'STRAVA LINK PENDING'}
-                </Badge>
+                <Badge tone={stravaReady ? "accent" : "muted"}>{stravaReady ? "STRAVA" : "STRAVA LINK PENDING"}</Badge>
                 <h3>Track the miles</h3>
                 <p>
                   {stravaReady
-                    ? 'Follow my runs, rides and training log on Strava.'
-                    : 'Add your Strava profile URL in content/sports/runs.md to activate this card.'}
+                    ? "Follow my runs, rides and training log on Strava."
+                    : "Add your Strava profile URL in content/sports/runs.md to activate this card."}
                 </p>
               </div>
               {stravaReady && (
@@ -574,9 +542,7 @@ export default function Iceberg() {
                   <span>bottom of the iceberg · contacts</span>
                 </div>
                 <h2>Let&apos;s connect</h2>
-                <p>
-                  Reach out for robotics research collaborations, PhD chats, or a friendly game of badminton.
-                </p>
+                <p>Reach out for robotics research collaborations, PhD chats, or a friendly game of badminton.</p>
                 <div className="iceberg-abyss__actions">
                   {site.email && (
                     <ButtonLink href={`mailto:${site.email}`} icon="mail" variant="primary">
@@ -596,8 +562,8 @@ export default function Iceberg() {
                   <a
                     key={social.label}
                     href={social.url}
-                    target={social.url.startsWith('http') ? '_blank' : undefined}
-                    rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    target={social.url.startsWith("http") ? "_blank" : undefined}
+                    rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="abyss-link"
                   >
                     <Icon name={social.icon} size={18} />
@@ -606,12 +572,7 @@ export default function Iceberg() {
                   </a>
                 ))}
                 {stravaReady && (
-                  <a
-                    href={stravaUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="abyss-link"
-                  >
+                  <a href={stravaUrl} target="_blank" rel="noopener noreferrer" className="abyss-link">
                     <Icon name="strava" size={18} />
                     <span>Strava</span>
                     <Icon name="arrowUpRight" size={14} className="abyss-link__arrow" />
@@ -621,7 +582,9 @@ export default function Iceberg() {
             </div>
 
             <div className="iceberg-abyss__bottom">
-              <span>© {new Date().getFullYear()} {site.name} · {site.location}</span>
+              <span>
+                © {new Date().getFullYear()} {site.name} · {site.location}
+              </span>
               <span>{site.footer_text}</span>
             </div>
           </div>

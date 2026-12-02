@@ -9,6 +9,7 @@ Guidelines and architecture instructions for developing, maintaining, and custom
 The website is a modern **React-based** personal academic portfolio designed for a robotics researcher. It balances high-level academic/engineering professionalism with personal character.
 
 ### Core Pillars
+
 1. **React Architecture with Markdown-First Content**:
    - Built with modern React and a fast build tool (e.g., Vite / Next.js).
    - All editable content (bio, publications, reading progress, sports activities, blog/news) is managed through **simple Markdown (`.md`) files with YAML frontmatter**.
@@ -38,12 +39,14 @@ Site Navigation
 ### Page Specifications
 
 #### 1. Reading List (`/other/reading` or `/reading`)
+
 - **Visual Progress Tracking**: Each book/paper/article displays reading status and visual progress bars (e.g., `in-progress` with percentage or page count `p. 180 / 320`, `completed`, `planned / queue`).
 - **Card / List View**: Clean cards featuring cover image, title, author, rating/tags, date finished, and markdown notes/review.
 - **Filtering**: Filter by status (`Currently Reading`, `Completed`, `Want to Read`) and category (e.g., Robotics/Tech, Non-fiction, Sci-Fi).
 - **Markdown Data Source**: Stored in simple markdown files (e.g., `content/reading/*.md` or `content/reading.md`) with easy frontmatter.
 
 #### 2. Sports (`/other/sports` or `/sports`)
+
 - **Strava Integration**: Direct link/badge to user's Strava profile, showcasing running/cycling profile and stats.
 - **Badminton Playlist**: Embedded video player or interactive playlist card linking to the user's badminton channel playlist.
 - **Running Section**:
@@ -59,6 +62,7 @@ Site Navigation
 Agents and users must maintain markdown simplicity. All content parsers should tolerate standard Markdown with YAML frontmatter.
 
 ### Example: Reading List Item (`content/reading/example-book.md`)
+
 ```markdown
 ---
 title: "Designing Mobile Autonomous Robots"
@@ -76,6 +80,7 @@ Key takeaways and ongoing chapter notes can be written freely in standard markdo
 ```
 
 ### Example: Sports Entry (`content/sports/runs.md`)
+
 ```markdown
 ---
 strava_url: "https://www.strava.com/athletes/YOUR_ID"
@@ -103,6 +108,7 @@ bucket_list_runs:
 ---
 
 # Sports & Training Notes
+
 Write any extra training logs, badminton match recaps, or gear reviews in markdown below.
 ```
 
@@ -111,6 +117,7 @@ Write any extra training logs, badminton match recaps, or gear reviews in markdo
 ## 4. Design & Theming Guidelines
 
 ### Main Pages: Robotics Theme
+
 - **Feel**: Precise, high-tech, academic, modular.
 - **UI Elements**:
   - Crisp borders with subtle glowing accents (`border-cyan-500/30`, `hover:border-cyan-400`).
@@ -119,6 +126,7 @@ Write any extra training logs, badminton match recaps, or gear reviews in markdo
   - Dark mode by default with elegant light mode support.
 
 ### "Other" Pages: Personal Interests Theme
+
 - **Feel**: Energetic, athletic, inviting, dynamic.
 - **UI Elements**:
   - Energetic color highlights: Athletic orange/coral, runner's electric lime, or warm reading paper tones.
@@ -131,6 +139,7 @@ Write any extra training logs, badminton match recaps, or gear reviews in markdo
 ## 5. Development Workflow & Commands
 
 ### Development
+
 ```bash
 # Install dependencies
 npm install
@@ -146,6 +155,7 @@ npm run preview
 ```
 
 ### Docker
+
 ```bash
 # Production container (Nginx on http://localhost:8080)
 docker compose up --build
@@ -159,6 +169,7 @@ docker run --rm -p 8080:80 phuoc101-portfolio
 ```
 
 ### Code Quality & Formatting
+
 ```bash
 # Format code and markdown
 npx prettier . --write

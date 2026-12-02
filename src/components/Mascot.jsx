@@ -6,20 +6,20 @@
 // Bump this whenever the artwork files are replaced in place. The PNGs use
 // stable filenames, and nginx caches images for 30 days, so the query string
 // forces browsers to fetch the new art instead of a stale cached copy.
-const ART_VERSION = '2026-12-02a';
+const ART_VERSION = "2026-12-02a";
 
 const POSES = {
-  home: 'penguin-home',
-  publications: 'penguin-publications',
-  projects: 'penguin-projects',
-  cv: 'penguin-cv',
-  reading: 'penguin-reading',
-  sports: 'penguin-sports',
-  anime: 'penguin-anime',
+  home: "penguin-home",
+  publications: "penguin-publications",
+  projects: "penguin-projects",
+  cv: "penguin-cv",
+  reading: "penguin-reading",
+  sports: "penguin-sports",
+  anime: "penguin-anime",
 };
 
 // Home passes "main"; keep it as an alias for the waving pose.
-const ALIASES = { main: 'home' };
+const ALIASES = { main: "home" };
 
 /**
  * Renders a mascot pose. Pass `onClick` to make the penguin itself a button
@@ -40,12 +40,7 @@ export default function Mascot({ page, onClick, label }) {
   }
 
   return (
-    <button
-      type="button"
-      className="mascot mascot--button"
-      onClick={onClick}
-      aria-label={label || 'Show a random fun fact'}
-    >
+    <button type="button" className="mascot mascot--button" onClick={onClick} aria-label={label || "Show a random fun fact"}>
       {img}
     </button>
   );
