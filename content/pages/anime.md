@@ -1,8 +1,10 @@
 ---
 title: "Favorite Anime"
 favorites:
+  - "Vinland Saga"
+  - "Steins;Gate"
+  - "Hunter x Hunter (2011)"
+  - "Fate/Zero"
   - "Frieren: Beyond Journey's End"
-  - "Cyberpunk: Edgerunners"
-  - "Spirited Away"
-  - "Your Name"
+notes: "Yes, I have vanilla taste."
 ---

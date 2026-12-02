@@ -599,16 +599,11 @@ export default function Iceberg() {
                   <span>bottom of the iceberg · contacts</span>
                 </div>
                 <h2>Let&apos;s connect</h2>
-                <p>Reach out for robotics research collaborations, PhD chats, or a friendly game of badminton.</p>
+                <p>Reach out for research collaborations and chats about new ideas!.</p>
                 <div className="iceberg-abyss__actions">
                   {site.email && (
                     <ButtonLink href={`mailto:${site.email}`} icon="mail" variant="primary">
                       {site.email}
-                    </ButtonLink>
-                  )}
-                  {site.cv_pdf && (
-                    <ButtonLink href={site.cv_pdf} icon="download">
-                      Download CV
                     </ButtonLink>
                   )}
                 </div>
@@ -628,13 +623,6 @@ export default function Iceberg() {
                     <Icon name="arrowUpRight" size={14} className="abyss-link__arrow" />
                   </a>
                 ))}
-                {stravaReady && (
-                  <a href={stravaUrl} target="_blank" rel="noopener noreferrer" className="abyss-link">
-                    <Icon name="strava" size={18} />
-                    <span>Strava</span>
-                    <Icon name="arrowUpRight" size={14} className="abyss-link__arrow" />
-                  </a>
-                )}
               </div>
             </div>
 
