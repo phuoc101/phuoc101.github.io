@@ -47,7 +47,7 @@ export default function IcebergMenu({ activeId, theme, onToggleTheme }) {
                   type="button"
                   className={`iceberg-dock__item iceberg-dock__item--group ${current.group === item.group ? "is-active" : ""}`}
                   key="beneath-the-surface"
-                  onClick={() => jumpTo(groupStart.id)}
+                  onClick={() => jumpTo("beneath")}
                 >
                   <span className="iceberg-dock__depth mono">{groupStart.depth}</span>
                   <span className="iceberg-dock__dot" aria-hidden="true" />

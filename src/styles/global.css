@@ -3464,3 +3464,66 @@ button.iceberg-dock__item {
 .reading-toggle {
   margin-top: 1rem;
 }
+
+/* CV button: filled so it stands out from the plain social pills. */
+.hero__socials a.hero__cv {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 38%, transparent);
+}
+
+.hero__socials a.hero__cv:hover {
+  color: #fff;
+  background: color-mix(in srgb, var(--primary) 86%, #000);
+}
+
+/* Intro card at the top of the personal zone. */
+.beneath-intro-section {
+  padding-top: 56px;
+}
+
+.beneath-intro {
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary-container), var(--surface));
+  box-shadow: var(--shadow-2);
+}
+
+.beneath-intro__kicker {
+  color: var(--secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.beneath-intro h2 {
+  margin: 6px 0 10px;
+}
+
+.beneath-intro .markdown p {
+  max-width: 70ch;
+  font-size: 1.02rem;
+}
+
+.beneath-intro__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.anime-notes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .beneath-intro {
+    padding: 22px 20px;
+  }
+}

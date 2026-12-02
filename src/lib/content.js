@@ -91,6 +91,4 @@ export const books = inFolder("reading").sort((a, b) => {
   return byTitle;
 });
 
-export const runsDoc = inFolder("sports")[0] || {};
-
 export const selectedPublications = publications.filter((p) => p.selected);

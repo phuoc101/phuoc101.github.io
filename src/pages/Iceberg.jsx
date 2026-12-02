@@ -4,7 +4,7 @@ import Icon from "../components/Icon";
 import Mascot from "../components/Mascot";
 import Markdown from "../components/Markdown";
 import { Badge, ButtonLink, EmptyState, SectionHead, StarRating, Tags } from "../components/UI";
-import { about, anime, books, cv, news, pages, projects, publications, runsDoc, site } from "../lib/content";
+import { about, anime, books, cv, news, pages, projects, publications, site } from "../lib/content";
 import { formatDate, hashHue, parseRating, readingStatus } from "../lib/helpers";
 
 const socials = [
@@ -166,7 +166,7 @@ export default function Iceberg() {
   const featuredBooks = [...currentBooks, ...topBooks];
   const listedBooks = showAllBooks ? filteredBooks : featuredBooks;
 
-  const stravaUrl = runsDoc.strava_url;
+  const stravaUrl = site.strava;
   const stravaReady = !isPlaceholder(stravaUrl);
 
   return (
@@ -181,7 +181,7 @@ export default function Iceberg() {
             </span>
             <span className="brand__text">
               <strong>{site.short_name || site.name}</strong>
-              <small>research · running · books</small>
+              <small>research · robotics & ai · life</small>
             </span>
           </a>
           <span className="surface-topbar__elevation mono">0m · tip of the iceberg</span>
@@ -212,6 +212,7 @@ export default function Iceberg() {
                 <a
                   key={social.label}
                   href={social.url}
+                  className={social.download ? "hero__cv" : undefined}
                   target={social.url.startsWith("http") ? "_blank" : undefined}
                   rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
                   download={social.download ? "" : undefined}
@@ -454,6 +455,26 @@ export default function Iceberg() {
           </div>
         </section>
 
+        {/* ---------- Intro to the personal zone ---------- */}
+        <section id="beneath" className="container iceberg-section beneath-intro-section">
+          <div className="beneath-intro">
+            <span className="beneath-intro__kicker mono">▼ beneath the surface</span>
+            <h2>{pages.beneath?.title || "Beneath the surface"}</h2>
+            {pages.beneath?.body && <Markdown>{pages.beneath.body}</Markdown>}
+            <div className="beneath-intro__chips">
+              <a href="#reading" className="chip chip--sm">
+                <Icon name="book" size={14} /> Reading
+              </a>
+              <a href="#anime" className="chip chip--sm">
+                <Icon name="tv" size={14} /> Anime
+              </a>
+              <a href="#sports" className="chip chip--sm">
+                <Icon name="activity" size={14} /> Sports
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* ---------- -540m: Reading List (compact: name, author, rating) ---------- */}
         <section id="reading" className="container iceberg-section">
           <SectionDepthHeader depth="-540m" kicker="beneath the surface · reading" title="Reading List" mascotPage="reading">
@@ -525,6 +546,12 @@ export default function Iceberg() {
               ))}
             </ul>
           )}
+
+          {pages.anime?.notes && (
+            <p className="anime-notes">
+              <Icon name="tv" size={15} /> <span>{pages.anime.notes}</span>
+            </p>
+          )}
         </section>
 
         {/* ---------- -860m: Sports & Training ---------- */}
@@ -544,7 +571,7 @@ export default function Iceberg() {
                 <p>
                   {stravaReady
                     ? "Follow my runs, rides and training log on Strava."
-                    : "Add your Strava profile URL in content/sports/runs.md to activate this card."}
+                    : "Add your Strava profile URL as `strava` in content/site.md to activate this card."}
                 </p>
               </div>
               {stravaReady && (
@@ -554,9 +581,9 @@ export default function Iceberg() {
               )}
             </div>
 
-            {runsDoc.body && (
-              <div className="prose-panel">
-                <Markdown>{runsDoc.body}</Markdown>
+            {pages.sports?.notes && (
+              <div className="prose-panel sports-notes">
+                <Markdown>{pages.sports.notes}</Markdown>
               </div>
             )}
           </div>
