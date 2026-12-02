@@ -1,3 +1,14 @@
-_site/
-.git/
-assets/
+.git
+.github
+.devcontainer
+node_modules
+dist
+AGENTS.md
+CLAUDE.md
+README.md
+LICENSE
+docker-compose*.yml
+.env
+.env.*
+.DS_Store
+*.log
