@@ -45,7 +45,7 @@ export default function Home() {
             <Badge tone="online">👋 open to collaborate</Badge>
             <span className="hero__location">{site.location}</span>
           </div>
-          <p className="hero__eyebrow">Robotics researcher · runner · reader</p>
+          <p className="hero__eyebrow">Doctoral Researcher</p>
           <div className="hero__intro">
             <div className="hero__title-row">
               <h1 className="hero__title">
