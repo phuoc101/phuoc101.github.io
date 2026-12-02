@@ -3,7 +3,7 @@ import FunFactBubble from '../components/FunFactBubble';
 import Icon from '../components/Icon';
 import Mascot from '../components/Mascot';
 import Markdown from '../components/Markdown';
-import { Badge, ButtonLink, EmptyState, MetaItem, SectionHead, StarRating, Tags } from '../components/UI';
+import { Badge, ButtonLink, EmptyState, SectionHead, StarRating, Tags } from '../components/UI';
 import {
   about,
   anime,
@@ -16,7 +16,7 @@ import {
   runsDoc,
   site,
 } from '../lib/content';
-import { formatDate, formatRange, hashHue, readingStatus } from '../lib/helpers';
+import { formatDate, hashHue, readingStatus } from '../lib/helpers';
 
 const socials = [
   { label: 'GitHub', icon: 'github', url: site.github_url },
@@ -53,44 +53,6 @@ function SectionDepthHeader({ depth, kicker, title, mascotPage, children }) {
         <Mascot page={mascotPage} />
       </div>
       {children}
-    </div>
-  );
-}
-
-function Timeline({ items = [], variant }) {
-  return (
-    <div className={`timeline timeline--${variant}`}>
-      {items.map((item, index) => {
-        const title = variant === 'education' ? item.institution : item.company;
-        const role = variant === 'education' ? item.degree : item.position;
-        return (
-          <article className="timeline__item" key={`${title}-${index}`}>
-            <span className="timeline__node" aria-hidden="true" />
-            <div className="timeline__meta">
-              <span className="mono">{formatRange(item.start, item.end)}</span>
-              {item.location && <MetaItem icon="pin">{item.location}</MetaItem>}
-            </div>
-            <div className="timeline__body">
-              <h3>{title}</h3>
-              <p className="timeline__role">
-                {role}
-                {item.area ? ` · ${item.area}` : ''}
-              </p>
-              {item.summary && <p>{item.summary}</p>}
-              {item.highlights?.length > 0 && (
-                <ul>
-                  {item.highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}
-                </ul>
-              )}
-              {item.url && (
-                <a href={item.url} target="_blank" rel="noopener noreferrer" className="inline-link">
-                  Institution website <Icon name="arrowUpRight" size={13} />
-                </a>
-              )}
-            </div>
-          </article>
-        );
-      })}
     </div>
   );
 }
@@ -497,61 +459,8 @@ export default function Iceberg() {
               kicker="the journey so far"
               title="Experience"
               mascotPage="cv"
-            >
-              {pages.cv?.body && <Markdown>{pages.cv.body}</Markdown>}
-              {cv.summary && <p className="page-header__note">{cv.summary}</p>}
-            </SectionDepthHeader>
-            <ButtonLink href={site.cv_pdf} icon="download" variant="primary">Download PDF</ButtonLink>
-          </div>
-
-          <div className="iceberg-subsection">
-            <SectionHead kicker="where I have been" title="Experience" />
-            <Timeline items={cv.experience} variant="experience" />
-          </div>
-
-          <div className="iceberg-subsection">
-            <SectionHead kicker="education" title="Education" />
-            <Timeline items={cv.education} variant="education" />
-          </div>
-
-          <div className="iceberg-subsection">
-            <SectionHead kicker="toolkit" title="Skills" />
-            <div className="skill-grid">
-              {(cv.skills || []).map((skill) => (
-                <div className="skill-card" key={skill.name}>
-                  <div className="skill-card__head">
-                    <Icon name="code" size={16} />
-                    <h3>{skill.name}</h3>
-                  </div>
-                  <p>{skill.keywords}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="two-column iceberg-subsection">
-            <div>
-              <SectionHead kicker="languages" title="Languages" />
-              <div className="simple-list">
-                {(cv.languages || []).map((language) => (
-                  <div className="simple-list__row" key={language.name}>
-                    <strong>{language.name}</strong>
-                    <Badge tone="outline">{language.level}</Badge>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <SectionHead kicker="references" title="References" />
-              <div className="simple-list">
-                {(cv.references || []).map((reference) => (
-                  <div className="simple-list__row" key={reference.name}>
-                    <strong>{reference.name}</strong>
-                    <a href={`mailto:${reference.email}`} className="inline-link">{reference.email}</a>
-                  </div>
-                ))}
-              </div>
-            </div>
+            />
+            <ButtonLink href={site.cv_pdf} icon="download" variant="primary">Download CV (PDF)</ButtonLink>
           </div>
         </section>
 

@@ -1131,14 +1131,6 @@ time,
   gap: 32px;
 }
 
-.page-header__note {
-  margin-top: 14px;
-  padding-left: 16px;
-  border-left: 4px solid var(--primary);
-  color: var(--muted);
-  max-width: 60ch;
-}
-
 /* Flat, single-colour collie tucked in beside each headline */
 .page-headline,
 .hero__title-row {
@@ -1482,14 +1474,12 @@ html[data-theme='dark'] .iceberg-underwater {
 }
 
 /* Crisp ice-white / cyan text for headers and markers sitting directly on deep ocean water */
-.iceberg-underwater .iceberg-section__header h2,
-.iceberg-underwater .iceberg-subsection > .section-head h2 {
+.iceberg-underwater .iceberg-section__header h2 {
   color: #f4faff;
   text-shadow: 0 2px 12px rgba(4, 20, 42, 0.32);
 }
 
-.iceberg-underwater .iceberg-section__header .section-kicker,
-.iceberg-underwater .iceberg-subsection > .section-head .section-kicker {
+.iceberg-underwater .iceberg-section__header .section-kicker {
   color: #9ce0ff;
 }
 
@@ -1499,8 +1489,7 @@ html[data-theme='dark'] .iceberg-underwater {
   border: 1px solid rgba(186, 230, 253, 0.35);
 }
 
-.iceberg-underwater .iceberg-section__header .markdown p,
-.iceberg-underwater .iceberg-section__header .page-header__note {
+.iceberg-underwater .iceberg-section__header .markdown p {
   color: #d9eeff;
 }
 
@@ -1509,28 +1498,8 @@ html[data-theme='dark'] .iceberg-underwater {
   text-decoration-color: rgba(156, 224, 255, 0.8);
 }
 
-.iceberg-underwater .iceberg-section__header .page-header__note {
-  border-left-color: #7dd3fc;
-}
-
 .iceberg-underwater .year-group__marker {
   color: #9ce0ff;
-}
-
-.iceberg-underwater .timeline::before {
-  background: rgba(156, 224, 255, 0.35);
-}
-
-.iceberg-underwater .timeline__node {
-  background: #9ce0ff;
-  box-shadow: 0 0 0 4px rgba(156, 224, 255, 0.2);
-}
-
-.iceberg-underwater .timeline__meta,
-.iceberg-underwater .timeline__meta .mono,
-.iceberg-underwater .timeline__meta .meta-item,
-.iceberg-underwater .timeline__meta .meta-item svg {
-  color: #d4ecff;
 }
 
 .iceberg-underwater__mesh {
@@ -1605,10 +1574,6 @@ html[data-theme='dark'] .ice-body__ridge { stroke: rgba(186, 230, 253, 0.22); st
 
 .iceberg-cv-head .iceberg-section__header {
   margin-bottom: 10px;
-}
-
-.iceberg-subsection {
-  margin-top: 42px;
 }
 
 .page-headline h1 { margin-bottom: 18px; }
@@ -1883,35 +1848,22 @@ html[data-theme='dark'] .anime-compact-item__dot {
   border-radius: 2px;
 }
 
-/* The personal sections share one labelled block on the depth spine. */
-.iceberg-dock__group {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 2px 0;
-}
-
-.iceberg-dock__group::before {
-  content: '';
-  position: absolute;
-  left: 44px;
-  top: 21px;
-  bottom: 4px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--secondary);
-  opacity: 0.5;
-}
-
-.iceberg-dock__group-label {
-  padding: 5px 8px 4px 64px;
+/* One static label marks the personal zone; those sections stay unlinked. */
+.iceberg-dock__divider {
+  display: block;
+  margin: 3px 0 1px;
+  padding: 4px 8px 4px 64px;
   color: var(--faint);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.iceberg-dock__divider.is-active {
+  color: var(--secondary);
 }
 
 .iceberg-dock__item {
@@ -2237,119 +2189,6 @@ html[data-theme='dark'] .anime-compact-item__dot {
 .project-card .markdown { font-size: 0.88rem; }
 .project-card .tags { margin: 18px 0 4px; }
 .project-card .link-row { margin-top: auto; padding-top: 16px; }
-
-/* ============================================================
-   CV
-   ============================================================ */
-
-.timeline { position: relative; padding-left: 4px; }
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 10px;
-  bottom: 10px;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--surface-3);
-}
-
-.timeline__item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 28px;
-  padding: 0 0 32px 32px;
-}
-
-.timeline__node {
-  position: absolute;
-  left: 2px;
-  top: 7px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--primary);
-}
-
-.timeline__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 500;
-  padding-top: 3px;
-}
-
-.timeline__meta .mono { color: var(--primary); font-size: 0.74rem; font-weight: 700; }
-
-.timeline__body {
-  padding: 18px 22px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-1);
-}
-
-.timeline__body h3 { font-size: 1.12rem; }
-.timeline__role { color: var(--primary); font-size: 0.84rem; font-weight: 700; margin: 5px 0 12px; }
-.timeline__body > p:not(.timeline__role) { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
-.timeline__body ul { margin: 0; padding-left: 1.15rem; color: var(--muted); font-size: 0.86rem; }
-.timeline__body li { margin-bottom: 7px; }
-.timeline__body li::marker { color: var(--primary); }
-
-.inline-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--primary);
-  font-size: 0.8rem;
-  font-weight: 700;
-  margin-top: 12px;
-}
-
-.inline-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 14px;
-}
-
-.skill-card {
-  padding: 18px 20px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-1);
-}
-
-.skill-card__head { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
-.skill-card__head svg { color: var(--primary); }
-.skill-card__head h3 { font-size: 0.95rem; }
-.skill-card p { color: var(--muted); font-size: 0.84rem; }
-
-.two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-
-.simple-list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-1);
-  overflow: hidden;
-}
-
-.simple-list__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.88rem;
-}
-
-.simple-list__row:last-child { border-bottom: 0; }
-.simple-list__row .inline-link { margin-top: 0; }
 
 /* ============================================================
    Reading list
@@ -2719,8 +2558,7 @@ html[data-theme='dark'] .anime-compact-item__dot {
   .portrait-frame { aspect-ratio: 4 / 3.6; }
   .portrait-frame > img { object-position: center 20%; }
   .athlete-bar,
-  .sports-compact,
-  .two-column { grid-template-columns: 1fr; }
+  .sports-compact { grid-template-columns: 1fr; }
 
   .surface-crest__berg { margin-bottom: -24px; }
 
@@ -2774,8 +2612,6 @@ html[data-theme='dark'] .anime-compact-item__dot {
   .publication-card__preview { height: 170px; }
   .page-header,
   .page-header--split { padding-top: 48px; flex-direction: column; align-items: flex-start; }
-  .timeline__item { grid-template-columns: 1fr; gap: 12px; }
-  .timeline__meta { flex-direction: row; flex-wrap: wrap; gap: 14px; }
   .prose-panel { padding: 22px; }
   .book-grid,
   .reading-compact-grid,
