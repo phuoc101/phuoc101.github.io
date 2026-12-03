@@ -190,7 +190,7 @@ export default function Iceberg() {
         <section className="hero container">
           <div className="hero__copy">
             <div className="hero__status">
-              <Badge tone="online">👋 open to collaborate</Badge>
+              <Badge tone="online">👋 open to research internships and collaborations</Badge>
               <span className="hero__location">{site.location}</span>
             </div>
             <p className="hero__eyebrow">Doctoral Researcher</p>

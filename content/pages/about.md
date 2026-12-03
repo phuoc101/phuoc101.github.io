@@ -30,6 +30,7 @@ fun_facts:
   - "I like (to believe that I'm good at) badminton and running."
   - "Still wearing my master's teekkarilakki — hoping to trade it for the PhD hat soon 🤞."
   - "I travel mostly for the food 😋."
+  - "I use neovim, btw."
 ---
 
 Hi! I am **Phuoc**, a doctoral researcher at the [Intelligent Robotics Group](https://irobotics.aalto.fi) at Aalto University, Finland. I am supervised by [Prof. Ville Kyrki](https://scholar.google.com/citations?user=8OBnyXQAAAAJ&hl=fi&oi=ao) and advised by [Dr. Francesco Verdoja](https://fverdoja.github.io/). My research interests are **Robotic Semantic Scene Understanding, Robotics Mapping and Machine Learning**. My goal is to create representations of our world that enable robots to understand our human-centric environment and assist humans in our daily lives.
