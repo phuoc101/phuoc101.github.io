@@ -1983,9 +1983,10 @@ html[data-theme="dark"] .ice-body__ridge {
   font-size: 0.74rem;
 }
 
+/* Five per row on the 1120px container: 5 × 196px + 4 × 8px = 1012px. */
 .reading-compact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
   gap: 8px;
 }
 
@@ -1993,8 +1994,8 @@ html[data-theme="dark"] .ice-body__ridge {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
-  padding: 10px 14px;
+  gap: 4px;
+  padding: 8px 12px;
   border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--shadow-1);
@@ -2009,8 +2010,8 @@ html[data-theme="dark"] .ice-body__ridge {
 }
 
 .reading-compact-item__title {
-  font-size: 0.9rem;
-  line-height: 1.28;
+  font-size: 0.86rem;
+  line-height: 1.24;
 }
 
 .reading-compact-item__meta {
@@ -2036,16 +2037,16 @@ html[data-theme="dark"] .ice-body__ridge {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 8px;
 }
 
 .anime-compact-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 14px;
-  border-radius: var(--radius-sm);
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
   background: var(--surface);
   box-shadow: var(--shadow-1);
   transition:
@@ -2059,9 +2060,9 @@ html[data-theme="dark"] .ice-body__ridge {
 }
 
 .anime-compact-item__dot {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -2077,8 +2078,12 @@ html[data-theme="dark"] .anime-compact-item__dot {
 .anime-compact-item__title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.92rem;
-  line-height: 1.25;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Compact sports (Strava + training notes) */
@@ -3520,6 +3525,10 @@ button.iceberg-dock__item {
   margin: 14px 0 0;
   color: var(--muted);
   font-style: italic;
+}
+
+html[data-theme="light"] .anime-notes {
+  color: var(--text);
 }
 
 @media (max-width: 640px) {

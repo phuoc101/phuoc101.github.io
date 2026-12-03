@@ -458,7 +458,6 @@ export default function Iceberg() {
         {/* ---------- Intro to the personal zone ---------- */}
         <section id="beneath" className="container iceberg-section beneath-intro-section">
           <div className="beneath-intro">
-            <span className="beneath-intro__kicker mono">▼ beneath the surface</span>
             <h2>{pages.beneath?.title || "Beneath the surface"}</h2>
             {pages.beneath?.body && <Markdown>{pages.beneath.body}</Markdown>}
             <div className="beneath-intro__chips">
