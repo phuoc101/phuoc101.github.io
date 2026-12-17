@@ -1510,71 +1510,199 @@ html[data-theme="dark"] .iceberg-surface {
   filter: drop-shadow(0 10px 26px rgba(12, 74, 110, 0.16));
 }
 
-.peak-snow-top {
-  fill: #ffffff;
+.peak-base {
+  fill: #2c94cc;
 }
-.peak-snow-light {
-  fill: #eef8ff;
+.peak-ice-lit {
+  fill: url(#peak-ice-lit-grad);
 }
-.peak-snow-mid {
-  fill: #d8f0ff;
-}
-.peak-ice-left {
-  fill: #bae6fd;
-}
-.peak-ice-center {
-  fill: #7dd3fc;
-}
-.peak-ice-right {
-  fill: #38bdf8;
+.peak-ice-mid {
+  fill: url(#peak-ice-mid-grad);
 }
 .peak-ice-facet {
-  fill: #9ce0fd;
+  fill: url(#peak-ice-facet-grad);
 }
-.peak-ice-shadow {
-  fill: #0ea5e9;
+.peak-ice-right {
+  fill: url(#peak-ice-right-grad);
 }
-.peak-ridge-stroke {
-  stroke: rgba(14, 116, 178, 0.45);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
+.peak-ice-shade {
+  fill: #2d97cf;
+  opacity: 0.38;
 }
-.peak-inner-stroke {
-  stroke: rgba(255, 255, 255, 0.85);
-  stroke-width: 2;
+.peak-ice-shade-soft {
+  fill: #267fb7;
+  opacity: 0.32;
+}
+.peak-ice-deep {
+  fill: #0e5e92;
+  opacity: 0.34;
+}
+.peak-snow {
+  fill: url(#peak-snow-grad);
+}
+.peak-snow-shade {
+  fill: #b9e4fb;
+  opacity: 0.55;
 }
 
-html[data-theme="dark"] .peak-snow-top {
-  fill: #e8f6ff;
+.peak-stop-snow-a {
+  stop-color: #ffffff;
 }
-html[data-theme="dark"] .peak-snow-light {
-  fill: #d0ecff;
+.peak-stop-snow-b {
+  stop-color: #f5fcff;
 }
-html[data-theme="dark"] .peak-snow-mid {
-  fill: #a5dcfa;
+.peak-stop-snow-c {
+  stop-color: #d7efff;
 }
-html[data-theme="dark"] .peak-ice-left {
-  fill: #5cbbe9;
+.peak-stop-lit-a {
+  stop-color: #dff6ff;
 }
-html[data-theme="dark"] .peak-ice-center {
-  fill: #2993cb;
+.peak-stop-lit-b {
+  stop-color: #a8e2ff;
 }
-html[data-theme="dark"] .peak-ice-right {
-  fill: #156da3;
+.peak-stop-lit-c {
+  stop-color: #6fc9f5;
 }
-html[data-theme="dark"] .peak-ice-facet {
-  fill: #3fa6db;
+.peak-stop-mid-a {
+  stop-color: #9fe0ff;
 }
-html[data-theme="dark"] .peak-ice-shadow {
-  fill: #0d4b75;
+.peak-stop-mid-b {
+  stop-color: #68c4f2;
 }
-html[data-theme="dark"] .peak-ridge-stroke {
-  stroke: rgba(186, 230, 253, 0.65);
-  stroke-width: 2.5;
+.peak-stop-mid-c {
+  stop-color: #3ba6de;
 }
-html[data-theme="dark"] .peak-inner-stroke {
-  stroke: rgba(224, 242, 254, 0.55);
+.peak-stop-facet-a {
+  stop-color: #c5ecff;
+}
+.peak-stop-facet-b {
+  stop-color: #7fd4fa;
+}
+.peak-stop-facet-c {
+  stop-color: #4ab6e8;
+}
+.peak-stop-right-a {
+  stop-color: #65c6ef;
+}
+.peak-stop-right-b {
+  stop-color: #38a6de;
+}
+.peak-stop-right-c {
+  stop-color: #1c7fb8;
+}
+
+.peak-ridge-light {
+  stroke: #ffffff;
   stroke-width: 2;
+  opacity: 0.5;
+}
+.peak-ridge-soft {
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  opacity: 0.4;
+}
+.peak-crevasse {
+  stroke: #1d76ab;
+  stroke-width: 1.4;
+  opacity: 0.35;
+}
+.peak-crevasse-deep {
+  stroke: #0a4a76;
+  stroke-width: 1.4;
+  opacity: 0.35;
+}
+.peak-crevasse-light {
+  stroke: #7fc9ed;
+  stroke-width: 1.4;
+  opacity: 0.45;
+}
+.peak-rim-light {
+  stroke: #ffffff;
+  stroke-width: 3;
+  opacity: 0.9;
+  stroke-linejoin: round;
+}
+
+html[data-theme="dark"] .peak-base {
+  fill: #134a70;
+}
+html[data-theme="dark"] .peak-ice-shade {
+  fill: #1b6b9e;
+  opacity: 0.45;
+}
+html[data-theme="dark"] .peak-ice-shade-soft {
+  fill: #145b88;
+  opacity: 0.4;
+}
+html[data-theme="dark"] .peak-ice-deep {
+  fill: #0b3f63;
+  opacity: 0.5;
+}
+html[data-theme="dark"] .peak-snow-shade {
+  fill: #7fb5d4;
+  opacity: 0.5;
+}
+html[data-theme="dark"] .peak-stop-snow-a {
+  stop-color: #e8f6ff;
+}
+html[data-theme="dark"] .peak-stop-snow-b {
+  stop-color: #cdeeff;
+}
+html[data-theme="dark"] .peak-stop-snow-c {
+  stop-color: #9ed8f8;
+}
+html[data-theme="dark"] .peak-stop-lit-a {
+  stop-color: #9fdcf8;
+}
+html[data-theme="dark"] .peak-stop-lit-b {
+  stop-color: #63b9e4;
+}
+html[data-theme="dark"] .peak-stop-lit-c {
+  stop-color: #378fc2;
+}
+html[data-theme="dark"] .peak-stop-mid-a {
+  stop-color: #69bfe8;
+}
+html[data-theme="dark"] .peak-stop-mid-b {
+  stop-color: #378fc2;
+}
+html[data-theme="dark"] .peak-stop-mid-c {
+  stop-color: #1c6c9d;
+}
+html[data-theme="dark"] .peak-stop-facet-a {
+  stop-color: #8bd0f2;
+}
+html[data-theme="dark"] .peak-stop-facet-b {
+  stop-color: #4ca4d3;
+}
+html[data-theme="dark"] .peak-stop-facet-c {
+  stop-color: #287fae;
+}
+html[data-theme="dark"] .peak-stop-right-a {
+  stop-color: #3f98c7;
+}
+html[data-theme="dark"] .peak-stop-right-b {
+  stop-color: #1d79ad;
+}
+html[data-theme="dark"] .peak-stop-right-c {
+  stop-color: #0f5e8c;
+}
+html[data-theme="dark"] .peak-ridge-light,
+html[data-theme="dark"] .peak-ridge-soft {
+  stroke: #d8f0ff;
+}
+html[data-theme="dark"] .peak-crevasse {
+  stroke: #0b4a73;
+}
+html[data-theme="dark"] .peak-crevasse-deep {
+  stroke: #073654;
+}
+html[data-theme="dark"] .peak-crevasse-light {
+  stroke: #6fb8dd;
+}
+html[data-theme="dark"] .peak-rim-light {
+  stroke: #e6f6ff;
+  opacity: 0.75;
 }
 
 .surface-news {

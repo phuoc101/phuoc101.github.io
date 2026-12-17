@@ -88,26 +88,100 @@ function SkyDecor() {
 function IcebergPeakArt() {
   return (
     <svg className="iceberg-peak-svg" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
-      {/* Snow shelf of the peak — as wide as the submerged body */}
-      <polygon points="34,58 1166,58 1200,104 0,104" className="peak-snow-top" />
-      <polygon points="34,58 600,58 600,104 0,104" className="peak-snow-light" />
-      <polygon points="600,58 1166,58 1200,104 600,104" className="peak-snow-mid" />
+      <defs>
+        <linearGradient id="peak-snow-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" className="peak-stop-snow-a" />
+          <stop offset="60%" className="peak-stop-snow-b" />
+          <stop offset="100%" className="peak-stop-snow-c" />
+        </linearGradient>
+        <linearGradient id="peak-ice-lit-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" className="peak-stop-lit-a" />
+          <stop offset="45%" className="peak-stop-lit-b" />
+          <stop offset="100%" className="peak-stop-lit-c" />
+        </linearGradient>
+        <linearGradient id="peak-ice-mid-grad" x1="0" y1="0" x2="0.8" y2="1">
+          <stop offset="0%" className="peak-stop-mid-a" />
+          <stop offset="50%" className="peak-stop-mid-b" />
+          <stop offset="100%" className="peak-stop-mid-c" />
+        </linearGradient>
+        <linearGradient id="peak-ice-facet-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" className="peak-stop-facet-a" />
+          <stop offset="55%" className="peak-stop-facet-b" />
+          <stop offset="100%" className="peak-stop-facet-c" />
+        </linearGradient>
+        <linearGradient id="peak-ice-right-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" className="peak-stop-right-a" />
+          <stop offset="55%" className="peak-stop-right-b" />
+          <stop offset="100%" className="peak-stop-right-c" />
+        </linearGradient>
+      </defs>
 
-      {/* Ice wall dropping to the waterline with near-vertical sides */}
-      <polygon points="0,104 600,104 560,260 0,260" className="peak-ice-left" />
-      <polygon points="600,104 1010,104 1050,260 560,260" className="peak-ice-center" />
-      <polygon points="1010,104 1200,104 1200,260 1050,260" className="peak-ice-right" />
-      <polygon points="600,104 720,160 560,260" className="peak-ice-facet" />
-      <polygon points="1010,104 1130,180 1200,260 1050,260" className="peak-ice-shadow" />
+      {/* Jagged ice mass rising from the waterline */}
+      <path
+        d="M 0,260 L 36,216 L 64,196 L 84,164 L 128,150 L 158,112 L 196,98 L 228,64 L 264,52 L 296,24 L 326,14 L 356,40 L 386,52 L 418,82 L 456,74 L 494,100 L 534,94 L 572,120 L 614,114 L 652,140 L 696,130 L 740,150 L 784,140 L 826,156 L 866,130 L 902,112 L 934,66 L 962,58 L 992,82 L 1024,96 L 1058,120 L 1094,132 L 1128,158 L 1162,178 L 1200,200 L 1200,260 Z"
+        className="peak-base"
+      />
 
-      {/* Crisp crystalline ridge highlights */}
-      <polyline points="0,260 34,58 1166,58 1200,260" className="peak-ridge-stroke" fill="none" />
-      <polyline points="0,104 600,104 560,260" className="peak-inner-stroke" fill="none" />
-      <polyline points="600,104 1010,104 1050,260" className="peak-inner-stroke" fill="none" />
-      <polyline points="1010,104 1200,104" className="peak-inner-stroke" fill="none" />
-      <polyline points="600,58 600,104" className="peak-inner-stroke" fill="none" />
-      <polyline points="34,58 0,104" className="peak-inner-stroke" fill="none" />
-      <polyline points="1166,58 1200,104" className="peak-inner-stroke" fill="none" />
+      {/* Sunlit and shadowed ice faces */}
+      <path
+        d="M 0,260 L 36,216 L 64,196 L 84,164 L 128,150 L 158,112 L 196,98 L 228,64 L 264,52 L 296,24 L 326,14 L 356,58 L 326,148 L 288,260 Z"
+        className="peak-ice-lit"
+      />
+      <path
+        d="M 326,14 L 356,40 L 386,52 L 418,82 L 456,74 L 494,100 L 534,94 L 572,120 L 614,114 L 592,170 L 566,260 L 288,260 L 326,148 L 356,58 Z"
+        className="peak-ice-mid"
+      />
+      <path
+        d="M 614,114 L 652,140 L 696,130 L 740,150 L 784,140 L 826,156 L 866,130 L 902,112 L 872,186 L 848,260 L 566,260 L 592,170 Z"
+        className="peak-ice-facet"
+      />
+      <path
+        d="M 902,112 L 934,66 L 962,58 L 992,82 L 1024,96 L 1058,120 L 1094,132 L 1128,158 L 1162,178 L 1200,200 L 1200,260 L 848,260 L 872,186 Z"
+        className="peak-ice-right"
+      />
+
+      {/* Shadowed facets and crevasses */}
+      <path
+        d="M 326,14 L 356,40 L 386,52 L 418,82 L 456,74 L 494,100 L 476,158 L 452,260 L 380,260 L 420,150 L 400,84 L 356,58 Z"
+        className="peak-ice-shade"
+      />
+      <path
+        d="M 614,114 L 652,140 L 696,130 L 740,150 L 784,140 L 826,156 L 866,130 L 902,112 L 872,186 L 848,260 L 760,260 L 786,176 L 764,138 L 700,146 L 660,160 L 610,180 Z"
+        className="peak-ice-shade-soft"
+      />
+      <path
+        d="M 934,66 L 962,58 L 992,82 L 1024,96 L 1058,120 L 1094,132 L 1128,158 L 1162,178 L 1200,200 L 1200,260 L 1094,260 L 1104,180 L 1044,152 L 992,130 L 962,100 L 950,82 Z"
+        className="peak-ice-deep"
+      />
+      <path d="M 0,260 L 36,216 L 64,196 L 84,164 L 128,150 L 152,192 L 180,260 Z" className="peak-ice-shade-soft" />
+
+      {/* Irregular snow cap */}
+      <path
+        d="M 84,164 L 128,150 L 158,112 L 196,98 L 228,64 L 264,52 L 296,24 L 326,14 L 356,40 L 386,52 L 418,82 L 456,74 L 494,100 L 534,94 L 572,120 L 614,114 L 652,140 L 696,130 L 740,150 L 784,140 L 826,156 L 866,130 L 902,112 L 934,66 L 962,58 L 992,82 L 1024,96 L 1058,120 L 1034,124 L 1010,108 L 986,114 L 960,100 L 936,112 L 912,104 L 886,134 L 862,140 L 840,162 L 812,148 L 788,158 L 762,146 L 738,160 L 710,144 L 684,150 L 656,140 L 634,124 L 608,132 L 582,118 L 556,124 L 528,104 L 502,116 L 474,88 L 448,98 L 420,90 L 398,72 L 374,64 L 350,62 L 328,40 L 310,56 L 292,46 L 276,74 L 256,70 L 236,98 L 212,98 L 190,126 L 166,128 L 146,156 L 120,162 Z"
+        className="peak-snow"
+      />
+
+      {/* Cool shadow on the snow's right-facing slopes */}
+      <path
+        d="M 614,114 L 652,140 L 696,130 L 740,150 L 784,140 L 826,156 L 866,130 L 902,112 L 886,134 L 862,140 L 840,162 L 812,148 L 788,158 L 762,146 L 738,160 L 710,144 L 684,150 L 656,140 L 634,124 L 608,132 L 582,118 L 556,124 L 528,104 L 502,116 L 474,88 L 448,98 L 420,90 L 398,72 L 374,64 L 350,62 L 356,40 L 386,52 L 418,82 L 456,74 L 494,100 L 534,94 L 572,120 Z"
+        className="peak-snow-shade"
+      />
+
+      {/* Ridge lines and crevasse details */}
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M 326,14 L 356,58 L 326,148 L 288,260" className="peak-ridge-light" />
+        <path d="M 614,114 L 592,170 L 566,260" className="peak-ridge-soft" />
+        <path d="M 902,112 L 872,186 L 848,260" className="peak-ridge-soft" />
+        <path d="M 494,100 L 480,152 L 462,230" className="peak-crevasse" />
+        <path d="M 740,150 L 758,196 L 762,250" className="peak-crevasse" />
+        <path d="M 1024,96 L 992,148 L 972,224" className="peak-crevasse-deep" />
+        <path d="M 196,98 L 176,132 L 148,168" className="peak-crevasse-light" />
+      </g>
+      <path
+        d="M 326,14 L 356,40 L 386,52 L 418,82 L 456,74 L 494,100 L 534,94 L 572,120 L 614,114 L 652,140 L 696,130 L 740,150 L 784,140 L 826,156 L 866,130 L 902,112 L 934,66 L 962,58 L 992,82 L 1024,96 L 1058,120"
+        className="peak-rim-light"
+        fill="none"
+      />
     </svg>
   );
 }
@@ -362,7 +436,11 @@ export default function Iceberg() {
                           <div className="publication-card__content">
                             <div className="publication-card__labels">
                               <Badge tone="accent">{paper.abbr || paper.type}</Badge>
-                              {paper.type && <Badge tone="outline" className="publication-card__type">{paper.type}</Badge>}
+                              {paper.type && (
+                                <Badge tone="outline" className="publication-card__type">
+                                  {paper.type}
+                                </Badge>
+                              )}
                             </div>
                             <h3>{paper.title}</h3>
                             <p className="publication-card__authors">{paper.authors?.join(" · ")}</p>
@@ -646,13 +724,7 @@ export default function Iceberg() {
       </div>
 
       {lightbox && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightbox.title || "Expanded figure"}
-          onClick={() => setLightbox(null)}
-        >
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={lightbox.title || "Expanded figure"} onClick={() => setLightbox(null)}>
           <figure className="lightbox__panel" onClick={(event) => event.stopPropagation()}>
             <img className="lightbox__image" src={lightbox.src} alt={lightbox.title || "Publication figure"} />
             {lightbox.title && <figcaption className="lightbox__caption">{lightbox.title}</figcaption>}
