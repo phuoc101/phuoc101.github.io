@@ -6,8 +6,8 @@ adding a book, a race, a paper or a news item never requires touching React code
 
 The main pages use a flat, friendly Material-style look (violet, coral and teal)
 with a light default and a dark variant. The `Other` section switches to warmer
-palettes for the reading list, anime list and sports pages. Every page carries a
-border collie mascot beside the headline and animated object wallpaper.
+palettes for the reading list, anime list and sports pages, along with animated
+object wallpaper.
 
 ## Quickstart
 
@@ -163,27 +163,6 @@ the new palette. The professional → fun (`Other`) transition also crossfades t
 ambient gradient layers, and registered CSS custom properties fade the page
 background, surfaces and accents instead of snapping. Dark mode and
 `prefers-reduced-motion` are handled the same way.
-
-The **penguin mascot** is a flat anime-style illustration sitting next to each
-page headline: a nerdy tech-bro penguin in sunglasses, trying a little too hard
-to look cool. One pose per page lives in
-`public/assets/img/mascots/penguin-*.png` (transparent cut-outs) and is wired up
-in `src/components/Mascot.jsx`, so a pose is swapped just by replacing the PNG
-or repointing the entry. Each version matches its page: a Finnish master's
-teekkarilakki (white student cap with a black visor), a "Making robots read the
-room" T-shirt, a laptop wired to a floating robot, a badminton racket and a
-hiking backpack (home), paper and microphone
-(publications), typing on a laptop wired to a robot (projects), blazer, badge and
-diploma (CV), reading a book (reading), running in neon running shoes (sports),
-and hugging an anime body pillow with a deadpan face (anime). Switching tabs
-slides the new page in while the text fades a touch slower.
-
-The home page mascot is also a **button**: clicking the penguin pops a speech
-bubble with a random fact from the `fun_facts` list in
-`content/pages/about.md` (add or edit facts in Markdown, no code edits), and
-"Another one" in the bubble draws a different fact. On wide screens the bubble
-floats above the penguin; below 1000px it sits under the headline so it never
-covers the intro text.
 
 ## Assets
 

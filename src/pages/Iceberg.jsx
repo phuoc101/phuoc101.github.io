@@ -1,10 +1,8 @@
-import { useMemo, useState } from "react";
-import FunFactBubble from "../components/FunFactBubble";
+import { useEffect, useMemo, useState } from "react";
 import Icon from "../components/Icon";
-import Mascot from "../components/Mascot";
 import Markdown from "../components/Markdown";
 import { Badge, ButtonLink, EmptyState, SectionHead, StarRating, Tags } from "../components/UI";
-import { about, anime, books, cv, news, pages, projects, publications, site } from "../lib/content";
+import { about, anime, books, cv, news, pages, projects, selectedPublications, site } from "../lib/content";
 import { formatDate, hashHue, parseRating, readingStatus } from "../lib/helpers";
 
 const socials = [
@@ -31,7 +29,7 @@ const bookFilters = [
 
 const isPlaceholder = (value) => !value || /your_|example|placeholder/i.test(value);
 
-function SectionDepthHeader({ depth, kicker, title, mascotPage, children }) {
+function SectionDepthHeader({ depth, kicker, title, children }) {
   return (
     <div className="iceberg-section__header">
       <div className="section-kicker">
@@ -40,7 +38,6 @@ function SectionDepthHeader({ depth, kicker, title, mascotPage, children }) {
       </div>
       <div className="page-headline">
         <h2>{title}</h2>
-        <Mascot page={mascotPage} />
       </div>
       {children}
     </div>
@@ -91,7 +88,7 @@ function SkyDecor() {
 function IcebergPeakArt() {
   return (
     <svg className="iceberg-peak-svg" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
-      {/* Snow shelf the penguin stands on — as wide as the submerged body */}
+      {/* Snow shelf of the peak — as wide as the submerged body */}
       <polygon points="34,58 1166,58 1200,104 0,104" className="peak-snow-top" />
       <polygon points="34,58 600,58 600,104 0,104" className="peak-snow-light" />
       <polygon points="600,58 1166,58 1200,104 600,104" className="peak-snow-mid" />
@@ -116,27 +113,30 @@ function IcebergPeakArt() {
 }
 
 export default function Iceberg() {
-  const facts = about.fun_facts || [];
-  const [factIndex, setFactIndex] = useState(null);
-  const [factRound, setFactRound] = useState(0);
-
   const [pubQuery, setPubQuery] = useState("");
   const [pubYear, setPubYear] = useState("all");
 
   const [bookStatus, setBookStatus] = useState("all");
   const [showAllBooks, setShowAllBooks] = useState(false);
+  const [lightbox, setLightbox] = useState(null);
 
-  const pickFact = () => {
-    if (!facts.length) return;
-    let next = Math.floor(Math.random() * facts.length);
-    if (facts.length > 1 && next === factIndex) next = (next + 1) % facts.length;
-    setFactIndex(next);
-    setFactRound((n) => n + 1);
-  };
+  useEffect(() => {
+    if (!lightbox) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setLightbox(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightbox]);
 
-  const pubYears = useMemo(() => [...new Set(publications.map((paper) => paper.year))].sort((a, b) => b - a), []);
+  const pubYears = useMemo(() => [...new Set(selectedPublications.map((paper) => paper.year))].sort((a, b) => b - a), []);
 
-  const filteredPubs = publications.filter((paper) => {
+  const filteredPubs = selectedPublications.filter((paper) => {
     const matchesYear = pubYear === "all" || String(paper.year) === String(pubYear);
     const haystack = [paper.title, paper.venue, (paper.authors || []).join(" "), (paper.tags || []).join(" ")].join(" ").toLowerCase();
     return matchesYear && haystack.includes(pubQuery.toLowerCase());
@@ -177,7 +177,18 @@ export default function Iceberg() {
         <div className="container surface-topbar">
           <a href="#about" className="brand" aria-label={`${site.name} — surface`}>
             <span className="brand__mark" aria-hidden="true">
-              <span />
+              <svg viewBox="0 0 32.608459 33.887225" focusable="false">
+                <ellipse cx="16.30423" cy="16.943613" rx="16.30423" ry="16.943613" fill="#1b1d33" />
+                <path
+                  d="m 16.30423,8.9513434 c -7.0331973,0 -11.8285597,4.4756706 -11.8285597,10.7096416 0,6.393816 4.9552074,10.709642 11.8285597,10.709642 6.873352,0 11.828559,-4.315826 11.828559,-10.709642 0,-6.233971 -4.795362,-10.7096416 -11.828559,-10.7096416 z"
+                  fill="#ffffff"
+                />
+                <circle cx="10.869487" cy="17.902685" r="2.5575264" fill="#1b1d33" />
+                <circle cx="21.738972" cy="17.902685" r="2.5575264" fill="#1b1d33" />
+                <circle cx="11.668714" cy="17.103458" r="0.799227" fill="#ffffff" />
+                <circle cx="22.5382" cy="17.103458" r="0.799227" fill="#ffffff" />
+                <path d="m 12.947477,21.259439 h 6.713506 l -3.356753,5.91428 z" fill="#ffa62b" />
+              </svg>
             </span>
             <span className="brand__text">
               <strong>{site.short_name || site.name}</strong>
@@ -268,12 +279,6 @@ export default function Iceberg() {
 
           <div className="surface-crest__berg">
             <div className="berg-stage">
-              <div className="berg-stage__bubble">
-                <FunFactBubble fact={factIndex === null ? null : facts[factIndex]} round={factRound} onNext={pickFact} />
-              </div>
-              <div className="berg-stage__penguin">
-                <Mascot page="main" onClick={pickFact} label="Show a random fun fact" />
-              </div>
               <IcebergPeakArt />
             </div>
           </div>
@@ -305,7 +310,7 @@ export default function Iceberg() {
 
         {/* ---------- -60m: Publications ---------- */}
         <section id="publications" className="container iceberg-section">
-          <SectionDepthHeader depth="-60m" kicker="papers & preprints" title="Publications" mascotPage="publications">
+          <SectionDepthHeader depth="-60m" kicker="papers & preprints" title="Publications">
             {pages.publications?.body && <Markdown>{pages.publications.body}</Markdown>}
           </SectionDepthHeader>
 
@@ -345,14 +350,19 @@ export default function Iceberg() {
                       .map((paper) => (
                         <article className={`publication-card ${paper.preview ? "" : "publication-card--no-image"}`.trim()} key={paper.slug}>
                           {paper.preview && (
-                            <div className="publication-card__preview">
-                              <img src={paper.preview} alt="" loading="lazy" />
-                            </div>
+                            <button
+                              type="button"
+                              className="publication-card__preview"
+                              onClick={() => setLightbox({ src: paper.preview, title: paper.title })}
+                              aria-label={`Expand figure for ${paper.title}`}
+                            >
+                              <img src={paper.preview} alt={`Figure for ${paper.title}`} loading="lazy" />
+                            </button>
                           )}
                           <div className="publication-card__content">
                             <div className="publication-card__labels">
                               <Badge tone="accent">{paper.abbr || paper.type}</Badge>
-                              {paper.selected && <Badge tone="gold">★ Selected</Badge>}
+                              {paper.type && <Badge tone="outline" className="publication-card__type">{paper.type}</Badge>}
                             </div>
                             <h3>{paper.title}</h3>
                             <p className="publication-card__authors">{paper.authors?.join(" · ")}</p>
@@ -416,7 +426,7 @@ export default function Iceberg() {
 
         {/* ---------- -180m: Projects ---------- */}
         <section id="projects" className="container iceberg-section">
-          <SectionDepthHeader depth="-180m" kicker="things I've built" title="Projects" mascotPage="projects">
+          <SectionDepthHeader depth="-180m" kicker="things I've built" title="Projects">
             {pages.projects?.body && <Markdown>{pages.projects.body}</Markdown>}
           </SectionDepthHeader>
 
@@ -476,7 +486,7 @@ export default function Iceberg() {
 
         {/* ---------- -540m: Reading List (compact: name, author, rating) ---------- */}
         <section id="reading" className="container iceberg-section">
-          <SectionDepthHeader depth="-540m" kicker="beneath the surface · reading" title="Reading List" mascotPage="reading">
+          <SectionDepthHeader depth="-540m" kicker="beneath the surface · reading" title="Reading List">
             {pages.reading?.body && <Markdown>{pages.reading.body}</Markdown>}
           </SectionDepthHeader>
 
@@ -529,7 +539,7 @@ export default function Iceberg() {
 
         {/* ---------- -720m: Favorite Anime ---------- */}
         <section id="anime" className="container iceberg-section">
-          <SectionDepthHeader depth="-720m" kicker="beneath the surface · anime" title="Favorite Anime" mascotPage="anime" />
+          <SectionDepthHeader depth="-720m" kicker="beneath the surface · anime" title="Favorite Anime" />
 
           {anime.length === 0 ? (
             <EmptyState title="No anime listed yet" description="Add titles in content/pages/anime.md." />
@@ -555,7 +565,7 @@ export default function Iceberg() {
 
         {/* ---------- -860m: Sports & Training ---------- */}
         <section id="sports" className="container iceberg-section">
-          <SectionDepthHeader depth="-860m" kicker="beneath the surface · sports" title="Sports & Training" mascotPage="sports">
+          <SectionDepthHeader depth="-860m" kicker="beneath the surface · sports" title="Sports & Training">
             {pages.sports?.body && <Markdown>{pages.sports.body}</Markdown>}
           </SectionDepthHeader>
 
@@ -634,6 +644,24 @@ export default function Iceberg() {
           </div>
         </footer>
       </div>
+
+      {lightbox && (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.title || "Expanded figure"}
+          onClick={() => setLightbox(null)}
+        >
+          <figure className="lightbox__panel" onClick={(event) => event.stopPropagation()}>
+            <img className="lightbox__image" src={lightbox.src} alt={lightbox.title || "Publication figure"} />
+            {lightbox.title && <figcaption className="lightbox__caption">{lightbox.title}</figcaption>}
+          </figure>
+          <button type="button" className="lightbox__close" onClick={() => setLightbox(null)} aria-label="Close expanded figure" autoFocus>
+            <Icon name="close" size={22} />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

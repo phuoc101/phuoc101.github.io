@@ -120,15 +120,6 @@ html[data-theme="light"] {
 
   --line: rgba(28, 27, 46, 0.08);
   --dot: rgba(28, 27, 46, 0.08);
-  --mascot-fur: #353652;
-  --mascot-cream: #fffaf2;
-  --mascot-ink: #20203a;
-  --mascot-blush: #ff9ab0;
-  --mascot-eye: #c8792c;
-  --mascot-tongue: #ef8090;
-  --mascot-pad: #f2a1ad;
-  --mascot-accent: var(--primary);
-  --mascot-secondary: var(--secondary);
   --glow-main-a: rgba(96, 85, 216, 0.08);
   --glow-main-b: rgba(255, 107, 94, 0.05);
   --glow-main-c: rgba(18, 168, 155, 0.04);
@@ -340,10 +331,6 @@ html[data-section="other"] .ambient--other {
 }
 
 html[data-theme="dark"] {
-  --mascot-fur: #45415e;
-  --mascot-cream: #f5f0ff;
-  --mascot-ink: #11111d;
-  --mascot-blush: #ff8fa8;
   --glow-main-a: rgba(208, 188, 255, 0.08);
   --glow-main-b: rgba(255, 180, 167, 0.05);
   --glow-main-c: rgba(142, 230, 218, 0.04);
@@ -520,15 +507,16 @@ time,
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  border-radius: 12px;
-  background: var(--primary);
 }
 
-.brand__mark span {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--on-primary);
+.brand__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-theme="dark"] .brand__mark svg {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.65));
 }
 
 .brand__text {
@@ -1007,7 +995,7 @@ time,
 
 .prose-panel .markdown p {
   font-size: 1.02rem;
-  max-width: 90ch;
+  max-width: none;
 }
 .prose-panel--other {
   box-shadow: var(--shadow-2);
@@ -1152,139 +1140,6 @@ time,
   border-radius: 22px;
 }
 
-/* ---------- Mascot chat: click the penguin for a random fact ---------- */
-.hero__intro {
-  position: relative;
-  margin-top: 14px;
-}
-
-/* The penguin itself is the button on the home page. */
-.mascot.mascot--button {
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  pointer-events: auto;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.18s ease;
-}
-
-.mascot--button img {
-  animation: mascotBob 3.6s ease-in-out infinite;
-}
-
-.mascot--button:hover {
-  transform: translateY(-3px) scale(1.05) rotate(-1.5deg);
-}
-.mascot--button:active {
-  transform: translateY(0) scale(0.96);
-}
-
-.mascot--button:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 8px;
-  border-radius: 20px;
-}
-
-@keyframes mascotBob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0);
-  }
-  50% {
-    transform: translateY(-4px) rotate(-1.6deg);
-  }
-}
-
-.fact-bubble {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 10px);
-  z-index: 3;
-  /* The bubble floats over the empty space right of the status row and the
-     eyebrow line, so it must stop short of their text as the column narrows. */
-  width: clamp(196px, calc(100% - 290px), 280px);
-  padding: 13px 16px 12px;
-  border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 18px 36px color-mix(in srgb, var(--primary) 16%, transparent);
-}
-
-/* Tail, pointing down at the penguin's head. */
-.fact-bubble::after {
-  content: "";
-  position: absolute;
-  right: 88px;
-  bottom: -7px;
-  width: 12px;
-  height: 12px;
-  transform: rotate(45deg);
-  background: var(--surface);
-  border-right: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
-  border-bottom: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
-}
-
-.fact-bubble__text {
-  font-size: 0.87rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.fact-bubble__hint {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.fact-bubble__hint em {
-  font-style: normal;
-  font-weight: 800;
-  color: var(--primary);
-}
-
-.fact-bubble__pop {
-  animation: bubblePop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
-  transform-origin: 82% 100%;
-}
-
-@keyframes bubblePop {
-  0% {
-    opacity: 0;
-    transform: scale(0.82) translateY(4px);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.045) translateY(-2px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.fact-bubble__again {
-  margin-top: 7px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--primary);
-  font: inherit;
-  font-size: 0.79rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.fact-bubble__again:hover {
-  text-decoration: underline;
-}
 .news-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1645,45 +1500,6 @@ html[data-theme="dark"] .iceberg-surface {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.berg-stage__bubble {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.berg-stage__bubble .fact-bubble {
-  position: relative;
-  right: auto;
-  bottom: auto;
-  width: min(310px, 100%);
-  margin: 0 auto 14px;
-}
-
-.berg-stage__bubble .fact-bubble::after {
-  right: auto;
-  left: 50%;
-  bottom: -7px;
-  transform: translateX(-50%) rotate(45deg);
-}
-
-.berg-stage__penguin {
-  position: relative;
-  z-index: 2;
-  /* The peak SVG keeps a fixed 1200:260 aspect ratio, so its snow shelf (the
-     band at 22%-40% of its height) always sits at 6.5% of the stage width.
-     Percentage margins also resolve against the stage width, so the feet land
-     on the shelf at every screen size and zoom level. */
-  margin-bottom: -6.5%;
-  display: flex;
-  justify-content: center;
-}
-
-.berg-stage__penguin .mascot {
-  height: clamp(136px, 14vw, 192px);
-  width: auto;
-  filter: drop-shadow(0 10px 18px rgba(10, 42, 74, 0.22));
 }
 
 .iceberg-peak-svg {
@@ -2392,26 +2208,6 @@ button.iceberg-dock__item {
   }
 }
 
-/* Mascot slot: a fixed height keeps every pose the same visual size across
-   pages, while the width adapts to each pose's aspect ratio. The slot itself
-   stays constant so switching tabs never shifts the headline. */
-.mascot {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  height: clamp(84px, 10vw, 140px);
-  width: clamp(113px, 13.4vw, 186px);
-  pointer-events: none;
-}
-
-.mascot img {
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-}
-
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -2570,23 +2366,128 @@ button.iceberg-dock__item {
 }
 
 .publication-card__preview {
+  display: block;
+  width: 100%;
   height: 134px;
   align-self: start;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: zoom-in;
   border-radius: 14px;
   overflow: hidden;
   background: var(--surface-2);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.publication-card__preview:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.publication-card__preview:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 .publication-card__preview img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+/* ---------- Publication figure lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+  background: rgba(6, 10, 20, 0.82);
+  backdrop-filter: blur(6px);
+  animation: lightboxFade 0.18s ease;
+}
+
+.lightbox__panel {
+  margin: 0;
+  max-width: min(1200px, 92vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox__image {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox__caption {
+  margin: 0;
+  max-width: 70ch;
+  color: #eef2ff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.lightbox__close {
+  position: fixed;
+  top: clamp(12px, 2.5vw, 28px);
+  right: clamp(12px, 2.5vw, 28px);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20, 24, 40, 0.72);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.lightbox__close:hover {
+  background: rgba(20, 24, 40, 0.95);
+  transform: scale(1.05);
+}
+
+.lightbox__close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@keyframes lightboxFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .publication-card__labels {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 12px;
+}
+
+.publication-card__type {
+  text-transform: capitalize;
 }
 .publication-card h2 {
   font-size: 1.16rem;
@@ -3323,39 +3224,6 @@ button.iceberg-dock__item {
   }
 }
 
-@media (max-width: 1000px) {
-  /* Once the copy column gets narrow the bubble can't float clear of the
-     status row, so it drops below the headline and reads as the penguin's
-     line, with the tail pointing back up at it. */
-  .fact-bubble {
-    position: static;
-    width: min(420px, 100%);
-    margin: 14px 0 0 auto;
-  }
-
-  .fact-bubble::after {
-    right: auto;
-    left: 14px;
-    top: -7px;
-    bottom: auto;
-    border-right: 0;
-    border-bottom: 0;
-    border-top: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
-    border-left: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
-  }
-}
-
-@media (max-width: 600px) {
-  /* On phones the penguin ends the headline row, so the tail moves right. */
-  .fact-bubble {
-    width: 100%;
-  }
-  .fact-bubble::after {
-    left: auto;
-    right: 26px;
-  }
-}
-
 @media (max-width: 720px) {
   .container,
   .navbar__inner,
@@ -3369,10 +3237,6 @@ button.iceberg-dock__item {
   }
   .page-backdrop {
     opacity: 0.65;
-  }
-  .mascot {
-    height: 84px;
-    width: 113px;
   }
   .reading-summary,
   .news-grid {
